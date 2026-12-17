@@ -1,0 +1,16 @@
+nombre: { es: "Reglas para hallar el orden", en: "Rules for finding the order" }
+tipo: metodo
+definicion:
+  es: "Una cosa detrás de otra: manda la mayor. Un `if`: la condición y la rama más cara. Un bucle: las vueltas por lo que cuesta cada una. Una llamada: lo que cueste la función."
+  en: "One thing after another: the largest wins. An `if`: the condition and the most expensive branch. A loop: the passes times the cost of each one. A call: whatever the function costs."
+ejemplo:
+  es: "Un bucle de $n$ vueltas y, después, otro de $n$: $O(n)$. Uno dentro de otro: $O(n^2)$."
+  en: "A loop of $n$ passes and then another of $n$: $O(n)$. One inside the other: $O(n^2)$."
+relacionados:
+  - bucles-anidados-y-coste
+  - coste-escondido
+  - orden-de-un-coste
+  - { id: grafos/coste-de-bucles, nombre: { es: "Contar el coste de un algoritmo", en: "Working out the cost of an algorithm" } }
+errores:
+  - es: "Multiplicar dos bucles que van uno detrás del otro."
+    en: "Multiplying two loops that come one after the other."

@@ -1,0 +1,14 @@
+nombre: { es: "Coste escondido en una llamada", en: "Cost hidden in a call" }
+tipo: definicion
+definicion:
+  es: "Una llamada ocupa una línea, pero cuesta lo que cueste la función. Dentro de un bucle, ese coste se paga en cada vuelta."
+  en: "A call takes up one line, but it costs whatever the function costs. Inside a loop, that cost is paid on every pass."
+ejemplo:
+  es: "`for (i = 0; i < strlen(t); i++)` recorre el texto entero en cada vuelta: $O(n^2)$."
+  en: "`for (i = 0; i < strlen(t); i++)` goes through the whole text on every pass: $O(n^2)$."
+relacionados:
+  - reglas-del-coste
+  - { id: fundamentos-programacion/longitud-de-un-texto, nombre: { es: "Longitud de un texto", en: "Length of a string" } }
+errores:
+  - es: "Llamar en la condición de un bucle a una función que da siempre lo mismo. Se calcula una vez, antes."
+    en: "Calling, in the condition of a loop, a function that always gives the same. It is calculated once, beforehand."

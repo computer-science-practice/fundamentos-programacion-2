@@ -1,0 +1,16 @@
+nombre: { es: "Coste logarítmico", en: "Logarithmic cost" }
+tipo: definicion
+definicion:
+  es: "Si en cada vuelta queda la mitad de los datos, las vueltas son las veces que $n$ se puede partir por 2: unas $\\log_2 n$. Al doblar los datos, solo hay una vuelta más."
+  en: "If half of the data are left after each pass, the passes are the times $n$ can be divided by 2: about $\\log_2 n$. When the data are doubled, there is only one more pass."
+ejemplo:
+  es: "En la búsqueda binaria, con 1000 datos hay como mucho 10 vueltas; con un millón, 20."
+  en: "In binary search, with 1000 items there are at most 10 passes; with a million, 20."
+relacionados:
+  - ordenes-habituales
+  - { id: fundamentos-programacion/busqueda-binaria, nombre: { es: "Búsqueda binaria", en: "Binary search" } }
+  - { id: grafos/coste-logaritmico, nombre: { es: "Búsqueda binaria y coste logarítmico", en: "Binary search and logarithmic cost" } }
+  - { id: matematicas/logaritmo, nombre: { es: "Logaritmo", en: "Logarithm" } }
+errores:
+  - es: "Creer que cualquier bucle con una división es logarítmico. Lo que tiene que dividirse es lo que queda por hacer."
+    en: "Believing that any loop with a division is logarithmic. What has to be divided is what is left to do."

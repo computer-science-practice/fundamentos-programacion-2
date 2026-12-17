@@ -1,0 +1,14 @@
+nombre: { es: "El coste de los bucles anidados", en: "The cost of nested loops" }
+tipo: metodo
+definicion:
+  es: "Se suma lo que cuesta el bucle de dentro en cada vuelta del de fuera. Si siempre da las mismas vueltas, es un producto."
+  en: "You add up what the inner loop costs in each pass of the outer one. If it always makes the same passes, it is a product."
+ejemplo:
+  es: "Comparar cada dato con los que van detrás: $(n - 1) + (n - 2) + \\dots + 1 = \\frac{n(n - 1)}{2}$ comparaciones, $O(n^2)$."
+  en: "Comparing each item with the ones after it: $(n - 1) + (n - 2) + \\dots + 1 = \\frac{n(n - 1)}{2}$ comparisons, $O(n^2)$."
+relacionados:
+  - reglas-del-coste
+  - { id: fundamentos-programacion/bucles-anidados, nombre: { es: "Bucles anidados", en: "Nested loops" } }
+errores:
+  - es: "Dar $O(n^2)$ a cualquier par de bucles anidados. Si el de dentro da siempre 10 vueltas, es $O(n)$."
+    en: "Giving $O(n^2)$ to any pair of nested loops. If the inner one always makes 10 passes, it is $O(n)$."

@@ -1,0 +1,15 @@
+nombre: { es: "Los órdenes habituales", en: "The usual orders" }
+tipo: definicion
+definicion:
+  es: "De menor a mayor: $1$, $\\log n$, $n$, $n \\log n$, $n^2$, $n^3$, $2^n$."
+  en: "From smallest to largest: $1$, $\\log n$, $n$, $n \\log n$, $n^2$, $n^3$, $2^n$."
+ejemplo:
+  es: "Al doblar los datos, un coste $n$ se dobla, uno $n^2$ se multiplica por 4 y uno $n^3$, por 8."
+  en: "When the data are doubled, a cost $n$ doubles, a cost $n^2$ is multiplied by 4 and a cost $n^3$, by 8."
+relacionados:
+  - orden-de-un-coste
+  - dividir-por-dos
+  - { id: grafos/ordenes-de-crecimiento, nombre: { es: "Órdenes de crecimiento", en: "Orders of growth" } }
+errores:
+  - es: "Confiar en un ordenador más rápido para un coste $2^n$: uno el doble de rápido solo permite un dato más en el mismo tiempo."
+    en: "Relying on a faster computer for a cost $2^n$: one that is twice as fast only allows one more item in the same time."

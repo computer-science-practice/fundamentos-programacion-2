@@ -1,0 +1,28 @@
+const
+  MAX: integer = 200;
+end const
+
+{ Pre: n ≥ 0 }
+{ Post: devuelve la suma de v[1..n] }
+function sumar(v: vector of integer, n: integer): integer
+  var
+    i, s: integer;
+  end var
+  s := 0;
+  for i := 1 to n do
+    s := s + v[i];
+  end for
+  return s;
+end function
+
+algorithm suma
+  var
+    v: vector [MAX] of integer;
+    i, n: integer;
+  end var
+  n := readInteger();
+  for i := 1 to n do
+    v[i] := i;
+  end for
+  writeInteger(sumar(v, n));
+end algorithm

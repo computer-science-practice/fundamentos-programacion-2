@@ -42,7 +42,7 @@ orden.
 
 ### El coste de los algoritmos
 
-6. Cuánto tarda un programa
+6. [Cuánto tarda un programa](temario/tema-6/) · [resumen](resumen/tema-6/)
 7. El coste de la recursividad
 8. Ordenar más rápido
 

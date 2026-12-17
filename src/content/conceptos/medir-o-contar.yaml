@@ -1,0 +1,14 @@
+nombre: { es: "Medir o contar", en: "Measuring or counting" }
+tipo: definicion
+definicion:
+  es: "Para saber si un programa es rápido se puede medir con un reloj o contar los pasos que da. El reloj depende del ordenador; la cuenta, solo del programa."
+  en: "To know whether a program is fast you can time it with a clock or count the steps it takes. The clock depends on the computer; the count, only on the program."
+ejemplo:
+  es: "Un mismo programa tarda 2 segundos en un ordenador y 8 en otro, pero da los mismos pasos en los dos."
+  en: "The same program takes 2 seconds on one computer and 8 on another, but it takes the same steps on both."
+relacionados:
+  - contar-pasos
+  - tamano-de-los-datos
+errores:
+  - es: "Comparar dos programas medidos en ordenadores distintos o con datos distintos."
+    en: "Comparing two programs timed on different computers or with different data."

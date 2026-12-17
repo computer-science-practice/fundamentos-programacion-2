@@ -1,0 +1,18 @@
+nombre: { es: "Orden de un coste", en: "Order of a cost" }
+tipo: definicion
+definicion:
+  es: "$T(n)$ es $O(f(n))$ si hay un número $c > 0$ y un tamaño $n_0$ tales que $T(n) \\le c \\cdot f(n)$ para todo $n \\ge n_0$. Es un techo: a partir de ahí, el coste no lo pasa."
+  en: "$T(n)$ is $O(f(n))$ if there are a number $c > 0$ and a size $n_0$ such that $T(n) \\le c \\cdot f(n)$ for every $n \\ge n_0$. It is a ceiling: from there on, the cost does not go above it."
+ejemplo:
+  es: "$3n + 4$ es $O(n)$: con $c = 4$ y $n_0 = 4$, se cumple $3n + 4 \\le 4n$."
+  en: "$3n + 4$ is $O(n)$: with $c = 4$ and $n_0 = 4$, $3n + 4 \\le 4n$ holds."
+alias: { es: ["notación O"], en: ["big O notation"] }
+relacionados:
+  - como-crece-un-coste
+  - ordenes-habituales
+  - { id: grafos/notacion-o, nombre: { es: "Notación O", en: "Big O notation" } }
+errores:
+  - es: "Creer que $O$ significa \"peor caso\". Son cosas distintas: el mejor caso también tiene un orden."
+    en: "Believing that $O$ means \"worst case\". They are different things: the best case has an order too."
+  - es: "Dar un techo demasiado alto. $3n + 4$ también es $O(n^2)$, pero eso no dice nada útil."
+    en: "Giving a ceiling that is too high. $3n + 4$ is also $O(n^2)$, but that says nothing useful."

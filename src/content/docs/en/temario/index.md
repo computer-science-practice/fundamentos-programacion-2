@@ -21,7 +21,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 ## The cost of algorithms
 
-6. How long a program takes
+6. [How long a program takes](tema-6/)
 7. The cost of recursion
 8. Faster sorting
 

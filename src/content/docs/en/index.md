@@ -42,7 +42,7 @@ order.
 
 ### The cost of algorithms
 
-6. How long a program takes
+6. [How long a program takes](temario/tema-6/) · [summary](resumen/tema-6/)
 7. The cost of recursion
 8. Faster sorting
 

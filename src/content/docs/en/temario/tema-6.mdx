@@ -1,0 +1,292 @@
+---
+title: 'Topic 6. How long a program takes'
+description: How to know whether a program will be fast without running it. Counting steps, best and worst case, big O notation, the rules for finding the order and the memory cost.
+sidebar:
+  label: '6. How long a program takes'
+  order: 6
+---
+
+import Crecimiento from '@computer-science-practice/toolkit/programming/components/Crecimiento.astro';
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Pasos from '@computer-science-practice/toolkit/programming/components/Pasos.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+To paint a 4-metre wall you need one afternoon. And for an 8-metre one? Two afternoons. But if what you are doing is introducing the guests at a party to one another, with twice as many guests there are not twice as many introductions: there are about four times as many.
+
+The same happens with programs. What matters is not how long they take today, with few data, but **how** the time **grows** when there are more. This topic teaches you to see it by reading the code.
+
+## Counting instead of measuring
+
+<Explica concepto="medir-o-contar">
+
+The first idea is to take a clock. But the time depends on the computer, on what else it is doing and on the compiler. With another computer, the measurement is no longer valid.
+
+What does not change is **how many steps** the program takes. Counting them has two advantages: it can be done before running it, and the result is valid for any computer.
+
+Measuring is still useful at the end, to check that the real program behaves as expected.
+
+</Explica>
+
+<Explica concepto="tamano-de-los-datos">
+
+The steps depend on how many data there are. That amount is called the **size** and is written `n`. Before counting, you have to say what it is:
+
+| Function | Size |
+|---|---|
+| Searching an array | Boxes in use |
+| Counting the vowels in a text | Length of the text |
+| Going through a linked list | Number of nodes |
+| Adding up a matrix | Two: rows and columns |
+
+</Explica>
+
+<Explica concepto="contar-pasos">
+
+What is a step? Here, each **statement that is executed** and each **condition that is checked**. This function adds up an array:
+
+<Programa nombre="tema-6/suma" />
+
+And this is how many times each line runs with three sizes:
+
+<Pasos nombre="tema-6/suma" lenguaje="c" funcion="addUp" tamanos={[4, 10, 100]} formula="3n + 4" />
+
+In the `for` line there are three things: the start, once; the increment, $n$ times; and the condition, $n + 1$ times, because the last time, when it is false, it is checked too. In total, $2n + 2$.
+
+</Explica>
+
+<Explica concepto="funcion-de-coste">
+
+The formula $T(n) = 3n + 4$ is the **cost function**: it gives the steps for any size, without running anything. With a million items there will be 3,000,004.
+
+Are they exactly those? It depends on what is called a step. Here `s = s + v[i]` counts as one, and someone else could count two, the sum and the assignment. It does not matter: the 3 and the 4 would change, but it would still be one number times $n$ plus another number. You will soon see that this is what we are interested in.
+
+</Explica>
+
+## Not all data cost the same
+
+<Explica concepto="mejor-y-peor-caso">
+
+Searching an array may finish at once or not until the end:
+
+<Programa nombre="tema-6/buscar" />
+
+| Case | Where `x` is | Steps |
+|---|---|---|
+| **Best** | In the first box | 4 |
+| **Worst** | It is not there | $3n + 3$ |
+| **Average** | In any box, all equally likely | Those of looking at about $n/2$ boxes |
+
+These are the steps in the worst case:
+
+<Pasos nombre="tema-6/buscar" lenguaje="c" funcion="find" entrada="{n} 0" tamanos={[5, 50]} formula="3n + 3" />
+
+Usually the **worst** one is studied, because it is a guarantee: it will never take longer. The average is more realistic, but you have to know how likely each item is, and that is hardly ever known. The best is of little use: almost any program has a lucky case.
+
+The three cases are considered **with the same size**. "The array being empty" is not the best case, it is another size.
+
+</Explica>
+
+## What matters is how it grows
+
+<Explica concepto="como-crece-un-coste">
+
+One program costs $100n$ steps and another, $n^2$. Which is better?
+
+| Items | $100n$ | $n^2$ |
+|---|---|---|
+| 10 | 1000 | 100 |
+| 100 | 10,000 | 10,000 |
+| 1000 | 100,000 | 1,000,000 |
+| 10,000 | 1,000,000 | 100,000,000 |
+
+With few data the second wins, but with few data both are instant. When the data grow, the square always ends up losing, however large the number multiplying the other one.
+
+Inside a single formula the same happens. In $n^2 + 3n + 4$, with $n = 1000$, the square is a million and the rest, 3004. That is why, to know how it grows, **the small terms** and **the numbers that multiply** are dropped. What is left is $n^2$.
+
+</Explica>
+
+<Explica concepto="orden-de-un-coste">
+
+This is written with **big O notation**. We say that adding up an array is $O(n)$, "of order $n$" or **linear**.
+
+The exact definition is this: $T(n)$ is $O(f(n))$ if there are a number $c > 0$ and a size $n_0$ such that
+
+$$
+T(n) \le c \cdot f(n) \quad \text{for every } n \ge n_0.
+$$
+
+That is, $f$ is a **ceiling**: multiplied by some fixed number, and from some size on, the cost never goes above it.
+
+With $T(n) = 3n + 4$ and $f(n) = n$ we can take $c = 4$. From when does $3n + 4 \le 4n$ hold? From $n = 4$:
+
+| $n$ | $3n + 4$ | $4n$ | |
+|---|---|---|---|
+| 3 | 13 | 12 | Not yet |
+| 4 | 16 | 16 | It holds |
+| 5 | 19 | 20 | It holds, and always from now on |
+
+In practice there is no need to look for $c$ and $n_0$: just keep the term that grows most, without its number.
+
+As it is a ceiling, $3n + 4$ is also $O(n^2)$. It is true, but it is like saying that a person is less than ten metres tall. You always give the **lowest** ceiling that is known.
+
+</Explica>
+
+## Finding the order by reading the code
+
+<Explica concepto="reglas-del-coste">
+
+There is no need to count line by line. Four rules are enough:
+
+| Code | Order |
+|---|---|
+| Assigning, comparing, reading a box | $O(1)$, constant |
+| One piece **after** another | The larger of the two |
+| An `if` | The condition plus the most expensive branch |
+| A loop | The passes times the cost of each one |
+
+For example:
+
+```c
+for (i = 0; i < n; i++) {
+  v[i] = 0;
+}
+for (i = 0; i < n; i++) {
+  printf("%d\n", v[i]);
+}
+```
+
+Each loop is $O(n)$ and they come **one after the other**: the total is $O(n)$, not $O(n^2)$. There are $2n$ passes, and the 2 does not count.
+
+</Explica>
+
+<Explica concepto="bucles-anidados-y-coste">
+
+When one loop is **inside** another, you do multiply. If the outer one makes $n$ passes and the inner one, $n$ in each of them, that is $n \cdot n = n^2$. In a matrix of $r$ rows and $c$ columns it is $r \cdot c$.
+
+Sometimes the inner passes change. This function checks whether two items are equal by comparing each one with **the ones after it**:
+
+<Programa nombre="tema-6/repetidos" />
+
+In the worst case, without repeats, the comparisons are
+
+$$
+(n - 1) + (n - 2) + \dots + 2 + 1 = \frac{n(n - 1)}{2}.
+$$
+
+Where does that come from? Pair the first with the last, the second with the last but one… Each pair adds up to $n$. There are $n - 1$ numbers, so there are $\frac{n - 1}{2}$ pairs. With $n = 5$: 4 + 3 + 2 + 1 = 10.
+
+It is half a square, more or less, and therefore also $O(n^2)$:
+
+<Pasos nombre="tema-6/repetidos" lenguaje="c" funcion={{ es: 'hayRepetidos', en: 'hasRepeats' }} entrada="{n} 0" tamanos={[5, 10, 100]} formula="3n^2/2 + 5n/2 + 3" pie="With ten times as many items, from 10 to 100, about 86 times as many steps. The larger the size, the closer to a hundred." />
+
+And be careful: two nested loops are not always $O(n^2)$. If the inner one always makes 10 passes, however many data there are, the total is $10n$, that is, $O(n)$.
+
+</Explica>
+
+<Explica concepto="coste-escondido">
+
+A call takes up one line, but it costs **whatever the function costs**. The two functions in this program count how many times a letter is in a text. The only difference is where the length is calculated:
+
+<Programa nombre="tema-6/letras" />
+
+| Length | `countSlowly` | `countQuickly` |
+|---|---|---|
+| 10 | 287 | 58 |
+| 20 | 967 | 108 |
+| 100 | 20,807 | 508 |
+
+The slow one goes through the whole text **on every pass** to find out again what it already knew. It is $O(n^2)$, and the quick one, $O(n)$. With the C function [[fundamentos-programacion/longitud-de-un-texto|`strlen`]] the same happens, because it also goes through the text.
+
+</Explica>
+
+## Splitting in half
+
+<Explica concepto="dividir-por-dos">
+
+[[fundamentos-programacion/busqueda-binaria|Binary search]] discards on each pass half of what is left:
+
+<Programa nombre="tema-6/binaria" />
+
+How many passes does it make? As many as the times $n$ can be divided by 2 until there is nothing left. With 1000 items there are 500, 250, 125, 62, 31, 15, 7, 3, 1 and none left: 10 passes.
+
+That amount is, more or less, the [[matematicas/logaritmo|logarithm]] to base 2 of $n$: the number 2 has to be raised to in order to reach $n$. As $2^{10} = 1024$, with about a thousand items there are about 10. The cost is $O(\log n)$, **logarithmic**.
+
+<Pasos nombre="tema-6/binaria" lenguaje="c" funcion="find" entrada="{n} 2000" tamanos={[7, 63, 1023]} formula="5log(n + 1; 2) + 4" soloEsos pie="The exact formula is valid for 1, 3, 7, 15…, one less than a power of 2. The item searched for is larger than all the others." />
+
+From 63 items to 1023 there are 16 times as many, and only 20 more steps. When the data are **doubled**, a single pass is added.
+
+The base of the logarithm is not written, because changing from one to another means multiplying by a fixed number, and those do not count.
+
+A loop that **doubles** its variable, such as `for (i = 1; i < n; i = i * 2)`, is also logarithmic.
+
+</Explica>
+
+<Crecimiento hasta={20} programas={[
+  { nombre: 'tema-6/repetidos', lenguaje: 'c', funcion: { es: 'hayRepetidos', en: 'hasRepeats' }, entrada: '{n} 0', etiqueta: { es: 'Repetidos', en: 'Repeats' } },
+  { nombre: 'tema-6/buscar', lenguaje: 'c', funcion: { es: 'buscar', en: 'find' }, entrada: '{n} 0', etiqueta: { es: 'Lineal', en: 'Linear' } },
+  { nombre: 'tema-6/binaria', lenguaje: 'c', funcion: { es: 'buscar', en: 'find' }, entrada: '{n} 2000', etiqueta: { es: 'Binaria', en: 'Binary' } },
+]} pie="The worst case of three functions in this topic: quadratic, linear and logarithmic." />
+
+## The orders that always appear
+
+<Explica concepto="ordenes-habituales">
+
+Almost all programs fall into one of these. With a computer that takes a billion steps per second, they need:
+
+| Order | Name | 50 items | 1000 items | A million |
+|---|---|---|---|---|
+| $1$ | Constant | Nothing | Nothing | Nothing |
+| $\log n$ | Logarithmic | Nothing | Nothing | Nothing |
+| $n$ | Linear | Nothing | 1 µs | 1 ms |
+| $n \log n$ | Almost linear | 0.3 µs | 10 µs | 20 ms |
+| $n^2$ | Quadratic | 2.5 µs | 1 ms | 17 minutes |
+| $n^3$ | Cubic | 0.1 ms | 1 s | 32 years |
+| $2^n$ | Exponential | 13 days | Impossible | Impossible |
+
+"Nothing" is less than a tenth of a microsecond. A microsecond (µs) is a millionth of a second, and a millisecond (ms), a thousandth.
+
+Another way to see it is to ask what happens **when the data are doubled**:
+
+| Order | Steps when doubling |
+|---|---|
+| $\log n$ | One more, or a few |
+| $n$ | Twice as many |
+| $n \log n$ | A little more than twice as many |
+| $n^2$ | 4 times as many |
+| $n^3$ | 8 times as many |
+| $2^n$ | The square of what there were |
+
+It is useful for checking a real program: time it with one size and with twice that size. If it takes four times as long, it is quadratic.
+
+And buying a better computer? With one that is twice as fast, in the same time a linear program handles twice as many items, and an exponential one, **one more item**.
+
+</Explica>
+
+## Memory is used up too
+
+<Explica concepto="coste-en-memoria">
+
+**Memory** is studied in the same way. What is counted is the memory needed **on top of** that of the data. Here are two ways of reversing an array:
+
+<Programa nombre="tema-6/reves" />
+
+| | Time | Extra memory |
+|---|---|---|
+| `withAnotherArray` | $O(n)$ | $O(n)$: another array of the same length |
+| `inPlace` | $O(n)$ | $O(1)$: one variable |
+
+Here the second one wins. At other times you have to choose, because **memory can be exchanged for time**: that is what was done in topic 5 when [[guardar-resultados|storing the results]].
+
+</Explica>
+
+## Does it always have to be done?
+
+No. If a program works with twenty items, write the clearest version. The order matters when there may be a lot of data or the function is called many times. And first of all, it must be correct: a fast program that gets it wrong is useless.
+
+## Practice
+
+1. Count the steps of a function that finds the largest item of an array, in the best and in the worst case. Does the order change?
+2. A program takes 3 seconds with 1000 items. How long will it take with 4000 if it is linear? And if it is quadratic?
+3. Prove with the definition that $n^2 + 5n$ is $O(n^2)$: find $c$ and $n_0$.
+4. What is the order of a loop of $n$ passes that does a binary search in each one?
+5. If the array is sorted, you can find out whether there are repeats in $O(n)$. How?

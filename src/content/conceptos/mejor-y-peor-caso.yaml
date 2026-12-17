@@ -1,0 +1,17 @@
+nombre: { es: "Mejor, peor y caso medio", en: "Best, worst and average case" }
+tipo: definicion
+definicion:
+  es: "Con el mismo tamaño, los pasos pueden depender de qué datos sean. El mejor caso es el que menos pasos da; el peor, el que más; y el medio, la media de todos."
+  en: "With the same size, the steps may depend on what the data are. The best case takes the fewest steps; the worst, the most; and the average, the mean of them all."
+ejemplo:
+  es: "Buscar en un vector: en el mejor caso está en la primera casilla; en el peor, no está."
+  en: "Searching an array: in the best case it is in the first box; in the worst, it is not there."
+relacionados:
+  - funcion-de-coste
+  - { id: fundamentos-programacion/busqueda-lineal, nombre: { es: "Búsqueda lineal", en: "Linear search" } }
+  - { id: grafos/caso-peor, nombre: { es: "Caso peor", en: "Worst case" } }
+errores:
+  - es: "Decir que el mejor caso es que haya pocos datos. El tamaño es el mismo en los tres casos."
+    en: "Saying that the best case is having few data. The size is the same in all three cases."
+  - es: "Dar un coste sin decir de qué caso es. Si no se dice, se entiende el peor."
+    en: "Giving a cost without saying which case it is. If it is not said, the worst is understood."

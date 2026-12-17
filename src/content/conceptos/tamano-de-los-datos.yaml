@@ -1,0 +1,14 @@
+nombre: { es: "Tamaño de los datos", en: "Data size" }
+tipo: definicion
+definicion:
+  es: "La cantidad de datos con la que trabaja el programa, que se suele llamar `n`. Al estudiar una función, lo primero es decir qué es `n`."
+  en: "The amount of data the program works with, usually called `n`. When studying a function, the first thing is to say what `n` is."
+ejemplo:
+  es: "Al buscar en un vector, `n` es la cantidad de casillas ocupadas. En una matriz hacen falta dos: filas y columnas."
+  en: "When searching an array, `n` is the number of boxes in use. A matrix needs two: rows and columns."
+relacionados:
+  - funcion-de-coste
+  - { id: grafos/tamano-de-la-entrada, nombre: { es: "Tamaño de la entrada", en: "Input size" } }
+errores:
+  - es: "Dar un coste en `n` sin decir qué es `n`."
+    en: "Giving a cost in terms of `n` without saying what `n` is."

@@ -21,7 +21,7 @@ A condensed version of each topic, for revision.
 
 ## The cost of algorithms
 
-6. How long a program takes
+6. [How long a program takes](tema-6/)
 7. The cost of recursion
 8. Faster sorting
 

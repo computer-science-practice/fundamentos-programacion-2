@@ -1,0 +1,15 @@
+nombre: { es: "Coste en memoria", en: "Memory cost" }
+tipo: definicion
+definicion:
+  es: "La memoria que un programa necesita además de la de los datos, según el tamaño. Se expresa con los mismos órdenes que el tiempo."
+  en: "The memory a program needs on top of that of the data, depending on the size. It is expressed with the same orders as time."
+ejemplo:
+  es: "Dar la vuelta a un vector con otro de apoyo es $O(n)$ en memoria; intercambiando los extremos, $O(1)$."
+  en: "Reversing an array with a second one to help is $O(n)$ in memory; by swapping the ends, $O(1)$."
+relacionados:
+  - orden-de-un-coste
+  - guardar-resultados
+  - { id: grafos/coste-espacial, nombre: { es: "Coste espacial y PSPACE", en: "Space cost and PSPACE" } }
+errores:
+  - es: "Olvidar la memoria de las llamadas recursivas que están a la vez en la pila."
+    en: "Forgetting the memory of the recursive calls that are on the stack at the same time."

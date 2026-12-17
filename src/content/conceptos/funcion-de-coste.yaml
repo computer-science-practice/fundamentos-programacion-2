@@ -1,0 +1,12 @@
+nombre: { es: "Función de coste", en: "Cost function" }
+tipo: definicion
+definicion:
+  es: "$T(n)$: los pasos que da un programa con datos de tamaño $n$."
+  en: "$T(n)$: the steps a program takes with data of size $n$."
+ejemplo:
+  es: "Sumar un vector con un `for` cuesta $T(n) = 3n + 4$ pasos. Con 100 datos, 304."
+  en: "Adding up an array with a `for` costs $T(n) = 3n + 4$ steps. With 100 items, 304."
+relacionados:
+  - contar-pasos
+  - orden-de-un-coste
+  - { id: grafos/coste-de-un-algoritmo, nombre: { es: "Coste de un algoritmo", en: "Cost of an algorithm" } }

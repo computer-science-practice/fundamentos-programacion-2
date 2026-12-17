@@ -1,0 +1,292 @@
+---
+title: 'Tema 6. Cuánto tarda un programa'
+description: Cómo saber si un programa será rápido sin ejecutarlo. Contar pasos, mejor y peor caso, la notación O, las reglas para hallar el orden y el coste en memoria.
+sidebar:
+  label: '6. Cuánto tarda un programa'
+  order: 6
+---
+
+import Crecimiento from '@computer-science-practice/toolkit/programming/components/Crecimiento.astro';
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Pasos from '@computer-science-practice/toolkit/programming/components/Pasos.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Para pintar una pared de 4 metros necesitas una tarde. ¿Y para una de 8? Dos tardes. Pero si lo que haces es presentar entre sí a los invitados de una fiesta, con el doble de invitados no hay el doble de presentaciones: hay unas cuatro veces más.
+
+Con los programas pasa igual. Lo que importa no es cuánto tardan hoy, con pocos datos, sino **cómo crece** lo que tardan cuando hay más. Este tema enseña a verlo leyendo el código.
+
+## Contar en lugar de medir
+
+<Explica concepto="medir-o-contar">
+
+Lo primero que se ocurre es coger un reloj. Pero el tiempo depende del ordenador, de lo que esté haciendo a la vez y del compilador. Con otro ordenador, la medida ya no vale.
+
+Lo que no cambia es **cuántos pasos da** el programa. Contarlos tiene dos ventajas: se puede hacer antes de ejecutarlo, y el resultado sirve para cualquier ordenador.
+
+Medir sigue siendo útil al final, para comprobar que el programa real se comporta como se esperaba.
+
+</Explica>
+
+<Explica concepto="tamano-de-los-datos">
+
+Los pasos dependen de cuántos datos haya. Esa cantidad se llama **tamaño** y se escribe `n`. Antes de contar, hay que decir qué es:
+
+| Función | Tamaño |
+|---|---|
+| Buscar en un vector | Casillas ocupadas |
+| Contar las vocales de un texto | Longitud del texto |
+| Recorrer una lista enlazada | Cantidad de nodos |
+| Sumar una matriz | Dos: filas y columnas |
+
+</Explica>
+
+<Explica concepto="contar-pasos">
+
+¿Qué es un paso? Aquí, cada **instrucción que se ejecuta** y cada **condición que se comprueba**. Esta función suma un vector:
+
+<Programa nombre="tema-6/suma" />
+
+Y esto es lo que se ejecuta cada línea con tres tamaños:
+
+<Pasos nombre="tema-6/suma" lenguaje="c" funcion="sumar" tamanos={[4, 10, 100]} formula="3n + 4" />
+
+En la línea del `for` hay tres cosas: el inicio, una vez; el incremento, $n$ veces; y la condición, $n + 1$, porque la última vez, la que sale falsa, también se comprueba. En total, $2n + 2$.
+
+</Explica>
+
+<Explica concepto="funcion-de-coste">
+
+La fórmula $T(n) = 3n + 4$ es la **función de coste**: dice los pasos para cualquier tamaño, sin ejecutar nada. Con un millón de datos serán 3 000 004.
+
+¿Son exactamente esos? Depende de qué se llame paso. Aquí `s = s + v[i]` cuenta como uno, y otra persona podría contar dos, la suma y la asignación. No pasa nada: cambiarían el 3 y el 4, pero seguiría siendo un número por $n$ más otro número. Enseguida verás que eso es lo que interesa.
+
+</Explica>
+
+## No todos los datos cuestan lo mismo
+
+<Explica concepto="mejor-y-peor-caso">
+
+Buscar en un vector puede acabar a la primera o no acabar hasta el final:
+
+<Programa nombre="tema-6/buscar" />
+
+| Caso | Dónde está `x` | Pasos |
+|---|---|---|
+| **Mejor** | En la primera casilla | 4 |
+| **Peor** | No está | $3n + 3$ |
+| **Medio** | En cualquier casilla, todas igual de probables | Los de mirar unas $n/2$ casillas |
+
+Estos son los pasos del peor caso:
+
+<Pasos nombre="tema-6/buscar" lenguaje="c" funcion="buscar" entrada="{n} 0" tamanos={[5, 50]} formula="3n + 3" />
+
+Se suele estudiar el **peor**, porque es una garantía: nunca tardará más. El medio es más realista, pero obliga a saber cómo de probable es cada dato, y casi nunca se sabe. El mejor sirve de poco: casi cualquier programa tiene un caso con suerte.
+
+Los tres casos se miran **con el mismo tamaño**. "Que el vector esté vacío" no es el mejor caso, es otro tamaño.
+
+</Explica>
+
+## Lo que importa es cómo crece
+
+<Explica concepto="como-crece-un-coste">
+
+Un programa cuesta $100n$ pasos y otro, $n^2$. ¿Cuál es mejor?
+
+| Datos | $100n$ | $n^2$ |
+|---|---|---|
+| 10 | 1000 | 100 |
+| 100 | 10 000 | 10 000 |
+| 1000 | 100 000 | 1 000 000 |
+| 10 000 | 1 000 000 | 100 000 000 |
+
+Con pocos datos gana el segundo, pero con pocos datos los dos son instantáneos. Cuando los datos crecen, el cuadrado siempre acaba perdiendo, por grande que sea el número que multiplica al otro.
+
+Dentro de una misma fórmula pasa lo mismo. En $n^2 + 3n + 4$, con $n = 1000$, el cuadrado vale un millón y el resto, 3004. Por eso, para saber cómo crece, se quitan **los términos pequeños** y **los números que multiplican**. Queda $n^2$.
+
+</Explica>
+
+<Explica concepto="orden-de-un-coste">
+
+Eso se escribe con la **notación O**. Se dice que sumar un vector es $O(n)$, "de orden $n$" o **lineal**.
+
+La definición exacta es esta: $T(n)$ es $O(f(n))$ si hay un número $c > 0$ y un tamaño $n_0$ tales que
+
+$$
+T(n) \le c \cdot f(n) \quad \text{para todo } n \ge n_0.
+$$
+
+Es decir, $f$ es un **techo**: multiplicada por algún número fijo, y a partir de algún tamaño, el coste no la pasa nunca.
+
+Con $T(n) = 3n + 4$ y $f(n) = n$ se puede tomar $c = 4$. ¿Desde cuándo se cumple $3n + 4 \le 4n$? Desde $n = 4$:
+
+| $n$ | $3n + 4$ | $4n$ | |
+|---|---|---|---|
+| 3 | 13 | 12 | Aún no |
+| 4 | 16 | 16 | Se cumple |
+| 5 | 19 | 20 | Se cumple, y ya siempre |
+
+En la práctica no hace falta buscar $c$ y $n_0$: basta con quedarse con el término que más crece, sin su número.
+
+Como es un techo, $3n + 4$ también es $O(n^2)$. Es verdad, pero es como decir que una persona mide menos de diez metros. Se da siempre el techo **más bajo** que se conozca.
+
+</Explica>
+
+## Hallar el orden leyendo el código
+
+<Explica concepto="reglas-del-coste">
+
+No hace falta contar línea a línea. Bastan cuatro reglas:
+
+| Código | Orden |
+|---|---|
+| Asignar, comparar, leer una casilla | $O(1)$, constante |
+| Un trozo **detrás** de otro | El mayor de los dos |
+| Un `if` | La condición más la rama más cara |
+| Un bucle | Las vueltas por lo que cuesta cada una |
+
+Por ejemplo:
+
+```c
+for (i = 0; i < n; i++) {
+  v[i] = 0;
+}
+for (i = 0; i < n; i++) {
+  printf("%d\n", v[i]);
+}
+```
+
+Cada bucle es $O(n)$ y van **uno detrás del otro**: el total es $O(n)$, no $O(n^2)$. Se dan $2n$ vueltas, y el 2 no cuenta.
+
+</Explica>
+
+<Explica concepto="bucles-anidados-y-coste">
+
+Cuando un bucle está **dentro** de otro, sí se multiplica. Si el de fuera da $n$ vueltas y el de dentro, $n$ en cada una, son $n \cdot n = n^2$. En una matriz de $f$ filas y $c$ columnas son $f \cdot c$.
+
+A veces las vueltas de dentro cambian. Esta función mira si hay dos datos iguales comparando cada uno con **los que van detrás**:
+
+<Programa nombre="tema-6/repetidos" />
+
+En el peor caso, sin repetidos, las comparaciones son
+
+$$
+(n - 1) + (n - 2) + \dots + 2 + 1 = \frac{n(n - 1)}{2}.
+$$
+
+¿De dónde sale? Junta la primera con la última, la segunda con la penúltima… Cada pareja suma $n$. Hay $n - 1$ números, así que son $\frac{n - 1}{2}$ parejas. Con $n = 5$: 4 + 3 + 2 + 1 = 10.
+
+Es la mitad de un cuadrado, más o menos, y por tanto también $O(n^2)$:
+
+<Pasos nombre="tema-6/repetidos" lenguaje="c" funcion={{ es: 'hayRepetidos', en: 'hasRepeats' }} entrada="{n} 0" tamanos={[5, 10, 100]} formula="3n^2/2 + 5n/2 + 3" pie="Con diez veces más datos, de 10 a 100, unas 86 veces más pasos. Cuanto mayor es el tamaño, más cerca de cien." />
+
+Y cuidado: dos bucles anidados no siempre son $O(n^2)$. Si el de dentro da siempre 10 vueltas, haya los datos que haya, el total es $10n$, o sea, $O(n)$.
+
+</Explica>
+
+<Explica concepto="coste-escondido">
+
+Una llamada ocupa una línea, pero cuesta **lo que cueste la función**. Las dos funciones de este programa cuentan cuántas veces está una letra en un texto. Solo cambia dónde se calcula la longitud:
+
+<Programa nombre="tema-6/letras" />
+
+| Longitud | `contarLento` | `contarRapido` |
+|---|---|---|
+| 10 | 287 | 58 |
+| 20 | 967 | 108 |
+| 100 | 20 807 | 508 |
+
+La lenta recorre el texto entero **en cada vuelta** para volver a saber lo que ya sabía. Es $O(n^2)$, y la rápida, $O(n)$. Con la función [[fundamentos-programacion/longitud-de-un-texto|`strlen`]] de C pasa lo mismo, porque también recorre el texto.
+
+</Explica>
+
+## Partir por la mitad
+
+<Explica concepto="dividir-por-dos">
+
+La [[fundamentos-programacion/busqueda-binaria|búsqueda binaria]] descarta en cada vuelta la mitad de lo que queda:
+
+<Programa nombre="tema-6/binaria" />
+
+¿Cuántas vueltas da? Las veces que se puede partir $n$ por 2 hasta quedarse sin nada. Con 1000 datos quedan 500, 250, 125, 62, 31, 15, 7, 3, 1 y ninguno: 10 vueltas.
+
+Esa cantidad es, más o menos, el [[matematicas/logaritmo|logaritmo]] en base 2 de $n$: el número al que hay que elevar 2 para llegar a $n$. Como $2^{10} = 1024$, con unos mil datos son unas 10. El coste es $O(\log n)$, **logarítmico**.
+
+<Pasos nombre="tema-6/binaria" lenguaje="c" funcion="buscar" entrada="{n} 2000" tamanos={[7, 63, 1023]} formula="5log(n + 1; 2) + 4" soloEsos pie="La fórmula exacta vale para 1, 3, 7, 15…, uno menos que una potencia de 2. Se busca un dato mayor que todos." />
+
+De 63 datos a 1023 hay 16 veces más, y solo 20 pasos más. Al **doblar** los datos se añade una sola vuelta.
+
+La base del logaritmo no se escribe, porque pasar de una a otra es multiplicar por un número fijo, y esos no cuentan.
+
+También es logarítmico un bucle que **dobla** su variable, como `for (i = 1; i < n; i = i * 2)`.
+
+</Explica>
+
+<Crecimiento hasta={20} programas={[
+  { nombre: 'tema-6/repetidos', lenguaje: 'c', funcion: { es: 'hayRepetidos', en: 'hasRepeats' }, entrada: '{n} 0', etiqueta: { es: 'Repetidos', en: 'Repeats' } },
+  { nombre: 'tema-6/buscar', lenguaje: 'c', funcion: { es: 'buscar', en: 'find' }, entrada: '{n} 0', etiqueta: { es: 'Lineal', en: 'Linear' } },
+  { nombre: 'tema-6/binaria', lenguaje: 'c', funcion: { es: 'buscar', en: 'find' }, entrada: '{n} 2000', etiqueta: { es: 'Binaria', en: 'Binary' } },
+]} pie="El peor caso de tres funciones de este tema: cuadrático, lineal y logarítmico." />
+
+## Los órdenes que salen siempre
+
+<Explica concepto="ordenes-habituales">
+
+Casi todos los programas caen en uno de estos. Con un ordenador que da mil millones de pasos por segundo, tardan:
+
+| Orden | Nombre | 50 datos | 1000 datos | Un millón |
+|---|---|---|---|---|
+| $1$ | Constante | Nada | Nada | Nada |
+| $\log n$ | Logarítmico | Nada | Nada | Nada |
+| $n$ | Lineal | Nada | 1 µs | 1 ms |
+| $n \log n$ | Casi lineal | 0,3 µs | 10 µs | 20 ms |
+| $n^2$ | Cuadrático | 2,5 µs | 1 ms | 17 minutos |
+| $n^3$ | Cúbico | 0,1 ms | 1 s | 32 años |
+| $2^n$ | Exponencial | 13 días | Imposible | Imposible |
+
+"Nada" es menos de una décima de microsegundo. Un microsegundo (µs) es una millonésima de segundo, y un milisegundo (ms), una milésima.
+
+Otra forma de verlo es preguntar qué pasa **al doblar los datos**:
+
+| Orden | Pasos al doblar |
+|---|---|
+| $\log n$ | Uno más, o unos pocos |
+| $n$ | El doble |
+| $n \log n$ | Un poco más del doble |
+| $n^2$ | 4 veces más |
+| $n^3$ | 8 veces más |
+| $2^n$ | El cuadrado de los que había |
+
+Sirve para comprobar un programa de verdad: mídelo con un tamaño y con el doble. Si tarda cuatro veces más, es cuadrático.
+
+¿Y comprar un ordenador mejor? Con uno el doble de rápido, en el mismo tiempo un programa lineal trata el doble de datos, y uno exponencial, **un dato más**.
+
+</Explica>
+
+## La memoria también se gasta
+
+<Explica concepto="coste-en-memoria">
+
+Del mismo modo se estudia la **memoria**. Se cuenta la que hace falta **además** de la de los datos. Aquí hay dos formas de dar la vuelta a un vector:
+
+<Programa nombre="tema-6/reves" />
+
+| | Tiempo | Memoria de más |
+|---|---|---|
+| `conOtroVector` | $O(n)$ | $O(n)$: otro vector igual de largo |
+| `enElSitio` | $O(n)$ | $O(1)$: una variable |
+
+Aquí gana la segunda. Otras veces hay que elegir, porque se puede **cambiar memoria por tiempo**: es lo que se hizo en el tema 5 al [[guardar-resultados|guardar los resultados]].
+
+</Explica>
+
+## ¿Hay que hacerlo siempre?
+
+No. Si un programa trabaja con veinte datos, escribe la versión más clara. El orden importa cuando los datos pueden ser muchos o la función se llama muchas veces. Y primero, que sea correcto: un programa rápido que se equivoca no sirve.
+
+## Para practicar
+
+1. Cuenta los pasos de una función que busca el mayor de un vector, en el mejor y en el peor caso. ¿Cambia el orden?
+2. Un programa tarda 3 segundos con 1000 datos. ¿Cuánto tardará con 4000 si es lineal? ¿Y si es cuadrático?
+3. Demuestra con la definición que $n^2 + 5n$ es $O(n^2)$: busca $c$ y $n_0$.
+4. ¿Qué orden tiene un bucle de $n$ vueltas que hace una búsqueda binaria en cada una?
+5. Si el vector está ordenado, se puede saber si hay repetidos en $O(n)$. ¿Cómo?

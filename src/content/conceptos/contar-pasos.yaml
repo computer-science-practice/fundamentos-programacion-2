@@ -1,0 +1,15 @@
+nombre: { es: "Contar los pasos", en: "Counting the steps" }
+tipo: metodo
+definicion:
+  es: "Cada instrucción que se ejecuta y cada condición que se comprueba es un paso. Para cada línea se cuenta cuántas veces se ejecuta, y se suman todas."
+  en: "Each statement that is executed and each condition that is checked is one step. For each line you count how many times it runs, and then add them all up."
+ejemplo:
+  es: "`for (i = 0; i < n; i++)`: una vez el inicio, `n + 1` la condición y `n` el incremento."
+  en: "`for (i = 0; i < n; i++)`: once the start, `n + 1` times the condition and `n` times the increment."
+relacionados:
+  - funcion-de-coste
+  - medir-o-contar
+  - { id: fundamentos-programacion/tabla-de-seguimiento, nombre: { es: "Tabla de seguimiento", en: "Trace table" } }
+errores:
+  - es: "Olvidar la última comprobación de la condición, la que sale falsa: en un bucle de `n` vueltas hay `n + 1`."
+    en: "Forgetting the last check of the condition, the one that is false: in a loop of `n` passes there are `n + 1`."

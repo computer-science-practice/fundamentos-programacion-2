@@ -1,0 +1,15 @@
+nombre: { es: "Cómo crece un coste", en: "How a cost grows" }
+tipo: definicion
+definicion:
+  es: "Con muchos datos, lo que decide es el término que más crece. Los demás términos y los números que multiplican pesan cada vez menos en la comparación."
+  en: "With a lot of data, what decides is the term that grows most. The other terms and the numbers that multiply matter less and less in the comparison."
+ejemplo:
+  es: "$100n$ y $n^2$ empatan con 100 datos. Con 10 000, el segundo da 100 veces más pasos."
+  en: "$100n$ and $n^2$ tie with 100 items. With 10,000, the second takes 100 times more steps."
+relacionados:
+  - orden-de-un-coste
+  - ordenes-habituales
+  - funcion-de-coste
+errores:
+  - es: "Elegir un programa probándolo solo con pocos datos."
+    en: "Choosing a program by testing it only with few data."
