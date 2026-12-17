@@ -1,0 +1,15 @@
+nombre: { es: "Operaciones por niveles", en: "Operations by levels" }
+tipo: metodo
+definicion:
+  es: "Cada tipo tiene sus funciones, y las de fuera llaman a las de dentro. Ninguna función se ocupa de dos niveles a la vez."
+  en: "Each type has its functions, and the outer ones call the inner ones. No function deals with two levels at once."
+ejemplo:
+  es: "`escribir` recorre las recetas y pide a `peso` lo que pesa cada una; `peso` recorre los ingredientes."
+  en: "`show` goes through the recipes and asks `weight` how much each one weighs; `weight` goes through the ingredients."
+relacionados:
+  - listas-dentro-de-estructuras
+  - nivel-de-detalle
+  - cohesion
+errores:
+  - es: "Dos bucles anidados que mezclan los punteros de los dos niveles en una sola función."
+    en: "Two nested loops that mix the pointers of both levels in a single function."

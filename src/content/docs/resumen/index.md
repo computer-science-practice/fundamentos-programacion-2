@@ -29,4 +29,4 @@ Versión condensada de cada tema, pensada para repasar.
 
 9. [Tipos abstractos y programas en varios archivos](tema-9/)
 10. [Listas dobles](tema-10/)
-11. Estructuras dentro de estructuras
+11. [Estructuras dentro de estructuras](tema-11/)

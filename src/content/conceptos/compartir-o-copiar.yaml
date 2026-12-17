@@ -1,0 +1,15 @@
+nombre: { es: "Compartir o copiar", en: "Sharing or copying" }
+tipo: regla
+definicion:
+  es: "Si un dato aparece en varios sitios y tiene que ser el mismo, se guarda una vez y se apunta a él. Si cada sitio necesita el suyo, se copia."
+  en: "If an item appears in several places and has to be the same one, it is stored once and pointed to. If each place needs its own, it is copied."
+ejemplo:
+  es: "El teléfono de Ana está una vez: al cambiarlo, cambia en todas las actividades en las que está apuntada."
+  en: "Ana's phone number is there once: when it is changed, it changes in all the activities she has signed up for."
+relacionados:
+  - dueno-de-los-datos
+  - copia-profunda
+  - { id: fundamentos-programacion/dos-punteros-un-dato, nombre: { es: "Dos punteros al mismo dato", en: "Two pointers to the same data" } }
+errores:
+  - es: "Copiar un dato que cambia: hay que actualizar todas las copias, y alguna se olvida."
+    en: "Copying an item that changes: all the copies have to be updated, and one gets forgotten."

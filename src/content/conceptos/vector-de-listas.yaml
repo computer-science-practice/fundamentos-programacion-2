@@ -1,0 +1,17 @@
+nombre: { es: "Vector de listas", en: "Array of lists" }
+tipo: metodo
+definicion:
+  es: "Un vector en el que cada casilla tiene el puntero al principio de una lista. Sirve cuando hay un número fijo de grupos y en cada uno no se sabe cuántos datos habrá."
+  en: "An array in which each box has the pointer to the start of a list. It is useful when there is a fixed number of groups and it is not known how many items each one will have."
+ejemplo:
+  es: "Una semana: 7 casillas, una por día, y en cada una la lista de las tareas de ese día."
+  en: "A week: 7 boxes, one per day, and in each one the list of that day's tasks."
+relacionados:
+  - listas-dentro-de-estructuras
+  - elegir-la-estructura
+  - que-lista-elegir
+errores:
+  - es: "No poner todas las casillas a `NULL` antes de empezar."
+    en: "Not setting all the boxes to `NULL` before starting."
+  - es: "Usar como casilla un número que llega de fuera sin comprobar que existe."
+    en: "Using a number that comes from outside as the box without checking that it exists."

@@ -1,0 +1,184 @@
+---
+title: 'Topic 11. Structures inside structures'
+description: Lists of lists, arrays of lists, the order in which memory is freed, how to copy by levels, who owns each item and how to choose the structure for a problem.
+sidebar:
+  label: '11. Structures inside structures'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '@computer-science-practice/toolkit/programming/components/Memoria.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+A filing cabinet has drawers, each drawer has folders and each folder, sheets. To find a sheet you do not look at them all: you go to the drawer, to the folder and to the sheet. And to throw the cabinet away you have to empty the folders first.
+
+Real programs store their data like this, some inside others. There is no new piece in this topic: they are the usual ones, fitted together. What you have to learn is not to get lost.
+
+## A list in each item
+
+<Explica concepto="listas-dentro-de-estructuras">
+
+A cookbook has recipes, and each recipe has ingredients. It is not known how many there are of either, so they are **two lists**, one inside the other:
+
+| Type | Fields |
+|---|---|
+| `tCookbook` | `first`, the first recipe |
+| `tRecipe` | `name`, `first`, its first ingredient, and `next`, the next recipe |
+| `tIngredient` | `name`, `grams` and `next`, the next ingredient |
+
+Each recipe has **two arrows with different jobs**: `first` goes inwards, to its ingredients, and `next` goes sideways, to another recipe.
+
+<Programa nombre="tema-11/recetas" />
+
+In the input, `R` starts a recipe and `I` adds an ingredient to the last one that was started.
+
+A recipe that has just been created has no ingredients, and that has to be written down: `n->first = NULL;`. If it is forgotten, the first traversal follows an arrow that goes nowhere.
+
+</Explica>
+
+<Explica concepto="operaciones-por-niveles">
+
+Look at how the functions are shared out:
+
+| Level | Functions |
+|---|---|
+| Cookbook | `addRecipe`, `show`, `empty` |
+| Recipe | `addIngredient`, `weight`, `emptyRecipe` |
+
+Each one works on **a single level** and, when it needs something from inside, it calls one from the next level. `show` does not know that the ingredients are a list: it just asks for the `weight` of each recipe.
+
+It is the [[diseno-descendente|top-down design]] of topic 3, with the data as a guide. If a function has one loop inside another and two pointers moving through different places, it is probably two functions.
+
+And the cost? `show` goes through the recipes and, in each one, its ingredients. It is not "quadratic": each ingredient is looked at once. With $r$ recipes and $i$ ingredients **in total**, it is $O(r + i)$.
+
+</Explica>
+
+## Freeing and copying
+
+<Explica concepto="liberar-de-dentro-a-fuera">
+
+`free(r)` frees the recipe, and nothing else. Its ingredients are still reserved, and the only arrow that led to them was in the recipe that has just been freed. It is a [[fundamentos-programacion/fuga-de-memoria|memory leak]].
+
+The rule is **from the inside out**: first what hangs from it, then the item. In `empty` there are four steps, and the order matters:
+
+1. Store the recipe in `r`.
+2. Move the start to the next one, while `r` still exists.
+3. Empty its ingredients.
+4. Free it.
+
+To check it, count: there has to be **one `free` for each `malloc`**. On this page, the program warns you at the end if something has not been freed. Try removing `emptyRecipe(r);`.
+
+</Explica>
+
+<Explica concepto="copia-por-niveles">
+
+In topic 1 you saw that copying a list with `=` does not copy it: the two [[copia-profunda|share the nodes]]. With several levels there are more places to make a mistake. You can copy the outer one properly and still share what is inside.
+
+Each level has its copy function, and each one calls that of the inner level:
+
+<Programa nombre="tema-11/copia" />
+
+<Memoria nombre="tema-11/copia" lenguaje="c" linea={73} pie="The copy is complete: a new group, with its own nodes." />
+
+The four functions are recursive and they all have the same shape: if there is nothing, nothing; if there is something, its own part, what is inside and what comes next. When **copying** you create before going on, and when **freeing** you go on before freeing.
+
+With lists of many thousands of nodes it is better to do it with loops, because there is [[profundidad-y-memoria|one open call per node]].
+
+</Explica>
+
+## An array of lists
+
+<Explica concepto="vector-de-listas">
+
+A week has seven days, and not one more. But how many tasks are there in each one? It is not known. They are two different questions, and each one has its structure:
+
+| | Is it known how many? | Structure |
+|---|---|---|
+| Days | Yes, 7 | Array |
+| Tasks of a day | No | List |
+
+Putting them together gives an array with a list in each box. The days are numbered from 0 to 6:
+
+<Programa nombre="tema-11/semana" />
+
+You get to a day **directly**, by its position, and only go through its tasks. With all the tasks in a single list you would have to look at them all to find Thursday's.
+
+Two things to be careful with:
+
+- When creating, **all** the boxes to `NULL`: they are seven empty lists, not one.
+- The day comes from outside, so it is checked before using it as a position. `main` does it, because `add` requires it in its precondition.
+
+Going through the whole week costs $O(d + n)$, with $d$ days and $n$ tasks in total. It is the same count as for the cookbook.
+
+</Explica>
+
+## Who owns each item
+
+<Explica concepto="compartir-o-copiar">
+
+A club has activities, and Ana is in chess and in theatre. Where is her phone number stored?
+
+If it is copied into both lists, the day it changes you will have to look for her in all of them. And one will be forgotten. It is better to store Ana **once** and for the lists to have a **pointer** to her:
+
+<Programa nombre="tema-11/compartir" />
+
+<Memoria nombre="tema-11/compartir" lenguaje="c" linea={63} pie="The nodes of both lists point to the same member." />
+
+The phone number is changed through `theatre`, and `chess` shows the new one. Nothing else has been updated, because there is nothing else to update.
+
+Copying is better when each place needs **what there was at that moment**. An invoice stores the price on the day it was made: if it pointed to the product, old invoices would change when the price went up.
+
+</Explica>
+
+<Explica concepto="dueno-de-los-datos">
+
+Sharing raises a question: if two lists point to Ana, who frees her? If both do, she is freed twice. If neither does, it is a leak.
+
+The answer is decided **before programming**: each item has **one owner**, and only the owner frees it. The others use it.
+
+| | Owns | Only uses |
+|---|---|---|
+| `main`, with its pointer `ana` | The members | |
+| Each activity | Its nodes | The members |
+
+That is why `empty` frees the nodes and does not touch `p->member`. Write it in the contract, as it is there: "the members still exist".
+
+There is one last thing to be careful with. If the owner wants to delete Ana, she has to be taken out of all the activities first. Otherwise, there would be nodes left pointing to a place that no longer belongs to them.
+
+</Explica>
+
+## Choosing
+
+<Explica concepto="elegir-la-estructura">
+
+You now have all the pieces: arrays, singly and doubly linked lists, stacks, queues, arrays of lists, and ways of putting some inside others. When you have a problem, ask yourself these questions, in order:
+
+1. **What operations are there?** Write them with their contracts, without thinking about how the data are stored.
+2. **Which ones are done most?** The ones done a thousand times for each one of the others.
+3. **How many items will there be?** With twenty, anything will do.
+4. **Is anything shared?** Decide on the owner.
+
+And choose the **simplest** thing that makes the frequent ones fast:
+
+| What is done most | Structure |
+|---|---|
+| Reaching by position | Array |
+| Searching, and hardly ever adding | Sorted array |
+| Seeing the items of a group, with fixed groups | Array of lists |
+| Adding and removing at one end | Stack |
+| Adding on one side and removing on the other | Queue |
+| Inserting and deleting where you are | Doubly linked list with a cursor |
+
+If you get it wrong, it does not matter, as long as the other files only use the header: [[cambiar-la-representacion|it is changed on the inside]] and that is that.
+
+</Explica>
+
+This is the end of the subject. It started with a function and its contract, and it ends with programs made of pieces that are specified, measured and changed separately. It is the way of working in any large program, in C or in another language.
+
+## Practice
+
+1. Add to the cookbook a function that finds the heaviest ingredient of all the recipes. How many functions do you divide it into?
+2. Write a function that removes a recipe from the cookbook, given its name.
+3. Draw the memory of a cookbook with two recipes and three ingredients in each one. How many `malloc` calls have been made?
+4. Add to the week a function that moves all the tasks from one day to another, without reserving new memory. What is its cost?
+5. A library has books, members and loans. Say which structures you would use, who owns each thing and why.

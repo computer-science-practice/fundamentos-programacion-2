@@ -29,4 +29,4 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 9. [Abstract types and programs in several files](tema-9/)
 10. [Doubly linked lists](tema-10/)
-11. Structures inside structures
+11. [Structures inside structures](tema-11/)

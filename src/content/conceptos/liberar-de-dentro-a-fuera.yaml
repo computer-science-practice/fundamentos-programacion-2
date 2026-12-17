@@ -1,0 +1,18 @@
+nombre: { es: "Liberar de dentro a fuera", en: "Freeing from the inside out" }
+tipo: regla
+definicion:
+  es: "Antes de liberar un dato hay que liberar lo que cuelga de él. Si se libera primero el de fuera, se pierde el puntero a lo de dentro."
+  en: "Before freeing an item you have to free what hangs from it. If the outer one is freed first, the pointer to what is inside is lost."
+ejemplo:
+  es: "`vaciarReceta(r); free(r);`, en ese orden."
+  en: "`emptyRecipe(r); free(r);`, in that order."
+relacionados:
+  - listas-dentro-de-estructuras
+  - dueno-de-los-datos
+  - { id: fundamentos-programacion/fuga-de-memoria, nombre: { es: "Fuga de memoria", en: "Memory leak" } }
+  - { id: fundamentos-programacion/vaciar-una-lista, nombre: { es: "Vaciar una lista", en: "Clearing a list" } }
+errores:
+  - es: "Un `free` de la estructura y ya está: cada `malloc` necesita el suyo."
+    en: "One `free` for the structure and that is it: each `malloc` needs its own."
+  - es: "Usar `r->sig` después de `free(r)`."
+    en: "Using `r->next` after `free(r)`."

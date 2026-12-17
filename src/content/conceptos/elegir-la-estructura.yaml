@@ -1,0 +1,16 @@
+nombre: { es: "Elegir la estructura", en: "Choosing the structure" }
+tipo: metodo
+definicion:
+  es: "Se apuntan las operaciones, cuántas veces se hace cada una y cuántos datos hay. Después se elige lo más sencillo que haga rápidas las más frecuentes."
+  en: "You write down the operations, how many times each one is done and how many items there are. Then you choose the simplest thing that makes the most frequent ones fast."
+ejemplo:
+  es: "Se busca mil veces al día y se añade una: vector ordenado."
+  en: "You search a thousand times a day and add once: sorted array."
+relacionados:
+  - que-lista-elegir
+  - vector-de-listas
+  - cambiar-la-representacion
+  - ordenes-habituales
+errores:
+  - es: "Hacer rápida una operación que se usa una vez al año y complicar todo lo demás."
+    en: "Making an operation fast that is used once a year and complicating everything else."

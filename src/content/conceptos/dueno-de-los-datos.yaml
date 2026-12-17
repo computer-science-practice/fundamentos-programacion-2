@@ -1,0 +1,17 @@
+nombre: { es: "El dueño de los datos", en: "The owner of the data" }
+tipo: regla
+definicion:
+  es: "Cada dato reservado tiene un único dueño, que es quien lo libera. Los demás pueden apuntar a él, pero no liberarlo."
+  en: "Each reserved item has a single owner, which is the one that frees it. The others may point to it, but not free it."
+ejemplo:
+  es: "La lista de ajedrez es dueña de sus nodos, pero no de los socios: al vaciarla, los socios siguen."
+  en: "The chess list owns its nodes, but not the members: when it is emptied, the members are still there."
+relacionados:
+  - compartir-o-copiar
+  - liberar-de-dentro-a-fuera
+  - { id: fundamentos-programacion/quien-libera, nombre: { es: "Quién libera", en: "Who frees" } }
+errores:
+  - es: "Que dos listas liberen el mismo dato: se libera dos veces."
+    en: "Two lists freeing the same item: it is freed twice."
+  - es: "Que el dueño libere un dato al que otros aún apuntan."
+    en: "The owner freeing an item that others still point to."

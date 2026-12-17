@@ -1,0 +1,16 @@
+nombre: { es: "Listas dentro de estructuras", en: "Lists inside structures" }
+tipo: definicion
+definicion:
+  es: "Un dato puede llevar dentro una lista propia. Basta con que uno de sus campos sea el puntero al primer nodo de esa lista."
+  en: "An item can have its own list inside. One of its fields just has to be the pointer to the first node of that list."
+ejemplo:
+  es: "Un recetario es una lista de recetas, y cada receta tiene su lista de ingredientes."
+  en: "A cookbook is a list of recipes, and each recipe has its list of ingredients."
+relacionados:
+  - operaciones-por-niveles
+  - liberar-de-dentro-a-fuera
+  - { id: fundamentos-programacion/estructuras-anidadas, nombre: { es: "Estructuras dentro de otras", en: "Nested structures" } }
+  - { id: fundamentos-programacion/lista-enlazada, nombre: { es: "Lista enlazada", en: "Linked list" } }
+errores:
+  - es: "Crear el dato y no poner su lista a `NULL`: el puntero queda sin valor."
+    en: "Creating the item and not setting its list to `NULL`: the pointer is left without a value."

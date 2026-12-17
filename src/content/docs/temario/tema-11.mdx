@@ -1,0 +1,184 @@
+---
+title: 'Tema 11. Estructuras dentro de estructuras'
+description: Listas de listas, vectores de listas, en qué orden se libera, cómo se copia por niveles, de quién es cada dato y cómo elegir la estructura para un problema.
+sidebar:
+  label: '11. Estructuras dentro de estructuras'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '@computer-science-practice/toolkit/programming/components/Memoria.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Un archivador tiene cajones, cada cajón tiene carpetas y cada carpeta, hojas. Para encontrar una hoja no se miran todas: se va al cajón, a la carpeta y a la hoja. Y para tirar el archivador hay que vaciar antes las carpetas.
+
+Los programas de verdad guardan los datos así, unos dentro de otros. No hay ninguna pieza nueva en este tema: son las de siempre, encajadas. Lo que hay que aprender es a no perderse.
+
+## Una lista en cada dato
+
+<Explica concepto="listas-dentro-de-estructuras">
+
+Un recetario tiene recetas, y cada receta tiene ingredientes. No se sabe cuántos hay de unas ni de otros, así que son **dos listas**, una dentro de otra:
+
+| Tipo | Campos |
+|---|---|
+| `tRecetario` | `primera`, la primera receta |
+| `tReceta` | `nombre`, `primero`, su primer ingrediente, y `sig`, la receta siguiente |
+| `tIngrediente` | `nombre`, `gramos` y `sig`, el ingrediente siguiente |
+
+Cada receta tiene **dos flechas con trabajos distintos**: `primero` va hacia dentro, a sus ingredientes, y `sig` va al lado, a otra receta.
+
+<Programa nombre="tema-11/recetas" />
+
+En la entrada, `R` empieza una receta e `I` añade un ingrediente a la última que se ha empezado.
+
+Una receta recién creada no tiene ingredientes, y eso hay que escribirlo: `n->primero = NULL;`. Si se olvida, el primer recorrido sigue una flecha que no va a ninguna parte.
+
+</Explica>
+
+<Explica concepto="operaciones-por-niveles">
+
+Mira cómo están repartidas las funciones:
+
+| Nivel | Funciones |
+|---|---|
+| Recetario | `ponerReceta`, `escribir`, `vaciar` |
+| Receta | `ponerIngrediente`, `peso`, `vaciarReceta` |
+
+Cada una trabaja en **un solo nivel** y, cuando necesita algo de dentro, llama a una del nivel siguiente. `escribir` no sabe que los ingredientes son una lista: solo pide el `peso` de cada receta.
+
+Es el [[diseno-descendente|diseño descendente]] del tema 3, con los datos como guía. Si una función tiene un bucle dentro de otro y dos punteros que avanzan por sitios distintos, seguramente son dos funciones.
+
+¿Y el coste? `escribir` recorre las recetas y, en cada una, sus ingredientes. No es "cuadrático": cada ingrediente se mira una vez. Con $r$ recetas e $i$ ingredientes **en total**, es $O(r + i)$.
+
+</Explica>
+
+## Liberar y copiar
+
+<Explica concepto="liberar-de-dentro-a-fuera">
+
+Con `free(r)` se libera la receta, y nada más. Sus ingredientes se quedan reservados, y la única flecha que llevaba a ellos estaba en la receta que se acaba de liberar. Es una [[fundamentos-programacion/fuga-de-memoria|fuga de memoria]].
+
+La regla es **de dentro a fuera**: primero lo que cuelga, después el dato. En `vaciar` son cuatro pasos, y el orden importa:
+
+1. Guardar en `r` la receta.
+2. Mover el principio a la siguiente, mientras `r` aún existe.
+3. Vaciar sus ingredientes.
+4. Liberarla.
+
+Para comprobarlo, cuenta: tiene que haber **un `free` por cada `malloc`**. En esta página, el programa avisa al acabar si ha quedado algo sin liberar. Prueba a quitar `vaciarReceta(r);`.
+
+</Explica>
+
+<Explica concepto="copia-por-niveles">
+
+En el tema 1 viste que copiar una lista con `=` no la copia: las dos [[copia-profunda|comparten los nodos]]. Con varios niveles hay más sitios donde equivocarse. Se puede copiar bien el de fuera y seguir compartiendo lo de dentro.
+
+Cada nivel tiene su función de copia, y cada una llama a la del nivel de dentro:
+
+<Programa nombre="tema-11/copia" />
+
+<Memoria nombre="tema-11/copia" lenguaje="c" linea={73} pie="La copia es completa: un grupo nuevo, con sus propios nodos." />
+
+Las cuatro funciones son recursivas y todas tienen la misma forma: si no hay nada, nada; si hay algo, lo suyo, lo de dentro y lo siguiente. Al **copiar** se crea antes de seguir, y al **liberar** se sigue antes de liberar.
+
+Con listas de muchos miles de nodos conviene hacerlo con bucles, porque hay [[profundidad-y-memoria|una llamada abierta por nodo]].
+
+</Explica>
+
+## Un vector de listas
+
+<Explica concepto="vector-de-listas">
+
+Una semana tiene siete días, ni uno más. Pero ¿cuántas tareas hay en cada uno? No se sabe. Son dos preguntas distintas, y cada una tiene su estructura:
+
+| | ¿Se sabe cuántos? | Estructura |
+|---|---|---|
+| Días | Sí, 7 | Vector |
+| Tareas de un día | No | Lista |
+
+Al juntarlas sale un vector con una lista en cada casilla. Los días se numeran del 0 al 6:
+
+<Programa nombre="tema-11/semana" />
+
+Se llega a un día **directamente**, por su posición, y solo se recorren sus tareas. Con todas las tareas en una sola lista habría que mirarlas todas para encontrar las del jueves.
+
+Dos cuidados:
+
+- Al crear, **todas** las casillas a `NULL`: son siete listas vacías, no una.
+- El día llega de fuera, así que se comprueba antes de usarlo como posición. Lo hace `main`, porque `poner` lo exige en su precondición.
+
+Recorrer la semana entera cuesta $O(d + n)$, con $d$ días y $n$ tareas en total. Es la misma cuenta que la del recetario.
+
+</Explica>
+
+## De quién es cada dato
+
+<Explica concepto="compartir-o-copiar">
+
+Un club tiene actividades, y Ana está en ajedrez y en teatro. ¿Dónde se guarda su teléfono?
+
+Si se copia en las dos listas, el día que lo cambie habrá que buscarla en todas. Y alguna se olvidará. Es mejor guardar a Ana **una vez** y que las listas tengan un **puntero** a ella:
+
+<Programa nombre="tema-11/compartir" />
+
+<Memoria nombre="tema-11/compartir" lenguaje="c" linea={63} pie="Los nodos de las dos listas apuntan al mismo socio." />
+
+Se cambia el teléfono a través de `teatro`, y en `ajedrez` sale el nuevo. No se ha actualizado nada más, porque no hay nada más que actualizar.
+
+Copiar es mejor cuando cada sitio necesita **lo que había en ese momento**. Una factura guarda el precio del día en que se hizo: si apuntara al producto, al subir el precio cambiarían las facturas viejas.
+
+</Explica>
+
+<Explica concepto="dueno-de-los-datos">
+
+Al compartir aparece una pregunta: si dos listas apuntan a Ana, ¿quién la libera? Si lo hacen las dos, se libera dos veces. Si no lo hace ninguna, es una fuga.
+
+La respuesta se decide **antes de programar**: cada dato tiene **un dueño**, y solo él lo libera. Los demás lo usan.
+
+| | Es dueño de | Solo usa |
+|---|---|---|
+| `main`, con su puntero `ana` | Los socios | |
+| Cada actividad | Sus nodos | Los socios |
+
+Por eso `vaciar` libera los nodos y no toca `p->socio`. Escríbelo en el contrato, como ahí: "los socios siguen existiendo".
+
+Queda un último cuidado. Si el dueño quiere borrar a Ana, antes hay que quitarla de todas las actividades. Si no, quedarían nodos apuntando a un sitio que ya no es suyo.
+
+</Explica>
+
+## Elegir
+
+<Explica concepto="elegir-la-estructura">
+
+Ya tienes todas las piezas: vectores, listas simples y dobles, pilas, colas, vectores de listas, y formas de meter unas en otras. Ante un problema, hazte estas preguntas, en orden:
+
+1. **¿Qué operaciones hay?** Escríbelas con sus contratos, sin pensar en cómo se guardan los datos.
+2. **¿Cuáles se hacen más?** Las que se hacen mil veces por cada una de las otras.
+3. **¿Cuántos datos habrá?** Con veinte, cualquier cosa vale.
+4. **¿Se comparte algo?** Decide el dueño.
+
+Y elige lo **más sencillo** que haga rápidas las frecuentes:
+
+| Lo que más se hace | Estructura |
+|---|---|
+| Llegar por la posición | Vector |
+| Buscar, y casi nunca añadir | Vector ordenado |
+| Ver los datos de un grupo, con grupos fijos | Vector de listas |
+| Añadir y quitar por un extremo | Pila |
+| Añadir por un lado y quitar por el otro | Cola |
+| Insertar y borrar donde se está | Lista doble con cursor |
+
+Si te equivocas, no pasa nada, siempre que los demás archivos solo usen la cabecera: [[cambiar-la-representacion|se cambia por dentro]] y listo.
+
+</Explica>
+
+Con esto se cierra la asignatura. Empezó con una función y su contrato, y acaba con programas hechos de piezas que se especifican, se miden y se cambian por separado. Es la forma de trabajar en cualquier programa grande, en C o en otro lenguaje.
+
+## Para practicar
+
+1. Añade al recetario una función que busque el ingrediente que más pesa de todas las recetas. ¿En cuántas funciones la divides?
+2. Escribe una función que quite del recetario una receta, dado su nombre.
+3. Dibuja la memoria de un recetario con dos recetas y tres ingredientes en cada una. ¿Cuántos `malloc` se han hecho?
+4. Añade a la semana una función que pase todas las tareas de un día a otro, sin reservar memoria nueva. ¿Cuál es su coste?
+5. Una biblioteca tiene libros, socios y préstamos. Di qué estructuras usarías, quién es el dueño de cada cosa y por qué.

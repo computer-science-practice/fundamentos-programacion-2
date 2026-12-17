@@ -29,4 +29,4 @@ A condensed version of each topic, for revision.
 
 9. [Abstract types and programs in several files](tema-9/)
 10. [Doubly linked lists](tema-10/)
-11. Structures inside structures
+11. [Structures inside structures](tema-11/)

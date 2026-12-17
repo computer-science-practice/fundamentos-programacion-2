@@ -1,0 +1,15 @@
+nombre: { es: "Copiar una estructura con niveles", en: "Copying a structure with levels" }
+tipo: metodo
+definicion:
+  es: "La copia profunda de cada nivel copia sus datos y pide al nivel de dentro la copia de lo suyo. Un solo puntero copiado con `=` ya hace que las dos compartan."
+  en: "The deep copy of each level copies its data and asks the inner level for the copy of its own. A single pointer copied with `=` is enough to make the two share."
+ejemplo:
+  es: "`n->primero = copiarNodos(g->primero);` y no `n->primero = g->primero;`."
+  en: "`n->first = copyNodes(g->first);` and not `n->first = g->first;`."
+relacionados:
+  - copia-profunda
+  - operaciones-por-niveles
+  - recursividad-con-listas
+errores:
+  - es: "Copiar solo el primer nivel: los grupos son nuevos, pero sus listas son las de antes."
+    en: "Copying only the first level: the groups are new, but their lists are the old ones."

@@ -50,4 +50,4 @@ order.
 
 9. [Abstract types and programs in several files](temario/tema-9/) · [summary](resumen/tema-9/)
 10. [Doubly linked lists](temario/tema-10/) · [summary](resumen/tema-10/)
-11. Structures inside structures
+11. [Structures inside structures](temario/tema-11/) · [summary](resumen/tema-11/)
