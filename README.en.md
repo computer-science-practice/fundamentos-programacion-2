@@ -68,7 +68,9 @@ The shared configuration, header, footer, formulas, pseudocode and C interpreter
 
 ## Deployment
 
-Every change that reaches `main` publishes the site to GitHub Pages automatically.
+Changes go in through pull requests: `main` is protected and only what passes the tests, the build
+and the site checks, which run automatically on every pull request, can be merged. Every merge into
+`main` publishes the site to GitHub Pages automatically.
 
 ## Licence
 
