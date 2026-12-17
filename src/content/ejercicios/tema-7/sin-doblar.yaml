@@ -1,0 +1,32 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- coste-exponencial
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que calcule $2^{25}$ sin pasarse del
+    límite de pasos.
+  en: This program has a mistake. Find it and fix it so that it works out $2^{25}$ without going over
+    the step limit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint f(int n) {\n  if (n == 0) {\n    return 1;\n  }\n  return f(n - 1) +\
+    \ f(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n \
+    \ return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint f(int n) {\n  if (n == 0) {\n    return 1;\n  }\n  return f(n - 1) +\
+    \ f(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n \
+    \ return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint f(int n) {\n  if (n == 0) {\n    return 1;\n  }\n  return 2 * f(n - 1);\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint f(int n) {\n  if (n == 0) {\n    return 1;\n  }\n  return 2 * f(n - 1);\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", f(n));\n  return 0;\n}\n"
+casos:
+- '25'
+- '0'
+- '3'
+pistas:
+- es: Las dos llamadas dan lo mismo.
+  en: Both calls give the same.
+explicacion:
+  es: 'Una llamada y multiplicar por 2: de exponencial a lineal.'
+  en: 'One call and multiplying by 2: from exponential to linear.'

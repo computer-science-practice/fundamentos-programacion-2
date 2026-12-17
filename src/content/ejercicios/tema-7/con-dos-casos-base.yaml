@@ -1,0 +1,20 @@
+tipo: salida
+dificultad: media
+conceptos:
+- desplegar-una-recurrencia
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint t(int n) {\n  if (n <= 1) {\n    return 1;\n  }\n  return t(n - 2) +\
+    \ 1;\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", t(10), t(11), t(100));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint t(int n) {\n  if (n <= 1) {\n    return 1;\n  }\n  return t(n - 2) +\
+    \ 1;\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", t(10), t(11), t(100));\n  return 0;\n}\n"
+pistas:
+- es: 'Baja de 2 en 2: ¿cuántas veces hasta el caso base?'
+  en: 'It goes down by 2: how many times until the base case?'
+explicacion:
+  es: Con 10 son 5 pasos hasta 0, más 1. Con 11, 5 pasos hasta 1. Es más o menos $n/2$, o sea, lineal.
+  en: With 10 there are 5 steps down to 0, plus 1. With 11, 5 steps down to 1. It is more or less $n/2$,
+    that is, linear.

@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- potencia-rapida
+- sumar-por-niveles
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint potencia(int x, int n, int *veces) {\n  *veces = *veces + 1;\n  if (n\
+    \ == 0) {\n    return 1;\n  }\n  if (n % 2 == 0) {\n    return potencia(x, n / 2, veces) * potencia(x,\
+    \ n / 2, veces);\n  }\n  return x * potencia(x, n / 2, veces) * potencia(x, n / 2, veces);\n}\n\n\
+    int main(void) {\n  int c = 0, r;\n  r = potencia(2, 8, &c);\n  printf(\"%d %d\\n\", r, c);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint power(int x, int n, int *times) {\n  *times = *times + 1;\n  if (n ==\
+    \ 0) {\n    return 1;\n  }\n  if (n % 2 == 0) {\n    return power(x, n / 2, times) * power(x, n /\
+    \ 2, times);\n  }\n  return x * power(x, n / 2, times) * power(x, n / 2, times);\n}\n\nint main(void)\
+    \ {\n  int c = 0, r;\n  r = power(2, 8, &c);\n  printf(\"%d %d\\n\", r, c);\n  return 0;\n}\n"
+pistas:
+- es: 'Dibuja el árbol por niveles: exponentes 8, 4, 2, 1 y 0.'
+  en: 'Draw the tree by levels: exponents 8, 4, 2, 1 and 0.'
+explicacion:
+  es: 1 + 2 + 4 + 8 + 16 = 31 llamadas. Con la variable `mitad` serían 5.
+  en: 1 + 2 + 4 + 8 + 16 = 31 calls. With the variable `half` it would be 5.

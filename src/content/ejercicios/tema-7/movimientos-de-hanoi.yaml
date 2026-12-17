@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- coste-exponencial
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint m(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return 2 * m(n - 1)\
+    \ + 1;\n}\n\nint main(void) {\n  int i;\n  for (i = 1; i <= 5; i++) {\n    printf(\"%d \", m(i));\n\
+    \  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint m(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return 2 * m(n - 1)\
+    \ + 1;\n}\n\nint main(void) {\n  int i;\n  for (i = 1; i <= 5; i++) {\n    printf(\"%d \", m(i));\n\
+    \  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Cada uno es el doble del anterior más 1.
+  en: Each one is twice the previous one plus 1.
+explicacion:
+  es: 'Uno menos que una potencia de 2: $2^n - 1$.'
+  en: 'One less than a power of 2: $2^n - 1$.'

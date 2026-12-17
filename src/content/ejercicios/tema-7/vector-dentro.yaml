@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- profundidad-y-memoria
+enunciado:
+  es: Una función recursiva que se llama con `n - 1` declara dentro `int aux[1000];`. Con `n` = 500, ¿cuántas
+    casillas de `aux` hay reservadas a la vez, más o menos?
+  en: A recursive function that calls itself with `n - 1` declares inside `int aux[1000];`. With `n` =
+    500, how many boxes of `aux` are reserved at once, more or less?
+opciones:
+- texto:
+    es: Medio millón
+    en: Half a million
+  correcta: true
+  porque:
+    es: Cada llamada abierta tiene el suyo.
+    en: Each open call has its own.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Las variables locales ocupan sitio.
+    en: Local variables take up room.
+- texto:
+    es: Mil
+    en: A thousand
+  porque:
+    es: No lo comparten.
+    en: They do not share it.
+- texto:
+    es: Mil quinientas
+    en: Fifteen hundred
+  porque:
+    es: Se multiplica, no se suma.
+    en: It is multiplied, not added.
+pistas:
+- es: ¿Comparten las llamadas sus variables locales?
+  en: Do the calls share their local variables?
+explicacion:
+  es: Es mejor reservarlo una vez fuera y pasarlo como parámetro.
+  en: It is better to reserve it once outside and pass it as a parameter.

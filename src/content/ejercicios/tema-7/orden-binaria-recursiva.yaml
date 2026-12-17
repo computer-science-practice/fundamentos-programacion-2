@@ -1,0 +1,50 @@
+tipo: test
+dificultad: baja
+conceptos:
+- coste-al-dividir
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(int n) {\n  if (n <= 1) {\n    return 0;\n  }\n  return 1 + f(n / 2);\n}\n"
+    en: "int f(int n) {\n  if (n <= 1) {\n    return 0;\n  }\n  return 1 + f(n / 2);\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Al doblar `n`, los pasos no se doblan.
+    en: On doubling `n`, the steps do not double.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: ¿Cuánto queda en cada llamada?
+  en: How much is left in each call?
+explicacion:
+  es: '$T(n) = T(n/2) + c$: tantas llamadas como veces se puede partir $n$ por 2.'
+  en: '$T(n) = T(n/2) + c$: as many calls as times $n$ can be halved.'

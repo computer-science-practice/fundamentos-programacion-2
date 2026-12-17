@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- profundidad-y-memoria
+enunciado:
+  es: Un vector tiene un millón de datos. ¿Qué función recursiva puede desbordar la pila?
+  en: An array has a million items. Which recursive function may overflow the stack?
+opciones:
+- texto:
+    es: La que se llama dos veces con la mitad
+    en: The one that calls itself twice with half
+  porque:
+    es: También unas 20 a la vez.
+    en: Also about 20 at once.
+- texto:
+    es: La que se llama con un dato menos
+    en: The one that calls itself with one item fewer
+  correcta: true
+  porque:
+    es: Un millón de llamadas abiertas.
+    en: A million open calls.
+- texto:
+    es: 'Ninguna: la pila no tiene límite'
+    en: 'None: the stack has no limit'
+  porque:
+    es: Sí lo tiene.
+    en: It does.
+- texto:
+    es: La que se llama una vez con la mitad
+    en: The one that calls itself once with half
+  porque:
+    es: Unas 20 abiertas.
+    en: About 20 open.
+pistas:
+- es: Cuenta los niveles, no las llamadas.
+  en: Count the levels, not the calls.
+explicacion:
+  es: Dividir es seguro para la pila; restar, no.
+  en: Dividing is safe for the stack; subtracting is not.

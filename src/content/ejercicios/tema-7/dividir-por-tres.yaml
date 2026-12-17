@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-al-dividir
+enunciado:
+  es: Si la potencia rápida partiera el exponente por 3 en lugar de por 2, con una sola llamada, ¿cambiaría
+    el orden?
+  en: If fast power split the exponent by 3 instead of by 2, with a single call, would the order change?
+opciones:
+- texto:
+    es: 'Sí: sería $O(1)$'
+    en: 'Yes: it would be $O(1)$'
+  porque:
+    es: Las llamadas siguen dependiendo de $n$.
+    en: The calls still depend on $n$.
+- texto:
+    es: 'Sí: sería $O(n/3)$'
+    en: 'Yes: it would be $O(n/3)$'
+  porque:
+    es: Se divide en cada llamada, no una vez.
+    en: It is divided in each call, not once.
+- texto:
+    es: 'No: sigue siendo logarítmico'
+    en: 'No: it is still logarithmic'
+  correcta: true
+  porque:
+    es: Cambiar la base es multiplicar por un número fijo.
+    en: Changing the base is multiplying by a fixed number.
+- texto:
+    es: 'Sí: sería $O(3^n)$'
+    en: 'Yes: it would be $O(3^n)$'
+  porque:
+    es: Solo hay una llamada.
+    en: There is only one call.
+pistas:
+- es: Con $n = 1000$, ¿cuántas veces se parte por 3?
+  en: With $n = 1000$, how many times is it split by 3?
+explicacion:
+  es: Hay menos llamadas, pero cada una hace algún producto más.
+  en: There are fewer calls, but each one does some more products.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-de-las-recurrencias
+enunciado:
+  es: Una función se llama 4 veces con la mitad de los datos y, además, recorre los datos una vez. ¿Qué
+    orden tiene?
+  en: A function calls itself 4 times with half the data and also goes through the data once. What is
+    its order?
+opciones:
+- texto:
+    es: 'Es $O(n)$: manda el recorrido'
+    en: 'It is $O(n)$: going through is in charge'
+  porque:
+    es: Eso, con una llamada.
+    en: That is with one call.
+- texto:
+    es: 'Es $O(n^2)$: $a = 4$ es mayor que $b^k = 2$'
+    en: 'It is $O(n^2)$: $a = 4$ is greater than $b^k = 2$'
+  correcta: true
+  porque:
+    es: $n^{\log_2 4} = n^2$.
+    en: $n^{\log_2 4} = n^2$.
+- texto:
+    es: 'Es $O(4^n)$: cuatro llamadas'
+    en: 'It is $O(4^n)$: four calls'
+  porque:
+    es: Eso, si restaran 1.
+    en: That is if they subtracted 1.
+- texto:
+    es: 'Es $O(n \log n)$: divide por 2 y recorre'
+    en: 'It is $O(n \log n)$: it divides by 2 and goes through'
+  porque:
+    es: Eso, con dos llamadas.
+    en: That is with two calls.
+pistas:
+- es: 'Suma los niveles con $n = 4$: 4, 8, 16.'
+  en: 'Add up the levels with $n = 4$: 4, 8, 16.'
+explicacion:
+  es: El trabajo se dobla en cada nivel, y manda el último.
+  en: The work doubles at each level, and the last one is in charge.

@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- sumar-por-niveles
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid f(int n, int nivel, int t[]) {\n  t[nivel] = t[nivel] + n;\n  if (n\
+    \ > 1) {\n    f(n / 2, nivel + 1, t);\n    f(n / 2, nivel + 1, t);\n  }\n}\n\nint main(void) {\n \
+    \ int t[4] = {0};\n  int i, s = 0;\n  f(8, 0, t);\n  for (i = 0; i < 4; i++) {\n    printf(\"%d \"\
+    , t[i]);\n    s = s + t[i];\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid f(int n, int level, int t[]) {\n  t[level] = t[level] + n;\n  if (n\
+    \ > 1) {\n    f(n / 2, level + 1, t);\n    f(n / 2, level + 1, t);\n  }\n}\n\nint main(void) {\n \
+    \ int t[4] = {0};\n  int i, s = 0;\n  f(8, 0, t);\n  for (i = 0; i < 4; i++) {\n    printf(\"%d \"\
+    , t[i]);\n    s = s + t[i];\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}\n"
+pistas:
+- es: En cada nivel hay el doble de llamadas, con la mitad de datos.
+  en: At each level there are twice as many calls, with half the data.
+explicacion:
+  es: Cada nivel suma 8 y hay 4 niveles.
+  en: Each level adds up to 8 and there are 4 levels.

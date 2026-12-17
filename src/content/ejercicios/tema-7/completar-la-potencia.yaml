@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: media
+conceptos:
+- potencia-rapida
+enunciado:
+  es: Completa el programa para que calcule `x` elevado a `n` en $O(\log n)$.
+  en: Complete the program so that it works out `x` to the power `n` in $O(\log n)$.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint potencia(int x, int n) {\n  int mitad;\n  if (n == 0) {\n    return 1;\n\
+    \  }\n  mitad = potencia(x, ____);\n  if (n % 2 == 0) {\n    return ____;\n  }\n  return ____;\n}\n\
+    \nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", potencia(x, n));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint power(int x, int n) {\n  int half;\n  if (n == 0) {\n    return 1;\n\
+    \  }\n  half = power(x, ____);\n  if (n % 2 == 0) {\n    return ____;\n  }\n  return ____;\n}\n\n\
+    int main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", power(x, n));\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - n / 2
+  - mitad * mitad
+  - mitad * mitad * x
+  en:
+  - n / 2
+  - half * half
+  - half * half * x
+casos:
+- 3 5
+- 2 10
+- 7 0
+- 5 1
+- 1 2000000
+pistas:
+- es: $x^5 = x^2 \cdot x^2 \cdot x$.
+  en: $x^5 = x^2 \cdot x^2 \cdot x$.
+explicacion:
+  es: Con exponente impar, al dividir por 2 se pierde un factor, que se añade al final.
+  en: With an odd exponent, on dividing by 2 one factor is lost, and it is added at the end.

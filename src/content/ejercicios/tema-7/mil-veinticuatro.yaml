@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- coste-al-dividir
+- desplegar-una-recurrencia
+enunciado:
+  es: Con $T(1) = 3$ y $T(n) = T(n/2) + 4$, ¿cuánto vale $T(1024)$?
+  en: With $T(1) = 3$ and $T(n) = T(n/2) + 4$, what is $T(1024)$?
+opciones:
+- texto:
+    es: Vale 40
+    en: It is 40
+  porque:
+    es: Falta el caso base.
+    en: The base case is missing.
+- texto:
+    es: Vale 43
+    en: It is 43
+  correcta: true
+  porque:
+    es: '1024 se parte 10 veces: 10 · 4 + 3.'
+    en: '1024 is halved 10 times: 10 · 4 + 3.'
+- texto:
+    es: Vale 4099
+    en: It is 4099
+  porque:
+    es: Serían 1024 llamadas.
+    en: That would be 1024 calls.
+- texto:
+    es: Vale 2051
+    en: It is 2051
+  porque:
+    es: Serían 512 llamadas.
+    en: That would be 512 calls.
+pistas:
+- es: ¿A qué hay que elevar 2 para llegar a 1024?
+  en: To what power must 2 be raised to reach 1024?
+explicacion:
+  es: Con un millón serían unos 80 pasos.
+  en: With a million it would be about 80 steps.

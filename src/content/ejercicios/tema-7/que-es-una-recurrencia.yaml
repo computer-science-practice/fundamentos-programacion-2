@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recurrencia
+enunciado:
+  es: ¿Qué es una recurrencia?
+  en: What is a recurrence?
+opciones:
+- texto:
+    es: La memoria que usan las llamadas
+    en: The memory used by the calls
+  porque:
+    es: Es otra cuenta.
+    en: That is another calculation.
+- texto:
+    es: Una función que no termina
+    en: A function that does not end
+  porque:
+    es: Tiene un caso base.
+    en: It has a base case.
+- texto:
+    es: Una fórmula del coste escrita con ella misma
+    en: A cost formula written in terms of itself
+  correcta: true
+  porque:
+    es: $T(n)$ depende de $T$ con menos datos.
+    en: $T(n)$ depends on $T$ with less data.
+- texto:
+    es: Un bucle que se repite $n$ veces
+    en: A loop that repeats $n$ times
+  porque:
+    es: Eso es código, no una fórmula.
+    en: That is code, not a formula.
+pistas:
+- es: El coste de una llamada incluye el de las llamadas que hace.
+  en: The cost of a call includes that of the calls it makes.
+explicacion:
+  es: 'Tiene dos partes, como la función: el caso base y el otro.'
+  en: 'It has two parts, like the function: the base case and the other one.'

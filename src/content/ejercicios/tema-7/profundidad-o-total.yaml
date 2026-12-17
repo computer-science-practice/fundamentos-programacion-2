@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- profundidad-y-memoria
+enunciado:
+  es: ¿De qué depende la memoria que gasta una función recursiva en llamadas?
+  en: What does the memory a recursive function uses for calls depend on?
+opciones:
+- texto:
+    es: De las que están abiertas a la vez
+    en: On those that are open at the same time
+  correcta: true
+  porque:
+    es: Al acabar una, se aprovecha su sitio.
+    en: When one ends, its place is reused.
+- texto:
+    es: De lo que tarda cada una
+    en: On how long each one takes
+  porque:
+    es: El tiempo y la memoria son dos cuentas distintas.
+    en: Time and memory are two different calculations.
+- texto:
+    es: Solo del tamaño del vector
+    en: Only on the size of the array
+  porque:
+    es: El vector no se copia en cada llamada.
+    en: The array is not copied in each call.
+- texto:
+    es: De todas las que se hacen
+    en: On all those that are made
+  porque:
+    es: No están todas a la vez.
+    en: They are not all there at once.
+pistas:
+- es: ¿Qué pasa con el sitio de una llamada cuando termina?
+  en: What happens to the place of a call when it ends?
+explicacion:
+  es: 'Es la profundidad: los niveles del árbol.'
+  en: 'It is the depth: the levels of the tree.'

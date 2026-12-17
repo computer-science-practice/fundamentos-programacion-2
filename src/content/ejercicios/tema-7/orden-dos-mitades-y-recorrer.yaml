@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- sumar-por-niveles
+- reglas-de-las-recurrencias
+enunciado:
+  es: ¿Qué orden tiene `f` con un trozo de $n$ datos?
+  en: What is the order of `f` with a part of $n$ items?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(const int v[], int ini, int fin) {\n  int i, s = 0, m = (ini + fin) / 2;\n  if (ini ==\
+      \ fin) {\n    return v[ini];\n  }\n  for (i = ini; i <= fin; i++) {\n    s = s + v[i];\n  }\n  return\
+      \ s + f(v, ini, m) + f(v, m + 1, fin);\n}\n"
+    en: "int f(const int v[], int start, int end) {\n  int i, s = 0, m = (start + end) / 2;\n  if (start\
+      \ == end) {\n    return v[start];\n  }\n  for (i = start; i <= end; i++) {\n    s = s + v[i];\n\
+      \  }\n  return s + f(v, start, m) + f(v, m + 1, end);\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Al doblar `n`, los pasos no se doblan.
+    en: On doubling `n`, the steps do not double.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: Suma el trabajo nivel a nivel.
+  en: Add up the work level by level.
+explicacion:
+  es: '$T(n) = 2T(n/2) + n$: todos los niveles cuestan $n$ y hay unos $\log_2 n$.'
+  en: '$T(n) = 2T(n/2) + n$: every level costs $n$ and there are about $\log_2 n$.'

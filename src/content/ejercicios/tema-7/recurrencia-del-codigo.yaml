@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recurrencia
+enunciado:
+  es: Una función hace un trabajo fijo, $c$, y se llama dos veces con la mitad de los datos. ¿Cuál es
+    su recurrencia?
+  en: A function does fixed work, $c$, and calls itself twice with half the data. What is its recurrence?
+opciones:
+- texto:
+    es: La de $T(n) = T(n) + c$
+    en: That of $T(n) = T(n) + c$
+  porque:
+    es: Los datos no bajarían nunca.
+    en: The data would never go down.
+- texto:
+    es: La de $T(n) = 2T(n/2) + c$
+    en: That of $T(n) = 2T(n/2) + c$
+  correcta: true
+  porque:
+    es: Dos llamadas, cada una de $n/2$.
+    en: Two calls, each with $n/2$.
+- texto:
+    es: La de $T(n) = T(n/2) + 2c$
+    en: That of $T(n) = T(n/2) + 2c$
+  porque:
+    es: Solo cuenta una llamada.
+    en: It only counts one call.
+- texto:
+    es: La de $T(n) = 2T(n - 2) + c$
+    en: That of $T(n) = 2T(n - 2) + c$
+  porque:
+    es: Dividir no es restar.
+    en: Dividing is not subtracting.
+pistas:
+- es: Escribe cuántas llamadas y de qué tamaño.
+  en: Write down how many calls and of what size.
+explicacion:
+  es: El número de delante son las llamadas, y lo de dentro, su tamaño.
+  en: The number in front is the calls, and what is inside, their size.

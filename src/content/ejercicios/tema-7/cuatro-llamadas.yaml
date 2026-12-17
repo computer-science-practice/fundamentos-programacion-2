@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- sumar-por-niveles
+- reglas-de-las-recurrencias
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid f(int n, int nivel, int t[]) {\n  int i;\n  t[nivel] = t[nivel] + n;\n\
+    \  if (n > 1) {\n    for (i = 0; i < 4; i++) {\n      f(n / 2, nivel + 1, t);\n    }\n  }\n}\n\nint\
+    \ main(void) {\n  int t[4] = {0};\n  int i;\n  f(8, 0, t);\n  for (i = 0; i < 4; i++) {\n    printf(\"\
+    %d \", t[i]);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid f(int n, int level, int t[]) {\n  int i;\n  t[level] = t[level] + n;\n\
+    \  if (n > 1) {\n    for (i = 0; i < 4; i++) {\n      f(n / 2, level + 1, t);\n    }\n  }\n}\n\nint\
+    \ main(void) {\n  int t[4] = {0};\n  int i;\n  f(8, 0, t);\n  for (i = 0; i < 4; i++) {\n    printf(\"\
+    %d \", t[i]);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántas llamadas hay en cada nivel? ¿De qué tamaño?
+  en: How many calls are there at each level? Of what size?
+explicacion:
+  es: '1 · 8, 4 · 4, 16 · 2 y 64 · 1. Cada nivel cuesta el doble, y el último, $n^2$: por eso es $O(n^2)$.'
+  en: '1 · 8, 4 · 4, 16 · 2 and 64 · 1. Each level costs twice as much, and the last one, $n^2$: that
+    is why it is $O(n^2)$.'

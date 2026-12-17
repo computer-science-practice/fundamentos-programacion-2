@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- profundidad-y-memoria
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid f(int n, int abiertas, int *maximas, int *veces) {\n  *veces = *veces\
+    \ + 1;\n  if (abiertas > *maximas) {\n    *maximas = abiertas;\n  }\n  if (n > 0) {\n    f(n - 1,\
+    \ abiertas + 1, maximas, veces);\n    f(n - 1, abiertas + 1, maximas, veces);\n  }\n}\n\nint main(void)\
+    \ {\n  int m = 0, c = 0;\n  f(6, 1, &m, &c);\n  printf(\"%d %d\\n\", m, c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid f(int n, int open, int *most, int *times) {\n  *times = *times + 1;\n\
+    \  if (open > *most) {\n    *most = open;\n  }\n  if (n > 0) {\n    f(n - 1, open + 1, most, times);\n\
+    \    f(n - 1, open + 1, most, times);\n  }\n}\n\nint main(void) {\n  int m = 0, c = 0;\n  f(6, 1,\
+    \ &m, &c);\n  printf(\"%d %d\\n\", m, c);\n  return 0;\n}\n"
+pistas:
+- es: Cuando acaba la primera llamada, su sitio queda libre para la segunda.
+  en: When the first call ends, its place is free for the second.
+explicacion:
+  es: 'Hay 127 llamadas, pero nunca más de 7 abiertas: los niveles del árbol.'
+  en: 'There are 127 calls, but never more than 7 open: the levels of the tree.'

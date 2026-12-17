@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- recurrencia
+enunciado:
+  es: Completa el programa para que calcule la recurrencia del comentario, con `n` potencia de 2.
+  en: Complete the program so that it works out the recurrence in the comment, with `n` a power of 2.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\n/* T(1) = 1, T(n) = 2 T(n / 2) + n */\nint t(int n) {\n  if (____) {\n  \
+    \  return 1;\n  }\n  return ____;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", t(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\n/* T(1) = 1, T(n) = 2 T(n / 2) + n */\nint t(int n) {\n  if (____) {\n  \
+    \  return 1;\n  }\n  return ____;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", t(n));\n  return 0;\n}\n"
+huecos:
+  es:
+  - n == 1
+  - 2 * t(n / 2) + n
+  en:
+  - n == 1
+  - 2 * t(n / 2) + n
+casos:
+- '8'
+- '1'
+- '2'
+- '64'
+pistas:
+- es: Copia el caso base y el otro, tal como están en el comentario.
+  en: Copy the base case and the other one, just as they are in the comment.
+explicacion:
+  es: Una recurrencia es ya una función recursiva. 8 · 3 + 8 = 32.
+  en: A recurrence is already a recursive function. 8 · 3 + 8 = 32.

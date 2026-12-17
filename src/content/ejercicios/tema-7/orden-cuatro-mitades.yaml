@@ -1,0 +1,60 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-de-las-recurrencias
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(int n) {\n  int i, s = 0;\n  if (n <= 1) {\n    return 1;\n  }\n  for (i = 0; i < 4; i++)\
+      \ {\n    s = s + f(n / 2);\n  }\n  return s;\n}\n"
+    en: "int f(int n) {\n  int i, s = 0;\n  if (n <= 1) {\n    return 1;\n  }\n  for (i = 0; i < 4; i++)\
+      \ {\n    s = s + f(n / 2);\n  }\n  return s;\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Lo sería con dos llamadas.
+    en: It would be with two calls.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Cúbico, $O(n^3)$
+    en: Cubic, $O(n^3)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 8.
+    en: On doubling `n`, the steps are not multiplied by 8.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: ¿Cuántas llamadas se ejecutan? Compara $a$ con $b^k$.
+  en: How many calls are run? Compare $a$ with $b^k$.
+explicacion:
+  es: 'El bucle hace 4 llamadas: $T(n) = 4T(n/2) + c$. Con $a = 4$, $b = 2$ y $k = 0$, es $n^{\log_2 4}
+    = n^2$.'
+  en: 'The loop makes 4 calls: $T(n) = 4T(n/2) + c$. With $a = 4$, $b = 2$ and $k = 0$, it is $n^{\log_2
+    4} = n^2$.'

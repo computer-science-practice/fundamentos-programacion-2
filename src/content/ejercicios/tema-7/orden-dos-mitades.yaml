@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- sumar-por-niveles
+enunciado:
+  es: ¿Qué orden tiene `f` con un trozo de $n$ datos?
+  en: What is the order of `f` with a part of $n$ items?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(const int v[], int ini, int fin) {\n  int m = (ini + fin) / 2;\n  if (ini == fin) {\n \
+      \   return v[ini];\n  }\n  return f(v, ini, m) + f(v, m + 1, fin);\n}\n"
+    en: "int f(const int v[], int start, int end) {\n  int m = (start + end) / 2;\n  if (start == end)\
+      \ {\n    return v[start];\n  }\n  return f(v, start, m) + f(v, m + 1, end);\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Lo sería con una sola llamada; aquí se ejecutan las dos.
+    en: It would be with a single call; here both are run.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: ¿Cuántas llamadas hay en el último nivel del árbol?
+  en: How many calls are there at the last level of the tree?
+explicacion:
+  es: '$T(n) = 2T(n/2) + c$: hay $2n - 1$ llamadas de trabajo fijo.'
+  en: '$T(n) = 2T(n/2) + c$: there are $2n - 1$ calls of fixed work.'

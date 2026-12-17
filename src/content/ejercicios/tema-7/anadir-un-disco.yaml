@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- coste-exponencial
+enunciado:
+  es: Resolver Hanói con 12 discos tarda 4 segundos. ¿Cuánto tardará, más o menos, con 15?
+  en: Solving Hanoi with 12 discs takes 4 seconds. How long will it take, more or less, with 15?
+opciones:
+- texto:
+    es: Unos 32 segundos
+    en: About 32 seconds
+  correcta: true
+  porque:
+    es: 'Se dobla por cada disco: 8 veces más.'
+    en: 'It doubles for each disc: 8 times more.'
+- texto:
+    es: Unos 12 segundos
+    en: About 12 seconds
+  porque:
+    es: No se multiplica por los discos que se añaden.
+    en: It is not multiplied by the discs added.
+- texto:
+    es: Unos 8 segundos
+    en: About 8 seconds
+  porque:
+    es: Eso es con 13.
+    en: That is with 13.
+- texto:
+    es: Unos 5 segundos
+    en: About 5 seconds
+  porque:
+    es: Eso, si fuera lineal.
+    en: That is if it were linear.
+pistas:
+- es: ¿Qué pasa al añadir un disco?
+  en: What happens on adding one disc?
+explicacion:
+  es: Con 22 discos tardaría más de una hora.
+  en: With 22 discs it would take over an hour.

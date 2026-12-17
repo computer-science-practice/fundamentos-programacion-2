@@ -43,7 +43,7 @@ order.
 ### The cost of algorithms
 
 6. [How long a program takes](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
-7. [The cost of recursion](temario/tema-7/) · [summary](resumen/tema-7/)
+7. [The cost of recursion](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 8. [Faster sorting](temario/tema-8/) · [summary](resumen/tema-8/)
 
 ### Building with abstract types

@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- coste-exponencial
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(int n) {\n  if (n == 0) {\n    return 1;\n  }\n  return f(n - 1) + f(n - 1);\n}\n"
+    en: "int f(int n) {\n  if (n == 0) {\n    return 1;\n  }\n  return f(n - 1) + f(n - 1);\n}\n"
+opciones:
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Al doblar `n`, los pasos no se doblan.
+    en: On doubling `n`, the steps do not double.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Cúbico, $O(n^3)$
+    en: Cubic, $O(n^3)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 8.
+    en: On doubling `n`, the steps are not multiplied by 8.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Por cuánto se multiplican las llamadas al añadir un dato?
+  en: By how much are the calls multiplied on adding one item?
+explicacion:
+  es: '$T(n) = 2T(n - 1) + c$: el doble por cada dato. Con `2 * f(n - 1)` sería lineal.'
+  en: '$T(n) = 2T(n - 1) + c$: twice as many for each item. With `2 * f(n - 1)` it would be linear.'

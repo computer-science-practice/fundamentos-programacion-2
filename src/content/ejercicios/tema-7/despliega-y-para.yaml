@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desplegar-una-recurrencia
+enunciado:
+  es: Al desplegar $T(n) = T(n - 1) + 5$ queda $T(n - k) + 5k$. Si el caso base es $T(0)$, ¿qué $k$ hay
+    que tomar?
+  en: On unfolding $T(n) = T(n - 1) + 5$ you get $T(n - k) + 5k$. If the base case is $T(0)$, which $k$
+    has to be taken?
+opciones:
+- texto:
+    es: La $k$ igual a 5
+    en: The $k$ equal to 5
+  porque:
+    es: El 5 es el trabajo de cada llamada.
+    en: The 5 is the work of each call.
+- texto:
+    es: La $k$ igual a $n$
+    en: The $k$ equal to $n$
+  correcta: true
+  porque:
+    es: Así $n - k = 0$.
+    en: That way $n - k = 0$.
+- texto:
+    es: La $k$ igual a $n/2$
+    en: The $k$ equal to $n/2$
+  porque:
+    es: Se quedaría a medias.
+    en: It would stop halfway.
+- texto:
+    es: La $k$ igual a 0
+    en: The $k$ equal to 0
+  porque:
+    es: Eso es no haber desplegado nada.
+    en: That is not having unfolded anything.
+pistas:
+- es: ¿Cuándo vale 0 lo que hay dentro de $T$?
+  en: When is what is inside $T$ equal to 0?
+explicacion:
+  es: Queda $T(n) = T(0) + 5n$.
+  en: You get $T(n) = T(0) + 5n$.

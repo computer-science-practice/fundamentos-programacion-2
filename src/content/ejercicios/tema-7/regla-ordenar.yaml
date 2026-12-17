@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-de-las-recurrencias
+enunciado:
+  es: En $T(n) = 2T(n/2) + n$, ¿cuáles son $a$, $b$ y $k$, y qué orden sale?
+  en: In $T(n) = 2T(n/2) + n$, what are $a$, $b$ and $k$, and what order comes out?
+opciones:
+- texto:
+    es: Son 2, 2 y 0, y sale $n$
+    en: They are 2, 2 and 0, and $n$ comes out
+  porque:
+    es: El trabajo propio es $n$, no fijo.
+    en: Its own work is $n$, not fixed.
+- texto:
+    es: Son 2, 2 y 1, y sale $n \log n$
+    en: They are 2, 2 and 1, and $n \log n$ comes out
+  correcta: true
+  porque:
+    es: '$a = b^k$: los niveles cuestan lo mismo.'
+    en: '$a = b^k$: the levels cost the same.'
+- texto:
+    es: Son 2, 1 y 1, y sale $2^n$
+    en: They are 2, 1 and 1, and $2^n$ comes out
+  porque:
+    es: Las llamadas dividen, no restan.
+    en: The calls divide, they do not subtract.
+- texto:
+    es: Son 1, 2 y 1, y sale $n$
+    en: They are 1, 2 and 1, and $n$ comes out
+  porque:
+    es: Hay dos llamadas.
+    en: There are two calls.
+pistas:
+- es: $a$ son las llamadas, $b$, entre cuánto se divide, y $k$, el exponente del trabajo propio.
+  en: $a$ is the calls, $b$, what it is divided by, and $k$, the exponent of its own work.
+explicacion:
+  es: Es el coste de ordenar bien, en el tema siguiente.
+  en: It is the cost of sorting well, in the next topic.

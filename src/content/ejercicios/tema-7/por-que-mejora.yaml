@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- potencia-rapida
+enunciado:
+  es: ¿Por qué la potencia rápida guarda $x^{n/2}$ en una variable?
+  en: Why does fast power keep $x^{n/2}$ in a variable?
+opciones:
+- texto:
+    es: Para no hacer dos llamadas iguales
+    en: So as not to make two equal calls
+  correcta: true
+  porque:
+    es: Con dos sería $O(n)$.
+    en: With two it would be $O(n)$.
+- texto:
+    es: Porque el resultado no cabe en un `int`
+    en: Because the result does not fit in an `int`
+  porque:
+    es: Guardarlo no cambia eso.
+    en: Keeping it does not change that.
+- texto:
+    es: Para que sea más fácil de leer, sin más
+    en: To make it easier to read, nothing more
+  porque:
+    es: Cambia el orden del coste.
+    en: It changes the order of the cost.
+- texto:
+    es: Porque `n` puede ser impar
+    en: Because `n` may be odd
+  porque:
+    es: Eso lo arregla el `if`.
+    en: The `if` takes care of that.
+pistas:
+- es: Cuenta las llamadas de las dos versiones con $n = 8$.
+  en: Count the calls of both versions with $n = 8$.
+explicacion:
+  es: Con $n = 1000$, 11 llamadas en lugar de más de mil.
+  en: With $n = 1000$, 11 calls instead of more than a thousand.

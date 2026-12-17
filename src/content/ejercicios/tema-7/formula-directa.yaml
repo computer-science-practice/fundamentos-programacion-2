@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- desplegar-una-recurrencia
+enunciado:
+  es: ¿Cuál es la fórmula directa de $T(1) = 1$, $T(n) = T(n - 1) + 5$?
+  en: What is the direct formula of $T(1) = 1$, $T(n) = T(n - 1) + 5$?
+opciones:
+- texto:
+    es: La de $T(n) = 5n - 4$
+    en: That of $T(n) = 5n - 4$
+  correcta: true
+  porque:
+    es: Con 1 da 1 y con 2, 6.
+    en: With 1 it gives 1 and with 2, 6.
+- texto:
+    es: La de $T(n) = 5n$
+    en: That of $T(n) = 5n$
+  porque:
+    es: Con 1 daría 5.
+    en: With 1 it would give 5.
+- texto:
+    es: La de $T(n) = 5n + 1$
+    en: That of $T(n) = 5n + 1$
+  porque:
+    es: Sería con $T(0) = 1$.
+    en: That would be with $T(0) = 1$.
+- texto:
+    es: La de $T(n) = n + 5$
+    en: That of $T(n) = n + 5$
+  porque:
+    es: Se suma 5 en cada llamada, no una vez.
+    en: 5 is added in each call, not once.
+pistas:
+- es: Se llega al caso base con $k = n - 1$.
+  en: The base case is reached with $k = n - 1$.
+explicacion:
+  es: $T(1) + 5(n - 1) = 1 + 5n - 5$. Se comprueba con dos o tres valores.
+  en: $T(1) + 5(n - 1) = 1 + 5n - 5$. Check it with two or three values.

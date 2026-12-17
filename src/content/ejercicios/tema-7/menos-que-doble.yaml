@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-exponencial
+enunciado:
+  es: $T(n) = T(n - 1) + T(n - 2) + c$ da menos llamadas que $2T(n - 1) + c$. ¿Cómo crece?
+  en: $T(n) = T(n - 1) + T(n - 2) + c$ gives fewer calls than $2T(n - 1) + c$. How does it grow?
+opciones:
+- texto:
+    es: También es exponencial, con una base menor
+    en: It is also exponential, with a smaller base
+  correcta: true
+  porque:
+    es: Cada dato multiplica por 1,6, más o menos.
+    en: Each item multiplies by 1.6, more or less.
+- texto:
+    es: Es logarítmico, porque es menor
+    en: It is logarithmic, because it is smaller
+  porque:
+    es: Menor que $2^n$ puede seguir siendo enorme.
+    en: Smaller than $2^n$ can still be huge.
+- texto:
+    es: Es cuadrático, por tener dos llamadas
+    en: It is quadratic, because it has two calls
+  porque:
+    es: Dos llamadas no son dos bucles.
+    en: Two calls are not two loops.
+- texto:
+    es: Es lineal, porque resta
+    en: It is linear, because it subtracts
+  porque:
+    es: Hay dos llamadas.
+    en: There are two calls.
+pistas:
+- es: Calcula $T$ para 5, 10 y 20.
+  en: Work out $T$ for 5, 10 and 20.
+explicacion:
+  es: Guardando los resultados pasa a ser $O(n)$.
+  en: Saving the results makes it $O(n)$.

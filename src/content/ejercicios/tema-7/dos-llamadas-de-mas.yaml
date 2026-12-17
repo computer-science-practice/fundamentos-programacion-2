@@ -1,0 +1,39 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- potencia-rapida
+- sumar-por-niveles
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que calcule la potencia sin pasarse del
+    límite de pasos.
+  en: This program has a mistake. Find it and fix it so that it works out the power without going over
+    the step limit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint potencia(int x, int n) {\n  if (n == 0) {\n    return 1;\n  }\n  if (n\
+    \ % 2 == 0) {\n    return potencia(x, n / 2) * potencia(x, n / 2);\n  }\n  return x * potencia(x,\
+    \ n / 2) * potencia(x, n / 2);\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n\
+    \  printf(\"%d\\n\", potencia(x, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint power(int x, int n) {\n  if (n == 0) {\n    return 1;\n  }\n  if (n %\
+    \ 2 == 0) {\n    return power(x, n / 2) * power(x, n / 2);\n  }\n  return x * power(x, n / 2) * power(x,\
+    \ n / 2);\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", power(x,\
+    \ n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint potencia(int x, int n) {\n  int mitad;\n  if (n == 0) {\n    return 1;\n\
+    \  }\n  mitad = potencia(x, n / 2);\n  if (n % 2 == 0) {\n    return mitad * mitad;\n  }\n  return\
+    \ x * mitad * mitad;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"\
+    %d\\n\", potencia(x, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint power(int x, int n) {\n  int half;\n  if (n == 0) {\n    return 1;\n\
+    \  }\n  half = power(x, n / 2);\n  if (n % 2 == 0) {\n    return half * half;\n  }\n  return x * half\
+    \ * half;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", power(x,\
+    \ n));\n  return 0;\n}\n"
+casos:
+- 1 1000000
+- 2 9
+- 3 0
+pistas:
+- es: Calcula bien, pero da demasiados pasos. ¿Qué se calcula dos veces?
+  en: It gives the right result, but takes too many steps. What is worked out twice?
+explicacion:
+  es: Con dos llamadas es $O(n)$. Guardando el resultado de una, $O(\log n)$.
+  en: With two calls it is $O(n)$. Keeping the result of one, $O(\log n)$.

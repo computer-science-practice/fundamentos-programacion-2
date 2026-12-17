@@ -1,0 +1,46 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- coste-al-dividir
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que busque sin pasarse del límite de
+    pasos.
+  en: This program has a mistake. Find it and fix it so that it searches without going over the step limit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint lugar(const int v[], int ini, int fin, int x) {\n  int m = (ini + fin)\
+    \ / 2, a, b;\n  if (ini > fin) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  a\
+    \ = lugar(v, ini, m - 1, x);\n  b = lugar(v, m + 1, fin, x);\n  if (a != -1) {\n    return a;\n  }\n\
+    \  return b;\n}\n\nint main(void) {\n  int v[10000];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n\
+    \  for (i = 0; i < n; i++) {\n    v[i] = 3 * i;\n  }\n  printf(\"%d\\n\", lugar(v, 0, n - 1, x));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint place(const int v[], int start, int end, int x) {\n  int m = (start +\
+    \ end) / 2, a, b;\n  if (start > end) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n\
+    \  }\n  a = place(v, start, m - 1, x);\n  b = place(v, m + 1, end, x);\n  if (a != -1) {\n    return\
+    \ a;\n  }\n  return b;\n}\n\nint main(void) {\n  int v[10000];\n  int i, n, x;\n  scanf(\"%d %d\"\
+    , &n, &x);\n  for (i = 0; i < n; i++) {\n    v[i] = 3 * i;\n  }\n  printf(\"%d\\n\", place(v, 0, n\
+    \ - 1, x));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint lugar(const int v[], int ini, int fin, int x) {\n  int m = (ini + fin)\
+    \ / 2;\n  if (ini > fin) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m]\
+    \ < x) {\n    return lugar(v, m + 1, fin, x);\n  }\n  return lugar(v, ini, m - 1, x);\n}\n\nint main(void)\
+    \ {\n  int v[10000];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n  for (i = 0; i < n; i++) {\n \
+    \   v[i] = 3 * i;\n  }\n  printf(\"%d\\n\", lugar(v, 0, n - 1, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint place(const int v[], int start, int end, int x) {\n  int m = (start +\
+    \ end) / 2;\n  if (start > end) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n \
+    \ if (v[m] < x) {\n    return place(v, m + 1, end, x);\n  }\n  return place(v, start, m - 1, x);\n\
+    }\n\nint main(void) {\n  int v[10000];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n  for (i = 0;\
+    \ i < n; i++) {\n    v[i] = 3 * i;\n  }\n  printf(\"%d\\n\", place(v, 0, n - 1, x));\n  return 0;\n\
+    }\n"
+casos:
+- 10000 5
+- 10 9
+- 10 0
+pistas:
+- es: El vector está ordenado. ¿Hace falta mirar en las dos mitades?
+  en: The array is sorted. Is there any need to look in both halves?
+explicacion:
+  es: Buscando en las dos, $T(n) = 2T(n/2) + c$ es $O(n)$, igual que mirarlos todos. Eligiendo una, $O(\log
+    n)$.
+  en: Searching in both, $T(n) = 2T(n/2) + c$ is $O(n)$, the same as looking at them all. Choosing one,
+    $O(\log n)$.

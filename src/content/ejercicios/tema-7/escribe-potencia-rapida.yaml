@@ -1,0 +1,41 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- potencia-rapida
+enunciado:
+  es: Escribe la función `potencia`, que da las tres últimas cifras de `x` elevado a `n` en $O(\log n)$.
+    El exponente puede ser muy grande.
+  en: Write the function `power`, which gives the last three digits of `x` to the power `n` in $O(\log
+    n)$. The exponent may be very large.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: resto de dividir x elevado a n entre 1000 */\n\
+    int potencia(int x, int n) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"\
+    %d %d\", &x, &n);\n  printf(\"%d\\n\", potencia(x, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: remainder of dividing x to the power n by 1000\
+    \ */\nint power(int x, int n) {\n  /* write here */\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"\
+    %d %d\", &x, &n);\n  printf(\"%d\\n\", power(x, n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: resto de dividir x elevado a n entre 1000 */\n\
+    int potencia(int x, int n) {\n  int mitad;\n  if (n == 0) {\n    return 1;\n  }\n  mitad = potencia(x,\
+    \ n / 2);\n  mitad = mitad * mitad % 1000;\n  if (n % 2 == 1) {\n    mitad = mitad * (x % 1000) %\
+    \ 1000;\n  }\n  return mitad;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n \
+    \ printf(\"%d\\n\", potencia(x, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: remainder of dividing x to the power n by 1000\
+    \ */\nint power(int x, int n) {\n  int half;\n  if (n == 0) {\n    return 1;\n  }\n  half = power(x,\
+    \ n / 2);\n  half = half * half % 1000;\n  if (n % 2 == 1) {\n    half = half * (x % 1000) % 1000;\n\
+    \  }\n  return half;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"\
+    %d\\n\", power(x, n));\n  return 0;\n}\n"
+casos:
+- 2 1000000
+- 7 4
+- 5 0
+- 12 3
+pistas:
+- es: Parte el exponente por la mitad y quédate con el resto después de cada producto.
+  en: Halve the exponent and keep the remainder after each product.
+explicacion:
+  es: Guardando el resto en cada paso los números no pasan de 999 · 999. Con un millón de exponente bastan
+    21 llamadas.
+  en: Keeping the remainder at each step, the numbers never go over 999 · 999. With an exponent of a million,
+    21 calls are enough.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-de-las-recurrencias
+enunciado:
+  es: ¿Qué orden tiene $T(n) = 3T(n - 1) + c$?
+  en: What is the order of $T(n) = 3T(n - 1) + c$?
+opciones:
+- texto:
+    es: El orden $3n$
+    en: The order $3n$
+  porque:
+    es: Eso, con una llamada.
+    en: That is with one call.
+- texto:
+    es: El orden $3^n$
+    en: The order $3^n$
+  correcta: true
+  porque:
+    es: Tres llamadas que solo quitan un dato.
+    en: Three calls that only remove one item.
+- texto:
+    es: El orden $\log_3 n$
+    en: The order $\log_3 n$
+  porque:
+    es: Para eso tendría que dividir.
+    en: For that it would have to divide.
+- texto:
+    es: El orden $n^3$
+    en: The order $n^3$
+  porque:
+    es: El 3 es la base, no el exponente.
+    en: The 3 is the base, not the exponent.
+pistas:
+- es: ¿Cuántas llamadas hay en el segundo nivel? ¿Y en el tercero?
+  en: How many calls are there at the second level? And at the third?
+explicacion:
+  es: '$a > 1$ y restando 1: $a^n$.'
+  en: '$a > 1$ and subtracting 1: $a^n$.'
