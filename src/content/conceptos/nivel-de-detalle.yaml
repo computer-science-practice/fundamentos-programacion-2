@@ -1,0 +1,12 @@
+nombre: { es: "Nivel de detalle", en: "Level of detail" }
+tipo: definicion
+definicion:
+  es: "Cuánto de cerca se mira el problema. Las instrucciones de una función deberían estar todas en el mismo nivel: o pasos grandes, o detalles, pero no mezclados."
+  en: "How closely the problem is looked at. The statements in a function should all be at the same level: either big steps or details, but not mixed."
+ejemplo:
+  es: "En un `main` que llama a `leer` y a `dibujar` desentona un `for` que escribe asteriscos."
+  en: "In a `main` that calls `getLaps` and `draw`, a `for` that writes asterisks is out of place."
+alias: { es: ["nivel de abstracción"], en: ["level of abstraction"] }
+relacionados:
+  - diseno-descendente
+  - cohesion

@@ -12,7 +12,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 1. [Punteros, memoria y listas](tema-1/)
 2. [Precondiciones y postcondiciones](tema-2/)
-3. Diseño descendente
+3. [Diseño descendente](tema-3/)
 
 ## Recursividad
 

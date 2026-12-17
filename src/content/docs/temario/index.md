@@ -12,7 +12,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 1. [Punteros, memoria y listas](tema-1/)
 2. [Precondiciones y postcondiciones](tema-2/)
-3. Diseño descendente
+3. [Diseño descendente](tema-3/)
 
 ## Recursividad
 

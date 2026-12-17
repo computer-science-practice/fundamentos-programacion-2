@@ -1,0 +1,15 @@
+nombre: { es: "Función provisional", en: "Stub" }
+tipo: metodo
+definicion:
+  es: "Función con la cabecera definitiva y un cuerpo de mentira, que da un valor fijo. Permite compilar y probar el resto antes de escribirla."
+  en: "Function with its final header and a fake body, which gives a fixed value. It lets you compile and test the rest before writing it."
+ejemplo:
+  es: "`int mejorRacha(const int v[], int n, int meta) { return 0; }`"
+  en: "`int bestStreak(const int v[], int n, int goal) { return 0; }`"
+alias: { es: ["resguardo"], en: ["placeholder"] }
+relacionados:
+  - diseno-descendente
+  - diseno-ascendente
+errores:
+  - es: "Olvidar que lo era. Conviene dejar un comentario que lo diga."
+    en: "Forgetting that it was one. Leave a comment saying so."

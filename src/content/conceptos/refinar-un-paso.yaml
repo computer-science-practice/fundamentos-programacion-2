@@ -1,0 +1,16 @@
+nombre: { es: "Refinar un paso", en: "Refining a step" }
+tipo: metodo
+definicion:
+  es: "Convertir un paso grande en una función: ponerle nombre, decidir qué recibe y qué da, escribir su contrato y, por último, su cuerpo con pasos más pequeños."
+  en: "Turning a big step into a function: naming it, deciding what it receives and gives, writing its contract and, last of all, its body with smaller steps."
+ejemplo:
+  es: "\"Buscar la mejor racha\" pasa a ser `int mejorRacha(const int v[], int n, int meta)`."
+  en: "\"Find the best streak\" becomes `int bestStreak(const int v[], int n, int goal)`."
+alias: { es: ["refinamiento"], en: ["refinement"] }
+relacionados:
+  - diseno-descendente
+  - contrato
+  - cuando-parar
+errores:
+  - es: "Escribir el cuerpo antes que el contrato: se acaba contando lo que hace el código en lugar de decidir lo que hacía falta."
+    en: "Writing the body before the contract: you end up telling what the code does instead of deciding what was needed."

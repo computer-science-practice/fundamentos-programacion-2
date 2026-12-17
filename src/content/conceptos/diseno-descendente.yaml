@@ -1,0 +1,16 @@
+nombre: { es: "Diseño descendente", en: "Top-down design" }
+tipo: metodo
+definicion:
+  es: "Escribir primero el programa entero en pocos pasos grandes, como si las funciones que faltan ya existieran, y después resolver cada paso de la misma manera."
+  en: "Writing the whole program first in a few big steps, as if the missing functions already existed, and then solving each step in the same way."
+ejemplo:
+  es: "`leer(v, n); dibujar(v, n); escribirRacha(v, n);`, antes de escribir ninguna de las tres."
+  en: "`getLaps(v, n); draw(v, n); writeStreak(v, n);`, before writing any of the three."
+alias: { es: ["de arriba abajo"], en: ["stepwise refinement"] }
+relacionados:
+  - refinar-un-paso
+  - nivel-de-detalle
+  - { id: fundamentos-programacion/descomposicion, nombre: { es: "Dividir en subproblemas", en: "Breaking into subproblems" } }
+errores:
+  - es: "Empezar por el detalle más difícil sin saber todavía si hará falta."
+    en: "Starting with the hardest detail before knowing whether it will be needed."

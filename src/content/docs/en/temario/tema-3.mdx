@@ -1,0 +1,195 @@
+---
+title: 'Topic 3. Top-down design'
+description: Writing a program starting from the top. Levels of detail, how to refine a step, cohesion and coupling, stubs and how to test piece by piece.
+sidebar:
+  label: '3. Top-down design'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Whoever writes a book does not start with the first sentence of chapter 7. They make a table of contents. Then, for each chapter, a list of sections. And only at the end do they write the paragraphs, when they already know what goes where.
+
+In Programming Fundamentals you saw that it is a good idea to [[fundamentos-programacion/descomposicion|split a problem]] into functions. The hard part is left: **how to find** those functions when the problem is big and you do not know where to start.
+
+## Starting at the top
+
+<Explica concepto="diseno-descendente">
+
+This is the job. Someone writes down how many laps they swim each day of the week, and wants to see one bar per day and their best streak: the days in a row they have reached 20.
+
+**Top-down design** starts with the whole program, in a few steps and **as if everything else were already done**:
+
+```c
+int main(void) {
+  int laps[DAYS];
+  getLaps(laps, DAYS);
+  draw(laps, DAYS);
+  printf("Best streak: %d\n", bestStreak(laps, DAYS, GOAL));
+  return 0;
+}
+```
+
+None of the three functions exists yet, and it does not matter. The most important decisions have been made: which parts there are, in what order they go and what data passes from one to another.
+
+Then you pick one and do **the same with it**. And so on until there is nothing left to write.
+
+</Explica>
+
+<Explica concepto="nivel-de-detalle">
+
+That `main` reads like a sentence: get the laps, draw them and tell the best streak. Everything is at the same **level of detail**.
+
+Imagine there were a `for` in the middle writing asterisks. The reader would have to go down to the detail and come back up. When in a function you see big steps mixed with details, the details are asking for their own function.
+
+</Explica>
+
+## From a step to a function
+
+<Explica concepto="refinar-un-paso">
+
+Each step is always **refined** in the same order:
+
+1. **A name** that says what it achieves: `bestStreak`.
+2. **What it receives and gives.** The array, how many days there are and the goal. It gives a number.
+3. **The contract**, as in topic 2. What it needs and what it promises.
+4. **The body**, in smaller steps.
+
+```c
+/* Pre: n >= 0 */
+/* Post: returns the most days in a row that reach goal */
+int bestStreak(const int v[], int n, int goal);
+```
+
+And the body? The best streak is the longest of all. If I knew how long the one starting on each day lasts, it would be finding a maximum. So **I take it as done** and go on:
+
+```c
+for (i = 0; i < n; i++) {
+  streak = streakFrom(v, n, i, goal);
+  if (streak > best) {
+    best = streak;
+  }
+}
+```
+
+A new function has come up, `streakFrom`. It is easier than the previous one: move forward while the goal is reached. That is the sign that things are going well: **each level is simpler than the one above**.
+
+</Explica>
+
+The result is a tree. Each function uses the ones below it:
+
+```text
+main
+├── getLaps
+├── draw
+│   └── drawBar
+└── bestStreak
+    └── streakFrom
+```
+
+And this is the whole program:
+
+<Programa nombre="tema-3/piscina" />
+
+`streakFrom` accepts a `start` equal to `n`, which is not a day. It then returns 0, and that is right: there is no streak from there.
+
+The same calculation in pseudocode, without the bars. Days go from 1 to 7, but the pieces are the same:
+
+<Programa nombre="tema-3/nivel" />
+
+<Explica concepto="cuando-parar">
+
+How far do you divide? **Stop** when all three are true:
+
+- The function is understood at a glance.
+- It does a single thing.
+- If you took out a piece, you would not know what to call it.
+
+The last one is the most useful. `drawBar` has a clear name. In contrast, `addOne(i)` says nothing that `i++` does not, and forces you to go somewhere else to read it.
+
+</Explica>
+
+## How to know whether it is well split
+
+The same problem can be divided in many ways. Two ideas help to compare them.
+
+<Explica concepto="cohesion">
+
+**Cohesion** looks inwards: whether everything the function does is about the same thing. It should be **high**.
+
+The name usually gives it away. `getAndDraw` is two tasks stuck together: if another day you want to draw data that are not read from the keyboard, it is no use.
+
+</Explica>
+
+<Explica concepto="acoplamiento">
+
+**Coupling** looks outwards: how much the function needs to know about the others. It should be **low**.
+
+| Version | What it has to know |
+|---|---|
+| `drawBar(int length)` | A number. It works in any program |
+| `drawBar(const int v[], int day)` | That there is an array, and that it is divided by 5 |
+
+The first one is better. Deciding that each asterisk is 5 laps is up to `draw`.
+
+Three habits that lower it:
+
+- **Everything comes in through the parameters.** No global variables, which anyone can change.
+- **Only what is needed.** If it uses one field, pass that field and not the whole structure. If it uses almost all of them, then yes, the structure.
+- **Important numbers too.** `bestStreak` receives the `goal`. With a 20 written inside, it would only work for this goal.
+
+</Explica>
+
+The two go together. If a function does a single thing, it usually needs little. And the reward shows when something changes: if tomorrow the bars are drawn with `#`, you have to touch **one line in one function**.
+
+Before going on, ask yourself **what is most likely to change**: the goal, the drawing, where the data come from. Each of those things should be in a single place.
+
+## Testing without waiting until the end
+
+<Explica concepto="funcion-provisional">
+
+With `main` and the contracts you can already compile. Just give each function a **stub** body, which gives a fixed value:
+
+<Programa nombre="tema-3/esqueleto" />
+
+The result is not the right one, but the **whole** program works from day one. The pieces fit, and they are replaced one by one with the real ones. If something breaks when you replace one, you know which one it is.
+
+`getLaps` is also a stub: it gives fixed data. That way you do not have to type them every time you test.
+
+</Explica>
+
+<Explica concepto="diseno-ascendente">
+
+You can also go **bottom-up**: write first the small functions, which use no other, and test them on their own. A test program with a few asserts is enough:
+
+<Programa nombre="tema-3/racha" />
+
+The cases come from the contract: a streak of one, none, one that reaches the end of the array and the limit `start = n`.
+
+</Explica>
+
+In practice they are mixed. You **design** from the top down, so as not to write anything that is not needed, and **test** from the bottom up, to build on pieces that already work.
+
+| | Top-down | Bottom-up |
+|---|---|---|
+| You start with | The whole program | The small pieces |
+| Testing needs | Stubs | A test program |
+| You soon see | Whether the parts fit | Whether each part works |
+| Risk | Finding out late that a piece is very hard | Making pieces that are not used later |
+
+So if you doubt that a piece can be done, start with it.
+
+## Going back is normal
+
+The first split is hardly ever the final one. While writing a function you find out that it lacks some data, or that two do almost the same. Then you go up a level, change the contract and carry on.
+
+Changing a contract when there are only stubs takes a minute. When they are all written, an afternoon. That is the reason for starting at the top.
+
+## Practice
+
+1. Extend the pool program so that it also says **on which day** the best streak started. Which contracts change?
+2. Design, with just the names, the contracts and the tree, a program that reads the marks of a class and writes how many there are of each, with a bar.
+3. What is wrong with `void process(int v[], int n, int option)`, which depending on `option` sorts, writes or empties the array?
+4. Write the stub body of `bool isSorted(const int v[], int n)` and a program to test it when it is real.
+5. `bestStreak` calls `streakFrom` on every day, also in the middle of a streak that has already been counted. How would you avoid it? Does its contract change?

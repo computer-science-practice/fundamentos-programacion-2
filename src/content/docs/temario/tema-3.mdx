@@ -1,0 +1,195 @@
+---
+title: 'Tema 3. Diseño descendente'
+description: Escribir un programa empezando por arriba. Niveles de detalle, cómo refinar un paso, cohesión y acoplamiento, funciones provisionales y cómo probar por partes.
+sidebar:
+  label: '3. Diseño descendente'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Quien escribe un libro no empieza por la primera frase del capítulo 7. Hace un índice. Después, de cada capítulo, una lista de apartados. Y solo al final escribe los párrafos, cuando ya sabe qué va en cada sitio.
+
+En Fundamentos viste que conviene [[fundamentos-programacion/descomposicion|partir un problema]] en funciones. Queda lo difícil: **cómo se encuentran** esas funciones cuando el problema es grande y no sabes por dónde empezar.
+
+## Empezar por arriba
+
+<Explica concepto="diseno-descendente">
+
+Este es el encargo. Alguien apunta cada día de la semana cuántos largos ha nadado, y quiere ver una barra por día y su mejor racha: los días seguidos que ha llegado a 20.
+
+El **diseño descendente** empieza por el programa entero, en pocos pasos y **como si todo lo demás ya estuviera hecho**:
+
+```c
+int main(void) {
+  int largos[DIAS];
+  leer(largos, DIAS);
+  dibujar(largos, DIAS);
+  printf("Mejor racha: %d\n", mejorRacha(largos, DIAS, META));
+  return 0;
+}
+```
+
+Ninguna de las tres funciones existe todavía, y no importa. Ya hemos tomado las decisiones más importantes: qué partes hay, en qué orden van y qué dato pasa de una a otra.
+
+Después se coge una y se hace **lo mismo con ella**. Y así hasta que no quede nada por escribir.
+
+</Explica>
+
+<Explica concepto="nivel-de-detalle">
+
+Ese `main` se lee como una frase: leer, dibujar y decir la mejor racha. Todo está en el mismo **nivel de detalle**.
+
+Imagina que en medio hubiera un `for` que escribe asteriscos. Quien lo lee tendría que bajar al detalle y volver a subir. Cuando en una función ves pasos grandes mezclados con detalles, los detalles piden su propia función.
+
+</Explica>
+
+## De un paso a una función
+
+<Explica concepto="refinar-un-paso">
+
+Cada paso se **refina** siempre en el mismo orden:
+
+1. **Un nombre** que diga qué consigue: `mejorRacha`.
+2. **Qué recibe y qué da.** El vector, cuántos días son y la meta. Da un número.
+3. **El contrato**, como en el tema 2. Qué necesita y qué promete.
+4. **El cuerpo**, en pasos más pequeños.
+
+```c
+/* Pre: n >= 0 */
+/* Post: devuelve cuántos días seguidos, como mucho, llegan a meta */
+int mejorRacha(const int v[], int n, int meta);
+```
+
+¿Y el cuerpo? La mejor racha es la mayor de todas. Si supiera cuánto dura la que empieza en cada día, sería buscar un máximo. Pues **lo doy por hecho** y sigo:
+
+```c
+for (i = 0; i < n; i++) {
+  racha = rachaDesde(v, n, i, meta);
+  if (racha > mejor) {
+    mejor = racha;
+  }
+}
+```
+
+Ha salido una función nueva, `rachaDesde`. Es más fácil que la anterior: avanzar mientras se llegue a la meta. Esa es la señal de que se va bien: **cada nivel es más sencillo que el de encima**.
+
+</Explica>
+
+El resultado es un árbol. Cada función usa las que tiene debajo:
+
+```text
+main
+├── leer
+├── dibujar
+│   └── dibujarBarra
+└── mejorRacha
+    └── rachaDesde
+```
+
+Y este es el programa entero:
+
+<Programa nombre="tema-3/piscina" />
+
+`rachaDesde` acepta `desde` igual a `n`, que no es ningún día. Entonces devuelve 0, y está bien: desde ahí no hay ninguna racha.
+
+El mismo cálculo en pseudocódigo, sin las barras. Los días van del 1 al 7, pero las piezas son las mismas:
+
+<Programa nombre="tema-3/nivel" />
+
+<Explica concepto="cuando-parar">
+
+¿Hasta dónde se divide? **Para** cuando se cumplan las tres:
+
+- La función se entiende de un vistazo.
+- Hace una sola cosa.
+- Si sacaras un trozo, no sabrías qué nombre ponerle.
+
+Lo último es lo más útil. `dibujarBarra` tiene un nombre claro. En cambio, `sumarUno(i)` no dice nada que no diga `i++`, y obliga a ir a otro sitio para leerlo.
+
+</Explica>
+
+## Cómo saber si está bien partido
+
+Un mismo problema se puede dividir de muchas formas. Dos ideas ayudan a comparar.
+
+<Explica concepto="cohesion">
+
+La **cohesión** mira hacia dentro: si todo lo que hace la función va de lo mismo. Conviene que sea **alta**.
+
+El nombre suele delatarla. `leerYDibujar` son dos tareas pegadas: si otro día quieres dibujar unos datos que no se leen del teclado, no te sirve.
+
+</Explica>
+
+<Explica concepto="acoplamiento">
+
+El **acoplamiento** mira hacia fuera: cuánto necesita saber la función de las demás. Conviene que sea **bajo**.
+
+| Versión | Qué tiene que saber |
+|---|---|
+| `dibujarBarra(int largo)` | Un número. Sirve en cualquier programa |
+| `dibujarBarra(const int v[], int dia)` | Que hay un vector, y que se divide entre 5 |
+
+La primera es mejor. Decidir que cada asterisco son 5 largos es cosa de `dibujar`.
+
+Tres costumbres que lo bajan:
+
+- **Todo entra por los parámetros.** Nada de variables globales, que cualquiera puede cambiar.
+- **Solo lo necesario.** Si usa un campo, se pasa ese campo y no la estructura entera. Si usa casi todos, entonces sí, la estructura.
+- **Los números importantes, también.** `mejorRacha` recibe la `meta`. Con un 20 escrito dentro, solo valdría para esta meta.
+
+</Explica>
+
+Las dos van juntas. Si una función hace una sola cosa, suele necesitar poco. Y el premio se ve cuando algo cambia: si mañana las barras se dibujan con `#`, hay que tocar **una línea de una función**.
+
+Antes de seguir, conviene preguntarse **qué es lo que más probablemente cambiará**: la meta, el dibujo, de dónde salen los datos. Cada una de esas cosas debería estar en un solo sitio.
+
+## Probar sin esperar al final
+
+<Explica concepto="funcion-provisional">
+
+Con el `main` y los contratos ya se puede compilar. Basta con poner a cada función un cuerpo **provisional**, que dé un valor fijo:
+
+<Programa nombre="tema-3/esqueleto" />
+
+El resultado no es el bueno, pero el programa **entero** funciona desde el primer día. Las piezas encajan, y se van cambiando una a una por las de verdad. Si al cambiar una algo se rompe, ya sabes cuál es.
+
+`leer` también es provisional: da datos fijos. Así no hay que escribirlos cada vez que se prueba.
+
+</Explica>
+
+<Explica concepto="diseno-ascendente">
+
+También se puede ir **de abajo arriba**: escribir primero las funciones pequeñas, que no usan a ninguna otra, y probarlas solas. Un programa de prueba con unos cuantos `assert` es suficiente:
+
+<Programa nombre="tema-3/racha" />
+
+Los casos salen del contrato: una racha de uno, ninguna, una que llega al final del vector y el límite `desde = n`.
+
+</Explica>
+
+En la práctica se mezclan. Se **diseña** de arriba abajo, para no escribir nada que no haga falta, y se **prueba** de abajo arriba, para construir sobre piezas que ya van bien.
+
+| | De arriba abajo | De abajo arriba |
+|---|---|---|
+| Se empieza por | El programa entero | Las piezas pequeñas |
+| Para probar hace falta | Funciones provisionales | Un programa de prueba |
+| Se ve pronto | Si las partes encajan | Si cada parte funciona |
+| Riesgo | Descubrir tarde que una pieza es muy difícil | Hacer piezas que luego no se usan |
+
+Por eso, si dudas de que una pieza se pueda hacer, empieza por ella.
+
+## Volver atrás es normal
+
+El primer reparto casi nunca es el definitivo. Al escribir una función se descubre que le falta un dato, o que dos hacen casi lo mismo. Entonces se sube un nivel, se cambia el contrato y se sigue.
+
+Cambiar un contrato cuando solo hay funciones provisionales cuesta un minuto. Cuando están todas escritas, una tarde. Esa es la razón de empezar por arriba.
+
+## Para practicar
+
+1. Amplía el programa de la piscina para que diga también **qué día** empezó la mejor racha. ¿Qué contratos cambian?
+2. Diseña, solo con los nombres, los contratos y el árbol, un programa que lea las notas de una clase y escriba cuántas hay de cada, con una barra.
+3. ¿Qué tiene de malo `void procesar(int v[], int n, int opcion)`, que según `opcion` ordena, escribe o vacía el vector?
+4. Escribe el cuerpo provisional de `bool estaOrdenado(const int v[], int n)` y un programa que la pruebe cuando sea de verdad.
+5. `mejorRacha` llama a `rachaDesde` en cada día, también en medio de una racha que ya se ha contado. ¿Cómo lo evitarías? ¿Cambia su contrato?

@@ -1,0 +1,50 @@
+const
+  DIAS: integer = 7;
+  META: integer = 20;
+end const
+
+action leer(out v: vector [DIAS] of integer)
+  var
+    i: integer;
+  end var
+  for i := 1 to DIAS do
+    v[i] := readInteger();
+  end for
+end action
+
+{ Post: devuelve cuántos días seguidos llegan a la meta, contando desde ese }
+function rachaDesde(v: vector [DIAS] of integer, desde: integer): integer
+  var
+    i: integer;
+  end var
+  i := desde;
+  while i ≤ DIAS and v[i] ≥ META do
+    i := i + 1;
+  end while
+  return i - desde;
+end function
+
+{ Post: devuelve cuántos días seguidos, como mucho, llegan a la meta }
+function mejorRacha(v: vector [DIAS] of integer): integer
+  var
+    i, racha, mejor: integer;
+  end var
+  mejor := 0;
+  for i := 1 to DIAS do
+    racha := rachaDesde(v, i);
+    if racha > mejor then
+      mejor := racha;
+    end if
+  end for
+  return mejor;
+end function
+
+algorithm piscina
+  var
+    largos: vector [DIAS] of integer;
+  end var
+  leer(largos);
+  writeString("Mejor racha: ");
+  writeInteger(mejorRacha(largos));
+  writeString("\n");
+end algorithm

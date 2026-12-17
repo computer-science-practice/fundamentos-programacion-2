@@ -1,0 +1,11 @@
+nombre: { es: "Cuándo dejar de dividir", en: "When to stop dividing" }
+tipo: regla
+definicion:
+  es: "Una función ya no se divide más si se entiende de un vistazo, hace una sola cosa y un trozo suyo no tendría un nombre claro."
+  en: "A function is not divided further if it is understood at a glance, does a single thing and no piece of it would have a clear name."
+relacionados:
+  - refinar-un-paso
+  - cohesion
+errores:
+  - es: "Hacer funciones de una línea que no dicen más que la propia línea, como `sumarUno(i)`."
+    en: "Making one-line functions that say no more than the line itself, such as `addOne(i)`."

@@ -12,7 +12,7 @@ A condensed version of each topic, for revision.
 
 1. [Pointers, memory and lists](tema-1/)
 2. [Preconditions and postconditions](tema-2/)
-3. Top-down design
+3. [Top-down design](tema-3/)
 
 ## Recursion
 

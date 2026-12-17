@@ -1,0 +1,12 @@
+nombre: { es: "Cohesión", en: "Cohesion" }
+tipo: regla
+definicion:
+  es: "Lo unidas que están entre sí las cosas que hace una función. Es alta si todo sirve para una sola tarea. Se busca que sea alta."
+  en: "How closely related the things a function does are. It is high if everything serves a single task. It should be high."
+ejemplo:
+  es: "`leerYCalcularMedia` tiene poca: son dos tareas. Su nombre lo delata."
+  en: "`readAndAverage` has little: it is two tasks. Its name gives it away."
+relacionados:
+  - acoplamiento
+  - nivel-de-detalle
+  - { id: fundamentos-programacion/descomposicion, nombre: { es: "Dividir en subproblemas", en: "Breaking into subproblems" } }

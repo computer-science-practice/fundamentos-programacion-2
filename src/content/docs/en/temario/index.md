@@ -12,7 +12,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 1. [Pointers, memory and lists](tema-1/)
 2. [Preconditions and postconditions](tema-2/)
-3. Top-down design
+3. [Top-down design](tema-3/)
 
 ## Recursion
 

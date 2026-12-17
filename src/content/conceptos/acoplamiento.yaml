@@ -1,0 +1,15 @@
+nombre: { es: "Acoplamiento", en: "Coupling" }
+tipo: regla
+definicion:
+  es: "Cuánto depende una función de las demás. Es bajo si solo necesita lo que recibe por sus parámetros, y solo lo justo. Se busca que sea bajo."
+  en: "How much a function depends on the others. It is low if it only needs what it receives through its parameters, and no more than necessary. It should be low."
+ejemplo:
+  es: "`dibujarBarra(int largo)` no sabe que los datos vienen de una piscina: sirve en cualquier programa."
+  en: "`drawBar(int length)` does not know that the data come from a pool: it works in any program."
+relacionados:
+  - cohesion
+  - { id: fundamentos-programacion/parametros-y-argumentos, nombre: { es: "Parámetros y argumentos", en: "Parameters and arguments" } }
+  - { id: fundamentos-programacion/ambito, nombre: { es: "Ámbito y variables locales", en: "Scope and local variables" } }
+errores:
+  - es: "Pasar una estructura entera a una función que solo usa un campo."
+    en: "Passing a whole structure to a function that only uses one field."

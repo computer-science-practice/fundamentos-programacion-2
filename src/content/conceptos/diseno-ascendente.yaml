@@ -1,0 +1,13 @@
+nombre: { es: "De abajo arriba", en: "Bottom-up" }
+tipo: metodo
+definicion:
+  es: "Escribir y probar primero las funciones pequeñas, que no dependen de nadie, y usarlas después para hacer las grandes."
+  en: "Writing and testing first the small functions, which depend on nobody, and then using them to build the big ones."
+ejemplo:
+  es: "Se prueba `rachaDesde` con un programa de cuatro `assert` antes de que exista `mejorRacha`."
+  en: "`streakFrom` is tested with a program of four asserts before `bestStreak` exists."
+alias: { es: ["diseño ascendente"], en: ["bottom-up design"] }
+relacionados:
+  - diseno-descendente
+  - funcion-provisional
+  - { id: fundamentos-programacion/caso-de-prueba, nombre: { es: "Caso de prueba", en: "Test case" } }
