@@ -7,11 +7,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nvoid poner(tNodo\
-    \ **p, tNodo *n) {\n  n->sig = *p;\n  *p = n;\n}\n\nint main(void) {\n  tNodo a = {1, NULL}, b = {2,\
-    \ NULL}, c = {3, NULL};\n  tNodo *l = NULL;\n  poner(&l, &a);\n  poner(&l, &c);\n  poner(&l, &b);\n\
-    \  printf(\"%d %d %d\\n\", l->dato, l->sig->dato, l->sig->sig->dato);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nvoid\
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nvoid\
+    \ poner(tNodo **p, tNodo *n) {\n  n->sig = *p;\n  *p = n;\n}\n\nint main(void) {\n  tNodo a = {1,\
+    \ NULL}, b = {2, NULL}, c = {3, NULL};\n  tNodo *l = NULL;\n  poner(&l, &a);\n  poner(&l, &c);\n \
+    \ poner(&l, &b);\n  printf(\"%d %d %d\\n\", l->dato, l->sig->dato, l->sig->sig->dato);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nvoid\
     \ put(tNode **p, tNode *n) {\n  n->next = *p;\n  *p = n;\n}\n\nint main(void) {\n  tNode a = {1, NULL},\
     \ b = {2, NULL}, c = {3, NULL};\n  tNode *l = NULL;\n  put(&l, &a);\n  put(&l, &c);\n  put(&l, &b);\n\
     \  printf(\"%d %d %d\\n\", l->item, l->next->item, l->next->next->item);\n  return 0;\n}\n"

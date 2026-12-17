@@ -9,21 +9,21 @@ enunciado:
     in `n`, which is greater than 0.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint cuantos(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
-    \ 10 == c) {\n    return 1 + cuantos(n / 10, c);\n  }\n  return 1 + cuantos(n / 10, c);\n}\n\nint\
+  es: "#include <stdio.h>\n\nint cuantos(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n\
+    \ % 10 == c) {\n    return 1 + cuantos(n / 10, c);\n  }\n  return 1 + cuantos(n / 10, c);\n}\n\nint\
     \ main(void) {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", cuantos(n, c));\n  return\
     \ 0;\n}\n"
-  en: "#include <stdio.h>\nint howMany(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
-    \ 10 == c) {\n    return 1 + howMany(n / 10, c);\n  }\n  return 1 + howMany(n / 10, c);\n}\n\nint\
+  en: "#include <stdio.h>\n\nint howMany(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n\
+    \ % 10 == c) {\n    return 1 + howMany(n / 10, c);\n  }\n  return 1 + howMany(n / 10, c);\n}\n\nint\
     \ main(void) {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", howMany(n, c));\n  return\
     \ 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nint cuantos(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
-    \ 10 == c) {\n    return 1 + cuantos(n / 10, c);\n  }\n  return cuantos(n / 10, c);\n}\n\nint main(void)\
+  es: "#include <stdio.h>\n\nint cuantos(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n\
+    \ % 10 == c) {\n    return 1 + cuantos(n / 10, c);\n  }\n  return cuantos(n / 10, c);\n}\n\nint main(void)\
     \ {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", cuantos(n, c));\n  return 0;\n\
     }\n"
-  en: "#include <stdio.h>\nint howMany(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
-    \ 10 == c) {\n    return 1 + howMany(n / 10, c);\n  }\n  return howMany(n / 10, c);\n}\n\nint main(void)\
+  en: "#include <stdio.h>\n\nint howMany(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n\
+    \ % 10 == c) {\n    return 1 + howMany(n / 10, c);\n  }\n  return howMany(n / 10, c);\n}\n\nint main(void)\
     \ {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", howMany(n, c));\n  return 0;\n\
     }\n"
 casos:

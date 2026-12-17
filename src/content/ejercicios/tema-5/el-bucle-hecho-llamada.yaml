@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint sumar(const int v[], int n, int i, int s) {\n  if (i >= n) {\n    return\
+  es: "#include <stdio.h>\n\nint sumar(const int v[], int n, int i, int s) {\n  if (i >= n) {\n    return\
     \ s;\n  }\n  return sumar(v, n, i + 2, s + v[i]);\n}\n\nint main(void) {\n  int v[5] = {1, 2, 3, 4,\
     \ 5};\n  printf(\"%d %d\\n\", sumar(v, 5, 0, 0), sumar(v, 5, 1, 10));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint addUp(const int v[], int n, int i, int s) {\n  if (i >= n) {\n    return\
+  en: "#include <stdio.h>\n\nint addUp(const int v[], int n, int i, int s) {\n  if (i >= n) {\n    return\
     \ s;\n  }\n  return addUp(v, n, i + 2, s + v[i]);\n}\n\nint main(void) {\n  int v[5] = {1, 2, 3, 4,\
     \ 5};\n  printf(\"%d %d\\n\", addUp(v, 5, 0, 0), addUp(v, 5, 1, 10));\n  return 0;\n}\n"
 pistas:

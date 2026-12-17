@@ -7,12 +7,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint doble(int x) {\n  return 2 * x;\n}\n\nint conTasa(int x) {\n  return x\
-    \ + 5;\n}\n\nvoid escribir(int x) {\n  printf(\"Total: %d\\n\", x);\n}\n\nint main(void) {\n  int\
+  es: "#include <stdio.h>\n\nint doble(int x) {\n  return 2 * x;\n}\n\nint conTasa(int x) {\n  return\
+    \ x + 5;\n}\n\nvoid escribir(int x) {\n  printf(\"Total: %d\\n\", x);\n}\n\nint main(void) {\n  int\
     \ x = 10;\n  x = doble(x);\n  x = conTasa(x);\n  escribir(x);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint twice(int x) {\n  return 2 * x;\n}\n\nint withFee(int x) {\n  return x\
-    \ + 5;\n}\n\nvoid show(int x) {\n  printf(\"Total: %d\\n\", x);\n}\n\nint main(void) {\n  int x =\
-    \ 10;\n  x = twice(x);\n  x = withFee(x);\n  show(x);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint twice(int x) {\n  return 2 * x;\n}\n\nint withFee(int x) {\n  return\
+    \ x + 5;\n}\n\nvoid show(int x) {\n  printf(\"Total: %d\\n\", x);\n}\n\nint main(void) {\n  int x\
+    \ = 10;\n  x = twice(x);\n  x = withFee(x);\n  show(x);\n  return 0;\n}\n"
 pistas:
 - es: Sigue los tres pasos de `main`, uno detrás de otro.
   en: Follow the three steps of `main`, one after another.

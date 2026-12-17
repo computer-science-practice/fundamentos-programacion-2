@@ -7,13 +7,13 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\ntNodo\
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\ntNodo\
     \ *quitar(tNodo *p, int x) {\n  if (p == NULL) {\n    return NULL;\n  }\n  if (p->dato == x) {\n \
     \   return p->sig;\n  }\n  p->sig = quitar(p->sig, x);\n  return p;\n}\n\nint main(void) {\n  tNodo\
     \ c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  tNodo *l = quitar(&a, 20);\n  printf(\"%d %d\\n\"\
     , l->dato, l->sig->dato);\n  l = quitar(l, 10);\n  printf(\"%d %d\\n\", l->dato, l->sig == NULL);\n\
     \  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\ntNode\
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\ntNode\
     \ *removeOne(tNode *p, int x) {\n  if (p == NULL) {\n    return NULL;\n  }\n  if (p->item == x) {\n\
     \    return p->next;\n  }\n  p->next = removeOne(p->next, x);\n  return p;\n}\n\nint main(void) {\n\
     \  tNode c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  tNode *l = removeOne(&a, 20);\n  printf(\"\

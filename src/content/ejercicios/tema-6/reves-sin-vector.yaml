@@ -7,13 +7,14 @@ enunciado:
   en: Complete the program so that it reverses the array without using another one.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid reves(int v[], int n) {\n  int i, aux;\n  for (i = 0; i < ____; i++) {\n\
-    \    aux = v[i];\n    v[i] = ____;\n    v[n - 1 - i] = aux;\n  }\n}\n\nint main(void) {\n  int v[6];\n\
-    \  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n\
-    \  reves(v, n);\n  for (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid backwards(int v[], int n) {\n  int i, aux;\n  for (i = 0; i < ____; i++)\
+  es: "#include <stdio.h>\n\nvoid reves(int v[], int n) {\n  int i, aux;\n  for (i = 0; i < ____; i++)\
     \ {\n    aux = v[i];\n    v[i] = ____;\n    v[n - 1 - i] = aux;\n  }\n}\n\nint main(void) {\n  int\
     \ v[6];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n\
+    \  }\n  reves(v, n);\n  for (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nvoid backwards(int v[], int n) {\n  int i, aux;\n  for (i = 0; i < ____;\
+    \ i++) {\n    aux = v[i];\n    v[i] = ____;\n    v[n - 1 - i] = aux;\n  }\n}\n\nint main(void) {\n\
+    \  int v[6];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n\
     \  }\n  backwards(v, n);\n  for (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return\
     \ 0;\n}\n"
 huecos:

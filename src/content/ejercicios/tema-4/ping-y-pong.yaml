@@ -7,11 +7,11 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid pong(int n);\n\nvoid ping(int n) {\n  if (n > 0) {\n    printf(\"A%d \"\
-    , n);\n    pong(n - 1);\n  }\n}\n\nvoid pong(int n) {\n  if (n > 0) {\n    printf(\"B%d \", n);\n\
+  es: "#include <stdio.h>\n\nvoid pong(int n);\n\nvoid ping(int n) {\n  if (n > 0) {\n    printf(\"A%d\
+    \ \", n);\n    pong(n - 1);\n  }\n}\n\nvoid pong(int n) {\n  if (n > 0) {\n    printf(\"B%d \", n);\n\
     \    ping(n / 2);\n  }\n}\n\nint main(void) {\n  ping(10);\n  printf(\"fin\\n\");\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid pong(int n);\n\nvoid ping(int n) {\n  if (n > 0) {\n    printf(\"A%d \"\
-    , n);\n    pong(n - 1);\n  }\n}\n\nvoid pong(int n) {\n  if (n > 0) {\n    printf(\"B%d \", n);\n\
+  en: "#include <stdio.h>\n\nvoid pong(int n);\n\nvoid ping(int n) {\n  if (n > 0) {\n    printf(\"A%d\
+    \ \", n);\n    pong(n - 1);\n  }\n}\n\nvoid pong(int n) {\n  if (n > 0) {\n    printf(\"B%d \", n);\n\
     \    ping(n / 2);\n  }\n}\n\nint main(void) {\n  ping(10);\n  printf(\"end\\n\");\n  return 0;\n}\n"
 pistas:
 - es: Una resta 1 y la otra parte por 2.

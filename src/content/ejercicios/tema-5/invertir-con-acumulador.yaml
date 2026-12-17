@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint invertir(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
+  es: "#include <stdio.h>\n\nint invertir(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
     \ invertir(n / 10, ac * 10 + n % 10);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", invertir(472,\
     \ 0), invertir(50, 0));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint reverse(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
+  en: "#include <stdio.h>\n\nint reverse(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
     \ reverse(n / 10, ac * 10 + n % 10);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", reverse(472, 0),\
     \ reverse(50, 0));\n  return 0;\n}\n"
 pistas:

@@ -7,12 +7,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct {\n  int v[2];\n  int *p;\n} tCaja;\n\nint main(void) {\n  int\
-    \ x = 5;\n  tCaja a = {{1, 2}, &x}, b;\n  b = a;\n  b.v[0] = 7;\n  *b.p = 8;\n  printf(\"%d %d\\n\"\
-    , a.v[0], *a.p);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct {\n  int v[2];\n  int *p;\n} tBox;\n\nint main(void) {\n  int\
-    \ x = 5;\n  tBox a = {{1, 2}, &x}, b;\n  b = a;\n  b.v[0] = 7;\n  *b.p = 8;\n  printf(\"%d %d\\n\"\
-    , a.v[0], *a.p);\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\ntypedef struct {\n  int v[2];\n  int *p;\n} tCaja;\n\nint main(void) {\n\
+    \  int x = 5;\n  tCaja a = {{1, 2}, &x}, b;\n  b = a;\n  b.v[0] = 7;\n  *b.p = 8;\n  printf(\"%d %d\\\
+    n\", a.v[0], *a.p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\ntypedef struct {\n  int v[2];\n  int *p;\n} tBox;\n\nint main(void) {\n \
+    \ int x = 5;\n  tBox a = {{1, 2}, &x}, b;\n  b = a;\n  b.v[0] = 7;\n  *b.p = 8;\n  printf(\"%d %d\\\
+    n\", a.v[0], *a.p);\n  return 0;\n}\n"
 pistas:
 - es: El vector está dentro de la estructura; lo de `p`, fuera.
   en: The array is inside the structure; what `p` leads to is outside.

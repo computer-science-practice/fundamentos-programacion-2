@@ -7,11 +7,11 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint sumaTrozo(const int v[], int i, int j) {\n  if (i > j) {\n    return 0;\n\
-    \  }\n  return v[i] + sumaTrozo(v, i + 1, j);\n}\n\nint sumaTodo(const int v[], int n) {\n  return\
+  es: "#include <stdio.h>\n\nint sumaTrozo(const int v[], int i, int j) {\n  if (i > j) {\n    return\
+    \ 0;\n  }\n  return v[i] + sumaTrozo(v, i + 1, j);\n}\n\nint sumaTodo(const int v[], int n) {\n  return\
     \ sumaTrozo(v, 0, n - 1);\n}\n\nint main(void) {\n  int v[5] = {4, 1, 6, 2, 3};\n  printf(\"%d %d\
     \ %d\\n\", sumaTodo(v, 5), sumaTrozo(v, 1, 3), sumaTodo(v, 0));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint sumPart(const int v[], int i, int j) {\n  if (i > j) {\n    return 0;\n\
+  en: "#include <stdio.h>\n\nint sumPart(const int v[], int i, int j) {\n  if (i > j) {\n    return 0;\n\
     \  }\n  return v[i] + sumPart(v, i + 1, j);\n}\n\nint sumAll(const int v[], int n) {\n  return sumPart(v,\
     \ 0, n - 1);\n}\n\nint main(void) {\n  int v[5] = {4, 1, 6, 2, 3};\n  printf(\"%d %d %d\\n\", sumAll(v,\
     \ 5), sumPart(v, 1, 3), sumAll(v, 0));\n  return 0;\n}\n"

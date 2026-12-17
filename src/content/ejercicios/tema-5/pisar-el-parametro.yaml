@@ -7,19 +7,19 @@ enunciado:
   en: This program has a mistake. Find it and fix it so that it works out the greatest common divisor.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint mcd(int a, int b) {\n  while (b != 0) {\n    a = b;\n    b = a % b;\n \
-    \ }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\\
+  es: "#include <stdio.h>\n\nint mcd(int a, int b) {\n  while (b != 0) {\n    a = b;\n    b = a % b;\n\
+    \  }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\\
     n\", mcd(a, b));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint gcd(int a, int b) {\n  while (b != 0) {\n    a = b;\n    b = a % b;\n \
-    \ }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\\
+  en: "#include <stdio.h>\n\nint gcd(int a, int b) {\n  while (b != 0) {\n    a = b;\n    b = a % b;\n\
+    \  }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\\
     n\", gcd(a, b));\n  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nint mcd(int a, int b) {\n  int resto;\n  while (b != 0) {\n    resto = a %\
-    \ b;\n    a = b;\n    b = resto;\n  }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
+  es: "#include <stdio.h>\n\nint mcd(int a, int b) {\n  int resto;\n  while (b != 0) {\n    resto = a\
+    \ % b;\n    a = b;\n    b = resto;\n  }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
     %d %d\", &a, &b);\n  printf(\"%d\\n\", mcd(a, b));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint gcd(int a, int b) {\n  int rest;\n  while (b != 0) {\n    rest = a % b;\n\
-    \    a = b;\n    b = rest;\n  }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"%d %d\"\
-    , &a, &b);\n  printf(\"%d\\n\", gcd(a, b));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint gcd(int a, int b) {\n  int rest;\n  while (b != 0) {\n    rest = a %\
+    \ b;\n    a = b;\n    b = rest;\n  }\n  return a;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
+    %d %d\", &a, &b);\n  printf(\"%d\\n\", gcd(a, b));\n  return 0;\n}\n"
 casos:
 - 20 12
 - 9 6

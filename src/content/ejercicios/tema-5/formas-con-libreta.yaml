@@ -9,12 +9,12 @@ enunciado:
     time.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint formas(int n, int guardado[]) {\n  if (n <= 2) {\n    return 1;\n  }\n\
+  es: "#include <stdio.h>\n\nint formas(int n, int guardado[]) {\n  if (n <= 2) {\n    return 1;\n  }\n\
     \  if (____) {\n    ____ = formas(n - 1, guardado) + formas(n - 3, guardado);\n  }\n  return ____;\n\
     }\n\nint main(void) {\n  int g[60] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", formas(n,\
     \ g));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint ways(int n, int saved[]) {\n  if (n <= 2) {\n    return 1;\n  }\n  if (____)\
-    \ {\n    ____ = ways(n - 1, saved) + ways(n - 3, saved);\n  }\n  return ____;\n}\n\nint main(void)\
+  en: "#include <stdio.h>\n\nint ways(int n, int saved[]) {\n  if (n <= 2) {\n    return 1;\n  }\n  if\
+    \ (____) {\n    ____ = ways(n - 1, saved) + ways(n - 3, saved);\n  }\n  return ____;\n}\n\nint main(void)\
     \ {\n  int g[60] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n, g));\n  return\
     \ 0;\n}\n"
 huecos:

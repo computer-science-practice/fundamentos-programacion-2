@@ -7,19 +7,19 @@ enunciado:
   en: This program has a mistake. Find it and fix it so that it counts the digits of the number.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint contar(int n, int ac) {\n  if (n < 10) {\n    return ac;\n  }\n  return\
+  es: "#include <stdio.h>\n\nint contar(int n, int ac) {\n  if (n < 10) {\n    return ac;\n  }\n  return\
     \ contar(n / 10, ac + 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\\
     n\", contar(n, 0));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint countDigits(int n, int ac) {\n  if (n < 10) {\n    return ac;\n  }\n  return\
-    \ countDigits(n / 10, ac + 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
-    %d\\n\", countDigits(n, 0));\n  return 0;\n}\n"
-solucion:
-  es: "#include <stdio.h>\nint contar(int n, int ac) {\n  if (n < 10) {\n    return ac + 1;\n  }\n  return\
-    \ contar(n / 10, ac + 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\\
-    n\", contar(n, 0));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint countDigits(int n, int ac) {\n  if (n < 10) {\n    return ac + 1;\n  }\n\
+  en: "#include <stdio.h>\n\nint countDigits(int n, int ac) {\n  if (n < 10) {\n    return ac;\n  }\n\
     \  return countDigits(n / 10, ac + 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
     %d\\n\", countDigits(n, 0));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint contar(int n, int ac) {\n  if (n < 10) {\n    return ac + 1;\n  }\n \
+    \ return contar(n / 10, ac + 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", contar(n, 0));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint countDigits(int n, int ac) {\n  if (n < 10) {\n    return ac + 1;\n \
+    \ }\n  return countDigits(n / 10, ac + 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n\
+    \  printf(\"%d\\n\", countDigits(n, 0));\n  return 0;\n}\n"
 casos:
 - '305'
 - '7'

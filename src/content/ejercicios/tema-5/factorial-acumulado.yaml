@@ -7,10 +7,10 @@ enunciado:
   en: Complete the program so that it works out the factorial.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint conAc(int n, int ac) {\n  if (n == 0) {\n    return ____;\n  }\n  return\
+  es: "#include <stdio.h>\n\nint conAc(int n, int ac) {\n  if (n == 0) {\n    return ____;\n  }\n  return\
     \ conAc(n - 1, ____);\n}\n\nint factorial(int n) {\n  return conAc(n, ____);\n}\n\nint main(void)\
     \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", factorial(n));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint withAc(int n, int ac) {\n  if (n == 0) {\n    return ____;\n  }\n  return\
+  en: "#include <stdio.h>\n\nint withAc(int n, int ac) {\n  if (n == 0) {\n    return ____;\n  }\n  return\
     \ withAc(n - 1, ____);\n}\n\nint factorial(int n) {\n  return withAc(n, ____);\n}\n\nint main(void)\
     \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", factorial(n));\n  return 0;\n}\n"
 huecos:

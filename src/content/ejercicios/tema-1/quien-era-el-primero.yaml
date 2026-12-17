@@ -7,12 +7,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\ntNodo\
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\ntNodo\
     \ *girar(tNodo *p) {\n  tNodo *hecho = NULL, *resto;\n  while (p != NULL) {\n    resto = p->sig;\n\
     \    p->sig = hecho;\n    hecho = p;\n    p = resto;\n  }\n  return hecho;\n}\n\nint main(void) {\n\
     \  tNodo c = {6, NULL}, b = {5, &c}, a = {4, &b};\n  tNodo *l = &a, *r;\n  r = girar(l);\n  printf(\"\
     %d %d\\n\", l->dato, l->sig == NULL);\n  printf(\"%d\\n\", r->sig->dato);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\ntNode\
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\ntNode\
     \ *reverse(tNode *p) {\n  tNode *done = NULL, *rest;\n  while (p != NULL) {\n    rest = p->next;\n\
     \    p->next = done;\n    done = p;\n    p = rest;\n  }\n  return done;\n}\n\nint main(void) {\n \
     \ tNode c = {6, NULL}, b = {5, &c}, a = {4, &b};\n  tNode *l = &a, *r;\n  r = reverse(l);\n  printf(\"\

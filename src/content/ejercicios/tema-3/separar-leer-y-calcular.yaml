@@ -7,13 +7,13 @@ enunciado:
   en: Complete the program so that it writes the largest of the numbers, which end with a 0.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint leer(int v[]) {\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while (x != 0)\
-    \ {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  return ____;\n}\n\nint mayor(const int\
-    \ v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] > m) {\n      m = v[i];\n\
-    \    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[20];\n  int n = ____;\n  if (n > 0) {\n \
-    \   printf(\"%d\\n\", ____);\n  } else {\n    printf(\"nada\\n\");\n  }\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint getData(int v[]) {\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while (x !=\
-    \ 0) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  return ____;\n}\n\nint largest(const\
+  es: "#include <stdio.h>\n\nint leer(int v[]) {\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while (x !=\
+    \ 0) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  return ____;\n}\n\nint mayor(const\
+    \ int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] > m) {\n      m\
+    \ = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[20];\n  int n = ____;\n  if (n\
+    \ > 0) {\n    printf(\"%d\\n\", ____);\n  } else {\n    printf(\"nada\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint getData(int v[]) {\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while (x\
+    \ != 0) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  return ____;\n}\n\nint largest(const\
     \ int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] > m) {\n      m\
     \ = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[20];\n  int n = ____;\n  if (n\
     \ > 0) {\n    printf(\"%d\\n\", ____);\n  } else {\n    printf(\"nothing\\n\");\n  }\n  return 0;\n\

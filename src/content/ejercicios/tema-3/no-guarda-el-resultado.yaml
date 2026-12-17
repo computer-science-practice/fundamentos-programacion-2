@@ -8,17 +8,17 @@ enunciado:
   en: This program has a mistake. Find it and fix it so that it adds 21% and then 4 euros for delivery.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint conIva(int precio) {\n  return precio + precio * 21 / 100;\n}\n\nint conEnvio(int\
-    \ precio) {\n  return precio + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  conIva(p);\n\
-    \  p = conEnvio(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint withTax(int price) {\n  return price + price * 21 / 100;\n}\n\nint withDelivery(int\
+  es: "#include <stdio.h>\n\nint conIva(int precio) {\n  return precio + precio * 21 / 100;\n}\n\nint\
+    \ conEnvio(int precio) {\n  return precio + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n\
+    \  conIva(p);\n  p = conEnvio(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint withTax(int price) {\n  return price + price * 21 / 100;\n}\n\nint withDelivery(int\
     \ price) {\n  return price + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  withTax(p);\n\
     \  p = withDelivery(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nint conIva(int precio) {\n  return precio + precio * 21 / 100;\n}\n\nint conEnvio(int\
-    \ precio) {\n  return precio + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  p = conIva(p);\n\
-    \  p = conEnvio(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint withTax(int price) {\n  return price + price * 21 / 100;\n}\n\nint withDelivery(int\
+  es: "#include <stdio.h>\n\nint conIva(int precio) {\n  return precio + precio * 21 / 100;\n}\n\nint\
+    \ conEnvio(int precio) {\n  return precio + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n\
+    \  p = conIva(p);\n  p = conEnvio(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint withTax(int price) {\n  return price + price * 21 / 100;\n}\n\nint withDelivery(int\
     \ price) {\n  return price + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  p = withTax(p);\n\
     \  p = withDelivery(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
 casos:

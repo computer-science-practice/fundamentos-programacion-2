@@ -7,11 +7,11 @@ enunciado:
   en: Complete the program so that it works out `x` to the power `n`.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint potencia(int x, int n) {\n  if (____) {\n    return 1;\n  }\n  return x\
-    \ * ____;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", potencia(x,\
-    \ n));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint power(int x, int n) {\n  if (____) {\n    return 1;\n  }\n  return x *\
-    \ ____;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", power(x,\
+  es: "#include <stdio.h>\n\nint potencia(int x, int n) {\n  if (____) {\n    return 1;\n  }\n  return\
+    \ x * ____;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\",\
+    \ potencia(x, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint power(int x, int n) {\n  if (____) {\n    return 1;\n  }\n  return x\
+    \ * ____;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", power(x,\
     \ n));\n  return 0;\n}\n"
 huecos:
   es:

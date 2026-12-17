@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid barra(int largo) {\n  int i;\n  for (i = 0; i < largo; i++) {\n    printf(\"\
+  es: "#include <stdio.h>\n\nvoid barra(int largo) {\n  int i;\n  for (i = 0; i < largo; i++) {\n    printf(\"\
     *\");\n  }\n  printf(\"\\n\");\n}\n\nint main(void) {\n  int v[3] = {2, 4, 1};\n  int i;\n  for (i\
     \ = 0; i < 3; i++) {\n    barra(v[i]);\n  }\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid bar(int length) {\n  int i;\n  for (i = 0; i < length; i++) {\n    printf(\"\
+  en: "#include <stdio.h>\n\nvoid bar(int length) {\n  int i;\n  for (i = 0; i < length; i++) {\n    printf(\"\
     *\");\n  }\n  printf(\"\\n\");\n}\n\nint main(void) {\n  int v[3] = {2, 4, 1};\n  int i;\n  for (i\
     \ = 0; i < 3; i++) {\n    bar(v[i]);\n  }\n  return 0;\n}\n"
 pistas:

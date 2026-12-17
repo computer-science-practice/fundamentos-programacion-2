@@ -7,18 +7,18 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint valor(const char s[], int *i);\n\nint producto(const char s[], int *i)\
+  es: "#include <stdio.h>\n\nint valor(const char s[], int *i);\n\nint producto(const char s[], int *i)\
     \ {\n  int p = valor(s, i);\n  while (s[*i] == '*') {\n    *i = *i + 1;\n    p = p * valor(s, i);\n\
     \  }\n  return p;\n}\n\nint valor(const char s[], int *i) {\n  int v;\n  if (s[*i] == '(') {\n   \
     \ *i = *i + 1;\n    v = producto(s, i) + 1;\n  } else {\n    v = s[*i] - '0';\n  }\n  *i = *i + 1;\n\
     \  return v;\n}\n\nint main(void) {\n  int i = 0, r;\n  r = producto(\"2*(3*2)*2\", &i);\n  printf(\"\
     %d %d\\n\", r, i);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint value(const char s[], int *i);\n\nint product(const char s[], int *i) {\n\
-    \  int p = value(s, i);\n  while (s[*i] == '*') {\n    *i = *i + 1;\n    p = p * value(s, i);\n  }\n\
-    \  return p;\n}\n\nint value(const char s[], int *i) {\n  int v;\n  if (s[*i] == '(') {\n    *i =\
-    \ *i + 1;\n    v = product(s, i) + 1;\n  } else {\n    v = s[*i] - '0';\n  }\n  *i = *i + 1;\n  return\
-    \ v;\n}\n\nint main(void) {\n  int i = 0, r;\n  r = product(\"2*(3*2)*2\", &i);\n  printf(\"%d %d\\\
-    n\", r, i);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint value(const char s[], int *i);\n\nint product(const char s[], int *i)\
+    \ {\n  int p = value(s, i);\n  while (s[*i] == '*') {\n    *i = *i + 1;\n    p = p * value(s, i);\n\
+    \  }\n  return p;\n}\n\nint value(const char s[], int *i) {\n  int v;\n  if (s[*i] == '(') {\n   \
+    \ *i = *i + 1;\n    v = product(s, i) + 1;\n  } else {\n    v = s[*i] - '0';\n  }\n  *i = *i + 1;\n\
+    \  return v;\n}\n\nint main(void) {\n  int i = 0, r;\n  r = product(\"2*(3*2)*2\", &i);\n  printf(\"\
+    %d %d\\n\", r, i);\n  return 0;\n}\n"
 pistas:
 - es: Aquí, unos paréntesis suman 1 a lo que llevan dentro.
   en: Here, brackets add 1 to what is inside them.

@@ -7,14 +7,14 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint formas(int n, int guardado[], int *veces) {\n  *veces = *veces + 1;\n \
-    \ if (n <= 1) {\n    return 1;\n  }\n  if (guardado[n] == 0) {\n    guardado[n] = formas(n - 1, guardado,\
+  es: "#include <stdio.h>\n\nint formas(int n, int guardado[], int *veces) {\n  *veces = *veces + 1;\n\
+    \  if (n <= 1) {\n    return 1;\n  }\n  if (guardado[n] == 0) {\n    guardado[n] = formas(n - 1, guardado,\
     \ veces) + formas(n - 2, guardado, veces);\n  }\n  return guardado[n];\n}\n\nint main(void) {\n  int\
     \ g[10] = {0};\n  int v = 0, r;\n  r = formas(5, g, &v);\n  printf(\"%d %d\\n\", r, v);\n  r = formas(5,\
     \ g, &v);\n  printf(\"%d %d\\n\", r, v);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint ways(int n, int saved[], int *times) {\n  *times = *times + 1;\n  if (n\
-    \ <= 1) {\n    return 1;\n  }\n  if (saved[n] == 0) {\n    saved[n] = ways(n - 1, saved, times) +\
-    \ ways(n - 2, saved, times);\n  }\n  return saved[n];\n}\n\nint main(void) {\n  int g[10] = {0};\n\
+  en: "#include <stdio.h>\n\nint ways(int n, int saved[], int *times) {\n  *times = *times + 1;\n  if\
+    \ (n <= 1) {\n    return 1;\n  }\n  if (saved[n] == 0) {\n    saved[n] = ways(n - 1, saved, times)\
+    \ + ways(n - 2, saved, times);\n  }\n  return saved[n];\n}\n\nint main(void) {\n  int g[10] = {0};\n\
     \  int v = 0, r;\n  r = ways(5, g, &v);\n  printf(\"%d %d\\n\", r, v);\n  r = ways(5, g, &v);\n  printf(\"\
     %d %d\\n\", r, v);\n  return 0;\n}\n"
 pistas:

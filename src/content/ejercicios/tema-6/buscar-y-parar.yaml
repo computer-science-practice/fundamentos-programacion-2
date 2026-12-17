@@ -7,11 +7,11 @@ enunciado:
   en: Complete the program so that it searches a sorted array and stops looking as soon as possible.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint lugar(const int v[], int n, int x, int *pasos) {\n  int i = 0;\n  while\
+  es: "#include <stdio.h>\n\nint lugar(const int v[], int n, int x, int *pasos) {\n  int i = 0;\n  while\
     \ (i < n && ____) {\n    i++;\n    *pasos = *pasos + 1;\n  }\n  if (i < n && ____) {\n    return i;\n\
     \  }\n  return -1;\n}\n\nint main(void) {\n  int v[6] = {2, 5, 7, 11, 13, 20};\n  int x, p = 0, r;\n\
     \  scanf(\"%d\", &x);\n  r = lugar(v, 6, x, &p);\n  printf(\"%d %d\\n\", r, p);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint place(const int v[], int n, int x, int *steps) {\n  int i = 0;\n  while\
+  en: "#include <stdio.h>\n\nint place(const int v[], int n, int x, int *steps) {\n  int i = 0;\n  while\
     \ (i < n && ____) {\n    i++;\n    *steps = *steps + 1;\n  }\n  if (i < n && ____) {\n    return i;\n\
     \  }\n  return -1;\n}\n\nint main(void) {\n  int v[6] = {2, 5, 7, 11, 13, 20};\n  int x, p = 0, r;\n\
     \  scanf(\"%d\", &x);\n  r = place(v, 6, x, &p);\n  printf(\"%d %d\\n\", r, p);\n  return 0;\n}\n"

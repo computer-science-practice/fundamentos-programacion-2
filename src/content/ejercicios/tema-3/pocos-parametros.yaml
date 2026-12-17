@@ -7,10 +7,10 @@ enunciado:
   en: Complete the program so that it takes 5 euros off the total if 10 or more units are bought.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint pagar(int precio, int cantidad, int descuento) {\n  return ____;\n}\n\n\
-    int main(void) {\n  int p, c;\n  scanf(\"%d %d\", &p, &c);\n  if (c >= 10) {\n    printf(\"%d\\n\"\
-    , ____);\n  } else {\n    printf(\"%d\\n\", ____);\n  }\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint toPay(int price, int amount, int discount) {\n  return ____;\n}\n\nint\
+  es: "#include <stdio.h>\n\nint pagar(int precio, int cantidad, int descuento) {\n  return ____;\n}\n\
+    \nint main(void) {\n  int p, c;\n  scanf(\"%d %d\", &p, &c);\n  if (c >= 10) {\n    printf(\"%d\\\
+    n\", ____);\n  } else {\n    printf(\"%d\\n\", ____);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint toPay(int price, int amount, int discount) {\n  return ____;\n}\n\nint\
     \ main(void) {\n  int p, c;\n  scanf(\"%d %d\", &p, &c);\n  if (c >= 10) {\n    printf(\"%d\\n\",\
     \ ____);\n  } else {\n    printf(\"%d\\n\", ____);\n  }\n  return 0;\n}\n"
 huecos:

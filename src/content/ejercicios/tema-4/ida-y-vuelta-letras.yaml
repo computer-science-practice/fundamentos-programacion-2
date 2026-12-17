@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid f(int n) {\n  if (n > 0) {\n    printf(\"%d\", n);\n    f(n - 1);\n  \
-    \  printf(\"%d\", n);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid f(int n) {\n  if (n > 0) {\n    printf(\"%d\", n);\n    f(n - 1);\n  \
-    \  printf(\"%d\", n);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\nvoid f(int n) {\n  if (n > 0) {\n    printf(\"%d\", n);\n    f(n - 1);\n\
+    \    printf(\"%d\", n);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid f(int n) {\n  if (n > 0) {\n    printf(\"%d\", n);\n    f(n - 1);\n\
+    \    printf(\"%d\", n);\n  }\n}\n\nint main(void) {\n  f(3);\n  printf(\"\\n\");\n  return 0;\n}\n"
 pistas:
 - es: 'Cada llamada escribe dos veces: antes y después de la otra.'
   en: 'Each call writes twice: before and after the other one.'

@@ -7,12 +7,12 @@ enunciado:
   en: Complete the program so that it meets its postcondition.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\n/* Pre: *x = X, *y = Y */\n/* Post: *x = Y, *y = X */\nvoid intercambiar(int\
+  es: "#include <stdio.h>\n\n/* Pre: *x = X, *y = Y */\n/* Post: *x = Y, *y = X */\nvoid intercambiar(int\
     \ *x, int *y) {\n  int t = ____;\n  *x = *y;\n  *y = ____;\n}\n\nint main(void) {\n  int a, b;\n \
     \ scanf(\"%d %d\", &a, &b);\n  intercambiar(&a, &b);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n\
     }\n"
-  en: "#include <stdio.h>\n/* Pre: *x = X, *y = Y */\n/* Post: *x = Y, *y = X */\nvoid swap(int *x, int\
-    \ *y) {\n  int t = ____;\n  *x = *y;\n  *y = ____;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
+  en: "#include <stdio.h>\n\n/* Pre: *x = X, *y = Y */\n/* Post: *x = Y, *y = X */\nvoid swap(int *x,\
+    \ int *y) {\n  int t = ____;\n  *x = *y;\n  *y = ____;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
     %d %d\", &a, &b);\n  swap(&a, &b);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
 huecos:
   es:

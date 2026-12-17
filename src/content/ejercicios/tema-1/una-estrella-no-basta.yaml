@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid cambiar(int *p, int *q) {\n  p = q;\n  *p = 7;\n}\n\nint main(void) {\n\
-    \  int a = 1, b = 2;\n  int *r = &a;\n  cambiar(r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n  return\
-    \ 0;\n}\n"
-  en: "#include <stdio.h>\nvoid change(int *p, int *q) {\n  p = q;\n  *p = 7;\n}\n\nint main(void) {\n\
+  es: "#include <stdio.h>\n\nvoid cambiar(int *p, int *q) {\n  p = q;\n  *p = 7;\n}\n\nint main(void)\
+    \ {\n  int a = 1, b = 2;\n  int *r = &a;\n  cambiar(r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid change(int *p, int *q) {\n  p = q;\n  *p = 7;\n}\n\nint main(void) {\n\
     \  int a = 1, b = 2;\n  int *r = &a;\n  change(r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n  return\
     \ 0;\n}\n"
 pistas:

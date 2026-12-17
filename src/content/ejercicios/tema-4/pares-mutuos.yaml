@@ -7,11 +7,11 @@ enunciado:
   en: Complete the program so that it writes `n` signs, alternating `+` and `-`.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid sumar(int n);\n\nvoid restar(int n) {\n  if (n > 0) {\n    printf(\"-\"\
-    );\n    ____;\n  }\n}\n\nvoid sumar(int n) {\n  if (n > 0) {\n    printf(\"+\");\n    ____;\n  }\n\
-    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  sumar(n);\n  printf(\"\\n%d\\n\", n);\n \
-    \ return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid plus(int n);\n\nvoid minus(int n) {\n  if (n > 0) {\n    printf(\"-\"\
+  es: "#include <stdio.h>\n\nvoid sumar(int n);\n\nvoid restar(int n) {\n  if (n > 0) {\n    printf(\"\
+    -\");\n    ____;\n  }\n}\n\nvoid sumar(int n) {\n  if (n > 0) {\n    printf(\"+\");\n    ____;\n \
+    \ }\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  sumar(n);\n  printf(\"\\n%d\\n\", n);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid plus(int n);\n\nvoid minus(int n) {\n  if (n > 0) {\n    printf(\"-\"\
     );\n    ____;\n  }\n}\n\nvoid plus(int n) {\n  if (n > 0) {\n    printf(\"+\");\n    ____;\n  }\n\
     }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  plus(n);\n  printf(\"\\n%d\\n\", n);\n  return\
     \ 0;\n}\n"

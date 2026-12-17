@@ -7,15 +7,16 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint mirar(const int v[], int n, int x) {\n  int i, c = 0;\n  for (i = 0; i\
-    \ < n; i++) {\n    c++;\n    if (v[i] == x) {\n      return c;\n    }\n  }\n  return c;\n}\n\nint\
+  es: "#include <stdio.h>\n\nint mirar(const int v[], int n, int x) {\n  int i, c = 0;\n  for (i = 0;\
+    \ i < n; i++) {\n    c++;\n    if (v[i] == x) {\n      return c;\n    }\n  }\n  return c;\n}\n\nint\
     \ main(void) {\n  int v[6] = {9, 4, 7, 4, 2, 8};\n  printf(\"%d \", mirar(v, 6, 9));\n  printf(\"\
     %d \", mirar(v, 6, 4));\n  printf(\"%d \", mirar(v, 6, 8));\n  printf(\"%d\\n\", mirar(v, 6, 5));\n\
     \  return 0;\n}\n"
-  en: "#include <stdio.h>\nint look(const int v[], int n, int x) {\n  int i, c = 0;\n  for (i = 0; i <\
-    \ n; i++) {\n    c++;\n    if (v[i] == x) {\n      return c;\n    }\n  }\n  return c;\n}\n\nint main(void)\
-    \ {\n  int v[6] = {9, 4, 7, 4, 2, 8};\n  printf(\"%d \", look(v, 6, 9));\n  printf(\"%d \", look(v,\
-    \ 6, 4));\n  printf(\"%d \", look(v, 6, 8));\n  printf(\"%d\\n\", look(v, 6, 5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint look(const int v[], int n, int x) {\n  int i, c = 0;\n  for (i = 0; i\
+    \ < n; i++) {\n    c++;\n    if (v[i] == x) {\n      return c;\n    }\n  }\n  return c;\n}\n\nint\
+    \ main(void) {\n  int v[6] = {9, 4, 7, 4, 2, 8};\n  printf(\"%d \", look(v, 6, 9));\n  printf(\"%d\
+    \ \", look(v, 6, 4));\n  printf(\"%d \", look(v, 6, 8));\n  printf(\"%d\\n\", look(v, 6, 5));\n  return\
+    \ 0;\n}\n"
 pistas:
 - es: Para en cuanto lo encuentra.
   en: It stops as soon as it finds it.

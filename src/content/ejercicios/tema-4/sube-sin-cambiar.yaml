@@ -7,11 +7,11 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint mcd(int a, int b) {\n  printf(\"%d %d\\n\", a, b);\n  if (b == 0) {\n \
-    \   return a;\n  }\n  return mcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", mcd(30, 12));\n\
+  es: "#include <stdio.h>\n\nint mcd(int a, int b) {\n  printf(\"%d %d\\n\", a, b);\n  if (b == 0) {\n\
+    \    return a;\n  }\n  return mcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", mcd(30, 12));\n\
     \  return 0;\n}\n"
-  en: "#include <stdio.h>\nint gcd(int a, int b) {\n  printf(\"%d %d\\n\", a, b);\n  if (b == 0) {\n \
-    \   return a;\n  }\n  return gcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", gcd(30, 12));\n\
+  en: "#include <stdio.h>\n\nint gcd(int a, int b) {\n  printf(\"%d %d\\n\", a, b);\n  if (b == 0) {\n\
+    \    return a;\n  }\n  return gcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", gcd(30, 12));\n\
     \  return 0;\n}\n"
 pistas:
 - es: Cada llamada se queda con el segundo y con el resto.

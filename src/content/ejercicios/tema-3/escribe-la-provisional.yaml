@@ -10,18 +10,18 @@ enunciado:
     uses it twice.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\n/* Pre: n >= 0 */\n/* Post: devuelve la suma de las cifras de n */\nint cifras(int\
+  es: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: devuelve la suma de las cifras de n */\nint cifras(int\
     \ n) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\\
     n\", cifras(n));\n  printf(\"%d\\n\", cifras(cifras(n)));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\n/* Pre: n >= 0 */\n/* Post: returns the sum of the digits of n */\nint digits(int\
+  en: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: returns the sum of the digits of n */\nint digits(int\
     \ n) {\n  /* write here */\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\\
     n\", digits(n));\n  printf(\"%d\\n\", digits(digits(n)));\n  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\n/* Pre: n >= 0 */\n/* Post: devuelve la suma de las cifras de n */\nint cifras(int\
+  es: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: devuelve la suma de las cifras de n */\nint cifras(int\
     \ n) {\n  int s = 0;\n  while (n > 0) {\n    s = s + n % 10;\n    n = n / 10;\n  }\n  return s;\n\
     }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", cifras(n));\n  printf(\"\
     %d\\n\", cifras(cifras(n)));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\n/* Pre: n >= 0 */\n/* Post: returns the sum of the digits of n */\nint digits(int\
+  en: "#include <stdio.h>\n\n/* Pre: n >= 0 */\n/* Post: returns the sum of the digits of n */\nint digits(int\
     \ n) {\n  int s = 0;\n  while (n > 0) {\n    s = s + n % 10;\n    n = n / 10;\n  }\n  return s;\n\
     }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", digits(n));\n  printf(\"\
     %d\\n\", digits(digits(n)));\n  return 0;\n}\n"

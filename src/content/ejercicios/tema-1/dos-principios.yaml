@@ -7,12 +7,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
-    \ {\n  tNodo n = {3, NULL};\n  tNodo *a = &n, *b;\n  b = a;\n  b->dato = 8;\n  printf(\"%d %d\\n\"\
-    , a->dato, b->dato);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
-    \ {\n  tNode n = {3, NULL};\n  tNode *a = &n, *b;\n  b = a;\n  b->item = 8;\n  printf(\"%d %d\\n\"\
-    , a->item, b->item);\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint\
+    \ main(void) {\n  tNodo n = {3, NULL};\n  tNodo *a = &n, *b;\n  b = a;\n  b->dato = 8;\n  printf(\"\
+    %d %d\\n\", a->dato, b->dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint\
+    \ main(void) {\n  tNode n = {3, NULL};\n  tNode *a = &n, *b;\n  b = a;\n  b->item = 8;\n  printf(\"\
+    %d %d\\n\", a->item, b->item);\n  return 0;\n}\n"
 pistas:
 - es: ¿Cuántos nodos hay?
   en: How many nodes are there?

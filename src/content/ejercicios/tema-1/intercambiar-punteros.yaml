@@ -7,11 +7,11 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid intercambiar(int **p, int **q) {\n  int *t = *p;\n  *p = *q;\n  *q = t;\n\
-    }\n\nint main(void) {\n  int a = 4, b = 6;\n  int *x = &a, *y = &b;\n  intercambiar(&x, &y);\n  *x\
-    \ = 10;\n  printf(\"%d %d %d %d\\n\", a, b, *x, *y);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid swap(int **p, int **q) {\n  int *t = *p;\n  *p = *q;\n  *q = t;\n}\n\n\
-    int main(void) {\n  int a = 4, b = 6;\n  int *x = &a, *y = &b;\n  swap(&x, &y);\n  *x = 10;\n  printf(\"\
+  es: "#include <stdio.h>\n\nvoid intercambiar(int **p, int **q) {\n  int *t = *p;\n  *p = *q;\n  *q =\
+    \ t;\n}\n\nint main(void) {\n  int a = 4, b = 6;\n  int *x = &a, *y = &b;\n  intercambiar(&x, &y);\n\
+    \  *x = 10;\n  printf(\"%d %d %d %d\\n\", a, b, *x, *y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int **p, int **q) {\n  int *t = *p;\n  *p = *q;\n  *q = t;\n}\n\
+    \nint main(void) {\n  int a = 4, b = 6;\n  int *x = &a, *y = &b;\n  swap(&x, &y);\n  *x = 10;\n  printf(\"\
     %d %d %d %d\\n\", a, b, *x, *y);\n  return 0;\n}\n"
 pistas:
 - es: Cambian de sitio las flechas, no los números.

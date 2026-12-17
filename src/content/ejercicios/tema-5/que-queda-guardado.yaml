@@ -7,14 +7,14 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint f(int n, int g[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (g[n] ==\
-    \ 0) {\n    g[n] = f(n - 1, g) + f(n / 2, g);\n  }\n  return g[n];\n}\n\nint main(void) {\n  int g[6]\
-    \ = {0};\n  int i;\n  printf(\"%d\\n\", f(4, g));\n  for (i = 0; i < 6; i++) {\n    printf(\"%d \"\
-    , g[i]);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint f(int n, int g[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (g[n] ==\
-    \ 0) {\n    g[n] = f(n - 1, g) + f(n / 2, g);\n  }\n  return g[n];\n}\n\nint main(void) {\n  int g[6]\
-    \ = {0};\n  int i;\n  printf(\"%d\\n\", f(4, g));\n  for (i = 0; i < 6; i++) {\n    printf(\"%d \"\
-    , g[i]);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\nint f(int n, int g[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (g[n]\
+    \ == 0) {\n    g[n] = f(n - 1, g) + f(n / 2, g);\n  }\n  return g[n];\n}\n\nint main(void) {\n  int\
+    \ g[6] = {0};\n  int i;\n  printf(\"%d\\n\", f(4, g));\n  for (i = 0; i < 6; i++) {\n    printf(\"\
+    %d \", g[i]);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint f(int n, int g[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (g[n]\
+    \ == 0) {\n    g[n] = f(n - 1, g) + f(n / 2, g);\n  }\n  return g[n];\n}\n\nint main(void) {\n  int\
+    \ g[6] = {0};\n  int i;\n  printf(\"%d\\n\", f(4, g));\n  for (i = 0; i < 6; i++) {\n    printf(\"\
+    %d \", g[i]);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
 pistas:
 - es: ¿Se apuntan los casos base? ¿Y el 5?
   en: Are the base cases noted? And 5?

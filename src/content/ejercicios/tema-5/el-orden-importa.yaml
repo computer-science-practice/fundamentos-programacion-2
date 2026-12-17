@@ -7,14 +7,14 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint resta(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n - resta(n\
+  es: "#include <stdio.h>\n\nint resta(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n - resta(n\
     \ - 1);\n}\n\nint conAc(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return conAc(n -\
     \ 1, ac - n);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", resta(4), conAc(4, 0));\n  return 0;\n\
     }\n"
-  en: "#include <stdio.h>\nint subtract(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n - subtract(n\
-    \ - 1);\n}\n\nint withAc(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return withAc(n\
-    \ - 1, ac - n);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", subtract(4), withAc(4, 0));\n  return\
-    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint subtract(int n) {\n  if (n == 0) {\n    return 0;\n  }\n  return n -\
+    \ subtract(n - 1);\n}\n\nint withAc(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
+    \ withAc(n - 1, ac - n);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", subtract(4), withAc(4, 0));\n\
+    \  return 0;\n}\n"
 pistas:
 - es: Escribe las dos cuentas con sus paréntesis.
   en: Write both calculations with their brackets.

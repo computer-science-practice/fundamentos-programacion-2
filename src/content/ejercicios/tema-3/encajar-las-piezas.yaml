@@ -7,13 +7,13 @@ enunciado:
   en: Complete the program so that it reads four numbers and writes their sum.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid leer(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    scanf(\"\
+  es: "#include <stdio.h>\n\nvoid leer(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    scanf(\"\
     %d\", &v[i]);\n  }\n}\n\nint suma(const int v[], int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++)\
     \ {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4];\n  ____\n  printf(\"\
     %d\\n\", ____);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid getData(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n   \
-    \ scanf(\"%d\", &v[i]);\n  }\n}\n\nint sum(const int v[], int n) {\n  int i, s = 0;\n  for (i = 0;\
-    \ i < n; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4];\n  ____\n\
+  en: "#include <stdio.h>\n\nvoid getData(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n \
+    \   scanf(\"%d\", &v[i]);\n  }\n}\n\nint sum(const int v[], int n) {\n  int i, s = 0;\n  for (i =\
+    \ 0; i < n; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4];\n  ____\n\
     \  printf(\"%d\\n\", ____);\n  return 0;\n}\n"
 huecos:
   es:

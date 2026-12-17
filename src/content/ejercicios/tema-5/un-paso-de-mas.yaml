@@ -9,22 +9,22 @@ enunciado:
     climbed, 1 or 2 at a time.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint formas(int n) {\n  int i, nuevo;\n  int anterior = 1, ultimo = 1;\n  for\
-    \ (i = 0; i <= n; i++) {\n    nuevo = anterior + ultimo;\n    anterior = ultimo;\n    ultimo = nuevo;\n\
-    \  }\n  return ultimo;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\"\
-    , formas(n));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint ways(int n) {\n  int i, newOne;\n  int previous = 1, last = 1;\n  for (i\
-    \ = 0; i <= n; i++) {\n    newOne = previous + last;\n    previous = last;\n    last = newOne;\n \
-    \ }\n  return last;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n));\n\
+  es: "#include <stdio.h>\n\nint formas(int n) {\n  int i, nuevo;\n  int anterior = 1, ultimo = 1;\n \
+    \ for (i = 0; i <= n; i++) {\n    nuevo = anterior + ultimo;\n    anterior = ultimo;\n    ultimo =\
+    \ nuevo;\n  }\n  return ultimo;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", formas(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint ways(int n) {\n  int i, newOne;\n  int previous = 1, last = 1;\n  for\
+    \ (i = 0; i <= n; i++) {\n    newOne = previous + last;\n    previous = last;\n    last = newOne;\n\
+    \  }\n  return last;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n));\n\
     \  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nint formas(int n) {\n  int i, nuevo;\n  int anterior = 1, ultimo = 1;\n  for\
-    \ (i = 2; i <= n; i++) {\n    nuevo = anterior + ultimo;\n    anterior = ultimo;\n    ultimo = nuevo;\n\
-    \  }\n  return ultimo;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\"\
-    , formas(n));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint ways(int n) {\n  int i, newOne;\n  int previous = 1, last = 1;\n  for (i\
-    \ = 2; i <= n; i++) {\n    newOne = previous + last;\n    previous = last;\n    last = newOne;\n \
-    \ }\n  return last;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n));\n\
+  es: "#include <stdio.h>\n\nint formas(int n) {\n  int i, nuevo;\n  int anterior = 1, ultimo = 1;\n \
+    \ for (i = 2; i <= n; i++) {\n    nuevo = anterior + ultimo;\n    anterior = ultimo;\n    ultimo =\
+    \ nuevo;\n  }\n  return ultimo;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", formas(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint ways(int n) {\n  int i, newOne;\n  int previous = 1, last = 1;\n  for\
+    \ (i = 2; i <= n; i++) {\n    newOne = previous + last;\n    previous = last;\n    last = newOne;\n\
+    \  }\n  return last;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n));\n\
     \  return 0;\n}\n"
 casos:
 - '3'

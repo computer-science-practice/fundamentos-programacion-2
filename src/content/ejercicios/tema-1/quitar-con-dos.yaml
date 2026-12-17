@@ -7,15 +7,16 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint quitar(tNodo\
-    \ **p) {\n  int x = (*p)->dato;\n  *p = (*p)->sig;\n  return x;\n}\n\nint main(void) {\n  tNodo c\
-    \ = {30, NULL}, b = {20, &c}, a = {10, &b};\n  tNodo *l = &a;\n  int x = quitar(&l);\n  int y = quitar(&l->sig);\n\
-    \  printf(\"%d %d %d\\n\", x, y, l->dato);\n  printf(\"%d\\n\", l->sig == NULL);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint removeOne(tNode\
-    \ **p) {\n  int x = (*p)->item;\n  *p = (*p)->next;\n  return x;\n}\n\nint main(void) {\n  tNode c\
-    \ = {30, NULL}, b = {20, &c}, a = {10, &b};\n  tNode *l = &a;\n  int x = removeOne(&l);\n  int y =\
-    \ removeOne(&l->next);\n  printf(\"%d %d %d\\n\", x, y, l->item);\n  printf(\"%d\\n\", l->next ==\
-    \ NULL);\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint\
+    \ quitar(tNodo **p) {\n  int x = (*p)->dato;\n  *p = (*p)->sig;\n  return x;\n}\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  tNodo *l = &a;\n  int x = quitar(&l);\n\
+    \  int y = quitar(&l->sig);\n  printf(\"%d %d %d\\n\", x, y, l->dato);\n  printf(\"%d\\n\", l->sig\
+    \ == NULL);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint\
+    \ removeOne(tNode **p) {\n  int x = (*p)->item;\n  *p = (*p)->next;\n  return x;\n}\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  tNode *l = &a;\n  int x = removeOne(&l);\n\
+    \  int y = removeOne(&l->next);\n  printf(\"%d %d %d\\n\", x, y, l->item);\n  printf(\"%d\\n\", l->next\
+    \ == NULL);\n  return 0;\n}\n"
 pistas:
 - es: La segunda vez, `*p` es el campo `sig` de un nodo.
   en: The second time, `*p` is the `next` field of a node.

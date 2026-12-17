@@ -9,18 +9,18 @@ enunciado:
     Write the recursive function `tally` that does the same.'
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint contar(const int v[], int n, int i, int c) {\n  /* escribe aquí */\n}\n\
-    \nint main(void) {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n\
+  es: "#include <stdio.h>\n\nint contar(const int v[], int n, int i, int c) {\n  /* escribe aquí */\n\
+    }\n\nint main(void) {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n\
     \  }\n  printf(\"%d\\n\", contar(v, 6, 0, 0));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint tally(const int v[], int n, int i, int c) {\n  /* write here */\n}\n\n\
+  en: "#include <stdio.h>\n\nint tally(const int v[], int n, int i, int c) {\n  /* write here */\n}\n\n\
     int main(void) {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n\
     \  }\n  printf(\"%d\\n\", tally(v, 6, 0, 0));\n  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nint contar(const int v[], int n, int i, int c) {\n  if (i >= n) {\n    return\
+  es: "#include <stdio.h>\n\nint contar(const int v[], int n, int i, int c) {\n  if (i >= n) {\n    return\
     \ c;\n  }\n  if (v[i] < 0) {\n    c = c + 1;\n  }\n  return contar(v, n, i + 1, c);\n}\n\nint main(void)\
     \ {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"\
     %d\\n\", contar(v, 6, 0, 0));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint tally(const int v[], int n, int i, int c) {\n  if (i >= n) {\n    return\
+  en: "#include <stdio.h>\n\nint tally(const int v[], int n, int i, int c) {\n  if (i >= n) {\n    return\
     \ c;\n  }\n  if (v[i] < 0) {\n    c = c + 1;\n  }\n  return tally(v, n, i + 1, c);\n}\n\nint main(void)\
     \ {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"\
     %d\\n\", tally(v, 6, 0, 0));\n  return 0;\n}\n"

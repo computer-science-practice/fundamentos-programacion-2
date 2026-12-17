@@ -8,12 +8,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint vueltas(int n) {\n  int c = 0;\n  while (n > 0) {\n    n = n / 2;\n   \
-    \ c++;\n  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d \", vueltas(50));\n  printf(\"%d \"\
-    , vueltas(100));\n  printf(\"%d\\n\", vueltas(800));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint loops(int n) {\n  int c = 0;\n  while (n > 0) {\n    n = n / 2;\n    c++;\n\
-    \  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d \", loops(50));\n  printf(\"%d \", loops(100));\n\
-    \  printf(\"%d\\n\", loops(800));\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\nint vueltas(int n) {\n  int c = 0;\n  while (n > 0) {\n    n = n / 2;\n \
+    \   c++;\n  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d \", vueltas(50));\n  printf(\"%d\
+    \ \", vueltas(100));\n  printf(\"%d\\n\", vueltas(800));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint loops(int n) {\n  int c = 0;\n  while (n > 0) {\n    n = n / 2;\n   \
+    \ c++;\n  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d \", loops(50));\n  printf(\"%d \",\
+    \ loops(100));\n  printf(\"%d\\n\", loops(800));\n  return 0;\n}\n"
 pistas:
 - es: Al doblar los datos, ¿cuántas vueltas más hay?
   en: On doubling the data, how many more iterations are there?

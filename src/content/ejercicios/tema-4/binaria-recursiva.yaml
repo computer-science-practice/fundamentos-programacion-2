@@ -8,16 +8,16 @@ enunciado:
   en: Complete the program so that it says which box the number is in, or −1.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint lugar(const int v[], int ini, int fin, int x) {\n  int m = (ini + fin)\
+  es: "#include <stdio.h>\n\nint lugar(const int v[], int ini, int fin, int x) {\n  int m = (ini + fin)\
     \ / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m] < x)\
     \ {\n    return lugar(v, ____, x);\n  }\n  return lugar(v, ____, x);\n}\n\nint main(void) {\n  int\
     \ v[7] = {2, 4, 5, 8, 11, 13, 20};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", lugar(v, 0,\
     \ 6, x));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint place(const int v[], int start, int end, int x) {\n  int m = (start + end)\
-    \ / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m] < x)\
-    \ {\n    return place(v, ____, x);\n  }\n  return place(v, ____, x);\n}\n\nint main(void) {\n  int\
-    \ v[7] = {2, 4, 5, 8, 11, 13, 20};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", place(v, 0,\
-    \ 6, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint place(const int v[], int start, int end, int x) {\n  int m = (start +\
+    \ end) / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m]\
+    \ < x) {\n    return place(v, ____, x);\n  }\n  return place(v, ____, x);\n}\n\nint main(void) {\n\
+    \  int v[7] = {2, 4, 5, 8, 11, 13, 20};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", place(v,\
+    \ 0, 6, x));\n  return 0;\n}\n"
 huecos:
   es:
   - ini > fin

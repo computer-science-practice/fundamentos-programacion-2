@@ -7,14 +7,14 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid anotar(int *total, int x) {\n  *total = *total + x;\n}\n\nint mitad(int\
+  es: "#include <stdio.h>\n\nvoid anotar(int *total, int x) {\n  *total = *total + x;\n}\n\nint mitad(int\
     \ *total) {\n  *total = *total / 2;\n  return *total;\n}\n\nint main(void) {\n  int t = 0;\n  anotar(&t,\
     \ 10);\n  anotar(&t, 6);\n  printf(\"%d \", mitad(&t));\n  printf(\"%d \", mitad(&t));\n  anotar(&t,\
     \ 1);\n  printf(\"%d\\n\", t);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid note(int *total, int x) {\n  *total = *total + x;\n}\n\nint half(int *total)\
-    \ {\n  *total = *total / 2;\n  return *total;\n}\n\nint main(void) {\n  int t = 0;\n  note(&t, 10);\n\
-    \  note(&t, 6);\n  printf(\"%d \", half(&t));\n  printf(\"%d \", half(&t));\n  note(&t, 1);\n  printf(\"\
-    %d\\n\", t);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid note(int *total, int x) {\n  *total = *total + x;\n}\n\nint half(int\
+    \ *total) {\n  *total = *total / 2;\n  return *total;\n}\n\nint main(void) {\n  int t = 0;\n  note(&t,\
+    \ 10);\n  note(&t, 6);\n  printf(\"%d \", half(&t));\n  printf(\"%d \", half(&t));\n  note(&t, 1);\n\
+    \  printf(\"%d\\n\", t);\n  return 0;\n}\n"
 pistas:
 - es: Las dos funciones cambian `t`.
   en: Both functions change `t`.

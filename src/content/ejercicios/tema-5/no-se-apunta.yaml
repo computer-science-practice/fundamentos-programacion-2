@@ -9,22 +9,22 @@ enunciado:
     30 steps.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint formas(int n, int guardado[]) {\n  if (n <= 1) {\n    return 1;\n  }\n\
+  es: "#include <stdio.h>\n\nint formas(int n, int guardado[]) {\n  if (n <= 1) {\n    return 1;\n  }\n\
     \  if (guardado[n] == 0) {\n    return formas(n - 1, guardado) + formas(n - 2, guardado);\n  }\n \
     \ return guardado[n];\n}\n\nint main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n\
     \  printf(\"%d\\n\", formas(n, g));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint ways(int n, int saved[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (saved[n]\
-    \ == 0) {\n    return ways(n - 1, saved) + ways(n - 2, saved);\n  }\n  return saved[n];\n}\n\nint\
-    \ main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n, g));\n\
-    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint ways(int n, int saved[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if\
+    \ (saved[n] == 0) {\n    return ways(n - 1, saved) + ways(n - 2, saved);\n  }\n  return saved[n];\n\
+    }\n\nint main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n,\
+    \ g));\n  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nint formas(int n, int guardado[]) {\n  if (n <= 1) {\n    return 1;\n  }\n\
+  es: "#include <stdio.h>\n\nint formas(int n, int guardado[]) {\n  if (n <= 1) {\n    return 1;\n  }\n\
     \  if (guardado[n] == 0) {\n    guardado[n] = formas(n - 1, guardado) + formas(n - 2, guardado);\n\
     \  }\n  return guardado[n];\n}\n\nint main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\",\
     \ &n);\n  printf(\"%d\\n\", formas(n, g));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint ways(int n, int saved[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (saved[n]\
-    \ == 0) {\n    saved[n] = ways(n - 1, saved) + ways(n - 2, saved);\n  }\n  return saved[n];\n}\n\n\
-    int main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n,\
+  en: "#include <stdio.h>\n\nint ways(int n, int saved[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if\
+    \ (saved[n] == 0) {\n    saved[n] = ways(n - 1, saved) + ways(n - 2, saved);\n  }\n  return saved[n];\n\
+    }\n\nint main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n,\
     \ g));\n  return 0;\n}\n"
 casos:
 - '30'

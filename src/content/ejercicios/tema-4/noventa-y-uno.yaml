@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint f(int n) {\n  if (n > 20) {\n    return n - 3;\n  }\n  return f(f(n + 4));\n\
-    }\n\nint main(void) {\n  printf(\"%d %d %d\\n\", f(25), f(20), f(18));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint f(int n) {\n  if (n > 20) {\n    return n - 3;\n  }\n  return f(f(n + 4));\n\
-    }\n\nint main(void) {\n  printf(\"%d %d %d\\n\", f(25), f(20), f(18));\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\nint f(int n) {\n  if (n > 20) {\n    return n - 3;\n  }\n  return f(f(n +\
+    \ 4));\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", f(25), f(20), f(18));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint f(int n) {\n  if (n > 20) {\n    return n - 3;\n  }\n  return f(f(n +\
+    \ 4));\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", f(25), f(20), f(18));\n  return 0;\n}\n"
 pistas:
 - es: Empieza siempre por la llamada de dentro.
   en: Always start with the inner call.

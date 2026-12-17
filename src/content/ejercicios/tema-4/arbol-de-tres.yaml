@@ -8,13 +8,13 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint doble(int n, int *veces) {\n  *veces = *veces + 1;\n  if (n <= 1) {\n \
-    \   return 1;\n  }\n  return doble(n - 1, veces) + doble(n - 1, veces);\n}\n\nint lineal(int n, int\
+  es: "#include <stdio.h>\n\nint doble(int n, int *veces) {\n  *veces = *veces + 1;\n  if (n <= 1) {\n\
+    \    return 1;\n  }\n  return doble(n - 1, veces) + doble(n - 1, veces);\n}\n\nint lineal(int n, int\
     \ *veces) {\n  *veces = *veces + 1;\n  if (n <= 1) {\n    return 1;\n  }\n  return 2 * lineal(n -\
     \ 1, veces);\n}\n\nint main(void) {\n  int a = 0, b = 0, x, y;\n  x = doble(4, &a);\n  y = lineal(4,\
     \ &b);\n  printf(\"%d %d\\n\", x, y);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint twice(int n, int *times) {\n  *times = *times + 1;\n  if (n <= 1) {\n \
-    \   return 1;\n  }\n  return twice(n - 1, times) + twice(n - 1, times);\n}\n\nint linear(int n, int\
+  en: "#include <stdio.h>\n\nint twice(int n, int *times) {\n  *times = *times + 1;\n  if (n <= 1) {\n\
+    \    return 1;\n  }\n  return twice(n - 1, times) + twice(n - 1, times);\n}\n\nint linear(int n, int\
     \ *times) {\n  *times = *times + 1;\n  if (n <= 1) {\n    return 1;\n  }\n  return 2 * linear(n -\
     \ 1, times);\n}\n\nint main(void) {\n  int a = 0, b = 0, x, y;\n  x = twice(4, &a);\n  y = linear(4,\
     \ &b);\n  printf(\"%d %d\\n\", x, y);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"

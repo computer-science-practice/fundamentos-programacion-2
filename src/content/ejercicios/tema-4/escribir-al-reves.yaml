@@ -7,11 +7,11 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nvoid ver(const\
-    \ tNodo *p) {\n  if (p != NULL) {\n    ver(p->sig);\n    printf(\"%d \", p->dato);\n  }\n}\n\nint\
-    \ main(void) {\n  tNodo c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  ver(&a);\n  printf(\"fin\\\
-    n\");\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nvoid\
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nvoid\
+    \ ver(const tNodo *p) {\n  if (p != NULL) {\n    ver(p->sig);\n    printf(\"%d \", p->dato);\n  }\n\
+    }\n\nint main(void) {\n  tNodo c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  ver(&a);\n  printf(\"\
+    fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nvoid\
     \ show(const tNode *p) {\n  if (p != NULL) {\n    show(p->next);\n    printf(\"%d \", p->item);\n\
     \  }\n}\n\nint main(void) {\n  tNode c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  show(&a);\n  printf(\"\
     end\\n\");\n  return 0;\n}\n"

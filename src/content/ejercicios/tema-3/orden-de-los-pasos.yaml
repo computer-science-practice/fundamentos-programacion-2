@@ -7,23 +7,23 @@ enunciado:
   en: This program has a mistake. Find it and fix it so that it writes the median.
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
-    \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
-    \ v[j] = t;\n  }\n}\n\nint central(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
+  es: "#include <stdio.h>\n\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++)\
+    \ {\n    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n\
+    \    v[j] = t;\n  }\n}\n\nint central(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
     \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  m =\
     \ central(v, 5);\n  ordenar(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
+  en: "#include <stdio.h>\n\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
     \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
     \ v[j] = t;\n  }\n}\n\nint middleOne(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
     \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  m =\
     \ middleOne(v, 5);\n  sort(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
 solucion:
-  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
-    \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
-    \ v[j] = t;\n  }\n}\n\nint central(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
+  es: "#include <stdio.h>\n\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++)\
+    \ {\n    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n\
+    \    v[j] = t;\n  }\n}\n\nint central(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
     \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v,\
     \ 5);\n  m = central(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
+  en: "#include <stdio.h>\n\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
     \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
     \ v[j] = t;\n  }\n}\n\nint middleOne(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
     \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v,\

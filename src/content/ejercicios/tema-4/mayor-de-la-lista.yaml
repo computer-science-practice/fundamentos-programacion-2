@@ -7,13 +7,13 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint maximo(const\
-    \ tNodo *p) {\n  int m;\n  if (p->sig == NULL) {\n    return p->dato;\n  }\n  m = maximo(p->sig);\n\
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint\
+    \ maximo(const tNodo *p) {\n  int m;\n  if (p->sig == NULL) {\n    return p->dato;\n  }\n  m = maximo(p->sig);\n\
     \  if (p->dato > m) {\n    m = p->dato;\n  }\n  printf(\"%d \", m);\n  return m;\n}\n\nint main(void)\
     \ {\n  tNodo c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  b.dato = 45;\n  printf(\"%d\\n\", maximo(&a));\n\
     \  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint maximum(const\
-    \ tNode *p) {\n  int m;\n  if (p->next == NULL) {\n    return p->item;\n  }\n  m = maximum(p->next);\n\
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint\
+    \ maximum(const tNode *p) {\n  int m;\n  if (p->next == NULL) {\n    return p->item;\n  }\n  m = maximum(p->next);\n\
     \  if (p->item > m) {\n    m = p->item;\n  }\n  printf(\"%d \", m);\n  return m;\n}\n\nint main(void)\
     \ {\n  tNode c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  b.item = 45;\n  printf(\"%d\\n\", maximum(&a));\n\
     \  return 0;\n}\n"

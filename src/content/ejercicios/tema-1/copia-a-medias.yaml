@@ -7,12 +7,12 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
-    \ {\n  tNodo b = {2, NULL}, a = {1, &b}, c;\n  c = a;\n  c.dato = 50;\n  c.sig->dato = 60;\n  printf(\"\
-    %d %d\\n\", a.dato, a.sig->dato);\n  return 0;\n}\n"
-  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
-    \ {\n  tNode b = {2, NULL}, a = {1, &b}, c;\n  c = a;\n  c.item = 50;\n  c.next->item = 60;\n  printf(\"\
-    %d %d\\n\", a.item, a.next->item);\n  return 0;\n}\n"
+  es: "#include <stdio.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint\
+    \ main(void) {\n  tNodo b = {2, NULL}, a = {1, &b}, c;\n  c = a;\n  c.dato = 50;\n  c.sig->dato =\
+    \ 60;\n  printf(\"%d %d\\n\", a.dato, a.sig->dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint\
+    \ main(void) {\n  tNode b = {2, NULL}, a = {1, &b}, c;\n  c = a;\n  c.item = 50;\n  c.next->item =\
+    \ 60;\n  printf(\"%d %d\\n\", a.item, a.next->item);\n  return 0;\n}\n"
 pistas:
 - es: La copia del primer nodo tiene el mismo `sig`.
   en: The copy of the first node has the same `next`.

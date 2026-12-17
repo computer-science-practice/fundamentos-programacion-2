@@ -7,10 +7,10 @@ enunciado:
   en: What does this C program show?
 lenguaje: c
 programa:
-  es: "#include <stdio.h>\nint leerCantidad(void) {\n  return 3;\n}\n\nint precio(int n) {\n  return 0;\n\
-    }\n\nint main(void) {\n  int n = leerCantidad();\n  printf(\"%d unidades\\n\", n);\n  printf(\"%d\
-    \ euros\\n\", precio(n));\n  return 0;\n}\n"
-  en: "#include <stdio.h>\nint getAmount(void) {\n  return 3;\n}\n\nint price(int n) {\n  return 0;\n\
+  es: "#include <stdio.h>\n\nint leerCantidad(void) {\n  return 3;\n}\n\nint precio(int n) {\n  return\
+    \ 0;\n}\n\nint main(void) {\n  int n = leerCantidad();\n  printf(\"%d unidades\\n\", n);\n  printf(\"\
+    %d euros\\n\", precio(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint getAmount(void) {\n  return 3;\n}\n\nint price(int n) {\n  return 0;\n\
     }\n\nint main(void) {\n  int n = getAmount();\n  printf(\"%d units\\n\", n);\n  printf(\"%d euros\\\
     n\", price(n));\n  return 0;\n}\n"
 pistas:
