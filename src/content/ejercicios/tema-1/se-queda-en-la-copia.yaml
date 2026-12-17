@@ -1,0 +1,26 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que `r` acabe apuntando a `b`.
+  en: This program has a mistake. Find it and fix it so that it makes `r` end up pointing to `b`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid apuntar(int *p, int *q) {\n  p = q;\n}\n\nint main(void) {\n  int a =\
+    \ 1, b = 2;\n  int *r = &a;\n  apuntar(r, &b);\n  printf(\"%d\\n\", *r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid pointTo(int *p, int *q) {\n  p = q;\n}\n\nint main(void) {\n  int a =\
+    \ 1, b = 2;\n  int *r = &a;\n  pointTo(r, &b);\n  printf(\"%d\\n\", *r);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid apuntar(int **p, int *q) {\n  *p = q;\n}\n\nint main(void) {\n  int a\
+    \ = 1, b = 2;\n  int *r = &a;\n  apuntar(&r, &b);\n  printf(\"%d\\n\", *r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid pointTo(int **p, int *q) {\n  *p = q;\n}\n\nint main(void) {\n  int a\
+    \ = 1, b = 2;\n  int *r = &a;\n  pointTo(&r, &b);\n  printf(\"%d\\n\", *r);\n  return 0;\n}\n"
+pistas:
+- es: ¿Qué variable cambia `p = q`?
+  en: Which variable does `p = q` change?
+explicacion:
+  es: Cambia la copia que recibe la función. Para cambiar `r` hay que pasar su dirección y escribir en
+    `*p`.
+  en: It changes the copy the function receives. To change `r` you have to pass its address and write
+    to `*p`.

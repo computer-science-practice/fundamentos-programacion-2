@@ -1,0 +1,61 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Escribe la función `quitar`, que quita de la lista **todos** los nodos con el dato `x` y los libera.
+    `main` ya está hecho.
+  en: Write the function `removeAll`, which removes from the list **all** the nodes with the item `x`
+    and frees them. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nvoid quitar(tNodo **l, int x) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  tNodo *l\
+    \ = NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    l = meter(l, x);\n    scanf(\"\
+    %d\", &x);\n  }\n  quitar(&l, 5);\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nvoid removeAll(tNode **l, int x) {\n  /* write here */\n}\n\nint main(void) {\n  tNode\
+    \ *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    l = add(l, x);\n    scanf(\"\
+    %d\", &x);\n  }\n  removeAll(&l, 5);\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nvoid quitar(tNodo **l, int x) {\n  tNodo *p;\n  while (*l != NULL) {\n    p = *l;\n   \
+    \ if (p->dato == x) {\n      *l = p->sig;\n      free(p);\n    } else {\n      l = &p->sig;\n    }\n\
+    \  }\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0)\
+    \ {\n    l = meter(l, x);\n    scanf(\"%d\", &x);\n  }\n  quitar(&l, 5);\n  ver(l);\n  vaciar(l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nvoid removeAll(tNode **l, int x) {\n  tNode *p;\n  while (*l != NULL) {\n    p = *l;\n\
+    \    if (p->item == x) {\n      *l = p->next;\n      free(p);\n    } else {\n      l = &p->next;\n\
+    \    }\n  }\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while (x\
+    \ != 0) {\n    l = add(l, x);\n    scanf(\"%d\", &x);\n  }\n  removeAll(&l, 5);\n  show(l);\n  clear(l);\n\
+    \  return 0;\n}\n"
+casos:
+- 8 5 5 2 5 0
+- 5 5 0
+- 1 2 0
+- '0'
+pistas:
+- es: Puede haber varios seguidos, y puede que el primero sea uno de ellos.
+  en: There may be several in a row, and the first may be one of them.
+explicacion:
+  es: Si se guarda la dirección del puntero que lleva a cada nodo, el primero se trata igual que los demás.
+    También vale tratarlo aparte.
+  en: If you keep the address of the pointer that leads to each node, the first is treated like the others.
+    Treating it separately is fine too.

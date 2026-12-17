@@ -1,0 +1,43 @@
+tipo: completar
+dificultad: media
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Completa el programa para que quite el primer nodo, si hay alguno.
+  en: Complete the program so that it removes the first node, if there is one.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid meter(tNodo **l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = *l;\n    *l = n;\n  }\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nvoid quitar(tNodo **l) {\n  tNodo *p = ____;\n  if (p != NULL) {\n    *l = ____;\n    free(p);\n\
+    \  }\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 1;\
+    \ i <= n; i++) {\n    meter(&l, i);\n  }\n  quitar(&l);\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid add(tNode **l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = *l;\n    *l = n;\n  }\n}\n\nvoid show(const tNode *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\n\
+    void clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nvoid removeOne(tNode **l) {\n  tNode *p = ____;\n  if (p != NULL) {\n    *l = ____;\n \
+    \   free(p);\n  }\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int i, n;\n  scanf(\"%d\", &n);\n\
+    \  for (i = 1; i <= n; i++) {\n    add(&l, i);\n  }\n  removeOne(&l);\n  show(l);\n  clear(l);\n \
+    \ return 0;\n}\n"
+huecos:
+  es:
+  - '*l'
+  - p->sig
+  en:
+  - '*l'
+  - p->next
+casos:
+- '3'
+- '1'
+- '0'
+pistas:
+- es: Guarda cuál era, avanza el principio y libera.
+  en: Keep which one it was, move the start on and free.
+explicacion:
+  es: '`*l` es el principio de la lista. Pasa a ser el segundo nodo, y entonces se libera el que era primero.'
+  en: '`*l` is the start of the list. It becomes the second node, and then the one that was first is freed.'

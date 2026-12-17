@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nvoid poner(tNodo\
+    \ **p, tNodo *n) {\n  n->sig = *p;\n  *p = n;\n}\n\nint main(void) {\n  tNodo a = {1, NULL}, b = {2,\
+    \ NULL}, c = {3, NULL};\n  tNodo *l = NULL;\n  poner(&l, &a);\n  poner(&l, &c);\n  poner(&l, &b);\n\
+    \  printf(\"%d %d %d\\n\", l->dato, l->sig->dato, l->sig->sig->dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nvoid\
+    \ put(tNode **p, tNode *n) {\n  n->next = *p;\n  *p = n;\n}\n\nint main(void) {\n  tNode a = {1, NULL},\
+    \ b = {2, NULL}, c = {3, NULL};\n  tNode *l = NULL;\n  put(&l, &a);\n  put(&l, &c);\n  put(&l, &b);\n\
+    \  printf(\"%d %d %d\\n\", l->item, l->next->item, l->next->next->item);\n  return 0;\n}\n"
+pistas:
+- es: Cada uno se pone delante de los que había.
+  en: Each one goes in front of those already there.
+explicacion:
+  es: Entran 1, 3 y 2, en ese orden, y el último en entrar es el primero.
+  en: 1, 3 and 2 go in, in that order, and the last one in is the first.

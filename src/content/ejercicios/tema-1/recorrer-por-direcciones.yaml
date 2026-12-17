@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo c = {7, NULL}, b = {4, &c}, a = {7, &b};\n  tNodo *l = &a, *q;\n  tNodo **p = &l;\n \
+    \ while (*p != NULL) {\n    if ((*p)->dato == 7) {\n      *p = (*p)->sig;\n    } else {\n      p =\
+    \ &(*p)->sig;\n    }\n  }\n  for (q = l; q != NULL; q = q->sig) {\n    printf(\"%d \", q->dato);\n\
+    \  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode c = {7, NULL}, b = {4, &c}, a = {7, &b};\n  tNode *l = &a, *q;\n  tNode **p = &l;\n \
+    \ while (*p != NULL) {\n    if ((*p)->item == 7) {\n      *p = (*p)->next;\n    } else {\n      p\
+    \ = &(*p)->next;\n    }\n  }\n  for (q = l; q != NULL; q = q->next) {\n    printf(\"%d \", q->item);\n\
+    \  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: '`*p` es siempre el puntero que lleva al nodo actual: primero `l` y después un campo `sig`.'
+  en: '`*p` is always the pointer that leads to the current node: first `l` and then a `next` field.'
+explicacion:
+  es: Al encontrar un 7, cambia el puntero que llevaba a él. Así el primero no es un caso aparte.
+  en: On finding a 7, it changes the pointer that led to it. That way the first one is not a separate
+    case.

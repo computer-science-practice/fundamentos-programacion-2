@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- copia-profunda
+enunciado:
+  es: Después de `b = a;` con dos listas, el programa hace `vaciar(a); vaciar(b);`. ¿Qué pasa?
+  en: After `b = a;` with two lists, the program does `clear(a); clear(b);`. What happens?
+opciones:
+- texto:
+    es: Se liberan dos veces los mismos nodos
+    en: The same nodes are freed twice
+  correcta: true
+  porque:
+    es: Es un error grave.
+    en: It is a serious error.
+- texto:
+    es: Se liberan las dos listas, sin problema
+    en: Both lists are freed, without any problem
+  porque:
+    es: Solo hay una.
+    en: There is only one.
+- texto:
+    es: Quedan nodos sin liberar
+    en: There are nodes left unfreed
+  porque:
+    es: Pasa lo contrario.
+    en: The opposite happens.
+- texto:
+    es: La segunda llamada no hace nada
+    en: The second call does nothing
+  porque:
+    es: '`b` sigue teniendo la dirección.'
+    en: '`b` still has the address.'
+pistas:
+- es: ¿Cuántos nodos hay y cuántos `free`?
+  en: How many nodes are there and how many `free` calls?
+explicacion:
+  es: '`b` apunta a nodos que ya se han liberado con `a`.'
+  en: '`b` points to nodes already freed with `a`.'

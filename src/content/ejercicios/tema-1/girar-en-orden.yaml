@@ -1,0 +1,48 @@
+tipo: completar
+dificultad: media
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: Completa el programa para que dé la vuelta a la lista.
+  en: Complete the program so that it reverses the list.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *girar(tNodo *p) {\n  tNodo *hecho = NULL, *resto;\n  while (p != NULL) {\n    resto\
+    \ = ____;\n    p->sig = ____;\n    hecho = ____;\n    p = ____;\n  }\n  return hecho;\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL;\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    l =\
+    \ meter(l, i);\n  }\n  l = girar(l);\n  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *reverse(tNode *p) {\n  tNode *done = NULL, *rest;\n  while (p != NULL) {\n    rest\
+    \ = ____;\n    p->next = ____;\n    done = ____;\n    p = ____;\n  }\n  return done;\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL;\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    l =\
+    \ add(l, i);\n  }\n  l = reverse(l);\n  show(l);\n  clear(l);\n  return 0;\n}\n"
+huecos:
+  es:
+  - p->sig
+  - hecho
+  - p
+  - resto
+  en:
+  - p->next
+  - done
+  - p
+  - rest
+casos:
+- '4'
+- '1'
+- '0'
+pistas:
+- es: Antes de cambiar una flecha, guarda a dónde llevaba.
+  en: Before changing an arrow, keep where it led.
+explicacion:
+  es: Se guarda lo que queda, se gira la flecha, y los dos punteros avanzan.
+  en: What is left is kept, the arrow is turned, and both pointers move on.

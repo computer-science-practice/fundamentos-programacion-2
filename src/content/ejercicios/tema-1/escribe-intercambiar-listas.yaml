@@ -1,0 +1,50 @@
+tipo: escribir
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Escribe la función `intercambiar`, para que cada lista pase a ser la otra. `main` ya está hecho.
+  en: Write the function `swap`, so that each list becomes the other one. `main` is already done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nvoid intercambiar(tNodo **a, tNodo **b) {\n  /* escribe aquí */\n}\n\nint main(void) {\n\
+    \  tNodo *a = NULL, *b = NULL;\n  a = meter(a, 1);\n  a = meter(a, 2);\n  b = meter(b, 3);\n  intercambiar(&a,\
+    \ &b);\n  ver(a);\n  ver(b);\n  vaciar(a);\n  vaciar(b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nvoid swap(tNode **a, tNode **b) {\n  /* write here */\n}\n\nint main(void) {\n  tNode *a\
+    \ = NULL, *b = NULL;\n  a = add(a, 1);\n  a = add(a, 2);\n  b = add(b, 3);\n  swap(&a, &b);\n  show(a);\n\
+    \  show(b);\n  clear(a);\n  clear(b);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nvoid intercambiar(tNodo **a, tNodo **b) {\n  tNodo *t = *a;\n  *a = *b;\n  *b = t;\n}\n\
+    \nint main(void) {\n  tNodo *a = NULL, *b = NULL;\n  a = meter(a, 1);\n  a = meter(a, 2);\n  b = meter(b,\
+    \ 3);\n  intercambiar(&a, &b);\n  ver(a);\n  ver(b);\n  vaciar(a);\n  vaciar(b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nvoid swap(tNode **a, tNode **b) {\n  tNode *t = *a;\n  *a = *b;\n  *b = t;\n}\n\nint main(void)\
+    \ {\n  tNode *a = NULL, *b = NULL;\n  a = add(a, 1);\n  a = add(a, 2);\n  b = add(b, 3);\n  swap(&a,\
+    \ &b);\n  show(a);\n  show(b);\n  clear(a);\n  clear(b);\n  return 0;\n}\n"
+pistas:
+- es: No hay que mover ningún nodo.
+  en: No node has to be moved.
+explicacion:
+  es: Basta con intercambiar los dos principios, igual que dos enteros. Cuesta lo mismo con 3 nodos que
+    con un millón.
+  en: Swapping the two starts is enough, just as with two integers. It costs the same with 3 nodes as
+    with a million.

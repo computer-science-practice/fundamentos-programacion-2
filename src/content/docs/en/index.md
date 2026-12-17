@@ -31,7 +31,7 @@ order.
 
 ### Design before programming
 
-1. [Pointers, memory and lists](temario/tema-1/) · [summary](resumen/tema-1/)
+1. [Pointers, memory and lists](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. [Preconditions and postconditions](temario/tema-2/) · [summary](resumen/tema-2/)
 3. [Top-down design](temario/tema-3/) · [summary](resumen/tema-3/)
 

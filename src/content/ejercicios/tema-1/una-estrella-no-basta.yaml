@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid cambiar(int *p, int *q) {\n  p = q;\n  *p = 7;\n}\n\nint main(void) {\n\
+    \  int a = 1, b = 2;\n  int *r = &a;\n  cambiar(r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nvoid change(int *p, int *q) {\n  p = q;\n  *p = 7;\n}\n\nint main(void) {\n\
+    \  int a = 1, b = 2;\n  int *r = &a;\n  change(r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: '`p` es una copia de `r`.'
+  en: '`p` is a copy of `r`.'
+explicacion:
+  es: Dentro, `p` pasa a apuntar a `b` y lo cambia. Fuera, `r` sigue apuntando a `a`.
+  en: Inside, `p` comes to point to `b` and changes it. Outside, `r` still points to `a`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Una función recibe `tNodo **p` y se la llama con `f(&lista)`. Dentro, ¿qué es `*p`?
+  en: A function receives `tNode **p` and is called with `f(&list)`. Inside, what is `*p`?
+opciones:
+- texto:
+    es: El primer nodo de la lista
+    en: The first node of the list
+  porque:
+    es: Ese es `**p`.
+    en: That is `**p`.
+- texto:
+    es: El dato del primer nodo
+    en: The item of the first node
+  porque:
+    es: Ese es `(*p)->dato`.
+    en: That is `(*p)->item`.
+- texto:
+    es: Una copia de la variable `lista`
+    en: A copy of the variable `list`
+  porque:
+    es: La copia sería con una sola estrella.
+    en: It would be a copy with a single star.
+- texto:
+    es: La variable `lista` de quien llama
+    en: The variable `list` of the caller
+  correcta: true
+  porque:
+    es: Si se cambia, cambia fuera.
+    en: If it changes, it changes outside.
+pistas:
+- es: Cada asterisco sigue una flecha.
+  en: Each asterisk follows one arrow.
+explicacion:
+  es: '`p` es la dirección de `lista`, `*p` es `lista` y `**p` es el primer nodo.'
+  en: '`p` is the address of `list`, `*p` is `list` and `**p` is the first node.'

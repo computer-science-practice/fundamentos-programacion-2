@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 5;\n  int *p = &a;\n  int **q = &p;\n  **q =\
+    \ 9;\n  printf(\"%d %d\\n\", a, *p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 5;\n  int *p = &a;\n  int **q = &p;\n  **q =\
+    \ 9;\n  printf(\"%d %d\\n\", a, *p);\n  return 0;\n}\n"
+pistas:
+- es: 'Sigue las flechas: de `q` a `p` y de `p` a…'
+  en: 'Follow the arrows: from `q` to `p` and from `p` to…'
+explicacion:
+  es: '`**q` es `a`. Como `p` sigue apuntando a `a`, las dos formas dan 9.'
+  en: '`**q` is `a`. As `p` still points to `a`, both ways give 9.'

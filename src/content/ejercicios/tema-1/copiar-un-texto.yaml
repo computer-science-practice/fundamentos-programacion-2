@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- copia-profunda
+enunciado:
+  es: Completa el programa para que cada persona tenga su propio nombre.
+  en: Complete the program so that it gives each person their own name.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  char *nombre;\n\
+    \  int edad;\n} tPersona;\n\nint main(void) {\n  tPersona a, b;\n  a.nombre = malloc(4);\n  if (a.nombre\
+    \ != NULL) {\n    strcpy(a.nombre, \"Eva\");\n    a.edad = 20;\n    b = a;\n    b.nombre = ____;\n\
+    \    if (b.nombre != NULL) {\n      ____;\n      b.nombre[0] = 'I';\n      printf(\"%s %s\\n\", a.nombre,\
+    \ b.nombre);\n    }\n    free(b.nombre);\n  }\n  free(a.nombre);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  char *name;\n\
+    \  int age;\n} tPerson;\n\nint main(void) {\n  tPerson a, b;\n  a.name = malloc(4);\n  if (a.name\
+    \ != NULL) {\n    strcpy(a.name, \"Eva\");\n    a.age = 20;\n    b = a;\n    b.name = ____;\n    if\
+    \ (b.name != NULL) {\n      ____;\n      b.name[0] = 'I';\n      printf(\"%s %s\\n\", a.name, b.name);\n\
+    \    }\n    free(b.name);\n  }\n  free(a.name);\n  return 0;\n}\n"
+huecos:
+  es:
+  - malloc(strlen(a.nombre) + 1)
+  - strcpy(b.nombre, a.nombre)
+  en:
+  - malloc(strlen(a.name) + 1)
+  - strcpy(b.name, a.name)
+pistas:
+- es: La asignación solo ha copiado la dirección del texto.
+  en: The assignment has only copied the address of the string.
+explicacion:
+  es: Hace falta memoria nueva, con sitio para el `\0`, y copiar las letras. Con `b.nombre = a.nombre`
+    cambiaría también el de `a`.
+  en: New memory is needed, with room for the `\0`, and the letters have to be copied. With `b.name =
+    a.name` the one in `a` would change too.

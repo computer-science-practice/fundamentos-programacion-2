@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copia-profunda
+enunciado:
+  es: Al duplicar una lista de 100 nodos, el `malloc` número 60 da `NULL`. ¿Qué es lo más sensato?
+  en: When duplicating a list of 100 nodes, `malloc` number 60 gives `NULL`. What is the most sensible
+    thing to do?
+opciones:
+- texto:
+    es: Devolver la copia con 59 nodos
+    en: Return the copy with 59 nodes
+  porque:
+    es: Quien la use creerá que está entera.
+    en: Whoever uses it will think it is complete.
+- texto:
+    es: Liberar los 59 copiados y avisar
+    en: Free the 59 copied and report it
+  correcta: true
+  porque:
+    es: No queda una lista a medias ni una fuga.
+    en: Neither half a list nor a leak is left.
+- texto:
+    es: Compartir los 41 que faltan
+    en: Share the 41 that are missing
+  porque:
+    es: 'Sería una copia medio profunda: una trampa.'
+    en: 'It would be a half-deep copy: a trap.'
+- texto:
+    es: Volver a pedir hasta que haya memoria
+    en: Keep asking until there is memory
+  porque:
+    es: Puede no acabar nunca.
+    en: It may never end.
+pistas:
+- es: ¿Qué puede suponer quien reciba la copia?
+  en: What can whoever receives the copy assume?
+explicacion:
+  es: La función promete todo o nada, y lo dice con un `bool`.
+  en: The function promises all or nothing, and says so with a `bool`.

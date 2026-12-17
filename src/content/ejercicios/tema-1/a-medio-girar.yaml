@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo d = {4, NULL}, c = {3, &d}, b = {2, &c}, a = {1, &b};\n  tNodo *hecho = NULL, *p = &a,\
+    \ *resto;\n  int i;\n  for (i = 1; i <= 2; i++) {\n    resto = p->sig;\n    p->sig = hecho;\n    hecho\
+    \ = p;\n    p = resto;\n  }\n  printf(\"%d %d\\n\", hecho->dato, hecho->sig->dato);\n  printf(\"%d\
+    \ %d\\n\", p->dato, p->sig->dato);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode d = {4, NULL}, c = {3, &d}, b = {2, &c}, a = {1, &b};\n  tNode *done = NULL, *p = &a,\
+    \ *rest;\n  int i;\n  for (i = 1; i <= 2; i++) {\n    rest = p->next;\n    p->next = done;\n    done\
+    \ = p;\n    p = rest;\n  }\n  printf(\"%d %d\\n\", done->item, done->next->item);\n  printf(\"%d %d\\\
+    n\", p->item, p->next->item);\n  return 0;\n}\n"
+pistas:
+- es: Solo se han dado dos vueltas.
+  en: Only two iterations have been done.
+explicacion:
+  es: La parte girada es 2 1 y lo que falta, 3 4.
+  en: The reversed part is 2 1 and what is left, 3 4.

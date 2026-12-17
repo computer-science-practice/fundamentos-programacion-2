@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 3, b = 8;\n  int *p = &a;\n  int **q = &p;\n\
+    \  *q = &b;\n  printf(\"%d %d\\n\", *p, a);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 3, b = 8;\n  int *p = &a;\n  int **q = &p;\n\
+    \  *q = &b;\n  printf(\"%d %d\\n\", *p, a);\n  return 0;\n}\n"
+pistas:
+- es: '`*q` es el propio `p`.'
+  en: '`*q` is `p` itself.'
+explicacion:
+  es: '`*q = &b` hace que `p` apunte a `b`. `a` no se toca.'
+  en: '`*q = &b` makes `p` point to `b`. `a` is not touched.'

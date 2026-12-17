@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: '`void meter(tNodo *l, int x)` reserva un nodo, lo engancha delante y hace `l = n;`. Se llama con
+    `meter(lista, 5);`. ¿Qué pasa?'
+  en: '`void add(tNode *l, int x)` reserves a node, hooks it on in front and does `l = n;`. It is called
+    with `add(list, 5);`. What happens?'
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no protesta.
+    en: The compiler does not complain.
+- texto:
+    es: El nodo queda al final de la lista
+    en: The node is left at the end of the list
+  porque:
+    es: Ningún nodo de la lista apunta a él.
+    en: No node of the list points to it.
+- texto:
+    es: '`lista` no cambia y el nodo se pierde'
+    en: '`list` does not change and the node is lost'
+  correcta: true
+  porque:
+    es: Es una fuga de memoria.
+    en: It is a memory leak.
+- texto:
+    es: '`lista` empieza por el 5'
+    en: '`list` starts with 5'
+  porque:
+    es: '`l` era una copia.'
+    en: '`l` was a copy.'
+pistas:
+- es: ¿Quién apunta al nodo nuevo cuando acaba la función?
+  en: What points to the new node when the function ends?
+explicacion:
+  es: Hace falta `tNodo **l`, devolver el puntero o meterlo en una estructura.
+  en: You need `tNode **l`, to return the pointer or to put it in a structure.

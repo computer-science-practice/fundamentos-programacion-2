@@ -1,0 +1,52 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- copia-profunda
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que `a` y `b` sean dos listas distintas.
+  en: This program has a mistake. Find it and fix it so that it makes `a` and `b` two different lists.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *duplicar(const tNodo *p) {\n  tNodo *n = NULL;\n  if (p != NULL) {\n    n = meter(duplicar(p->sig),\
+    \ p->dato);\n  }\n  return n;\n}\n\nint main(void) {\n  tNodo *a = NULL, *b;\n  a = meter(a, 1);\n\
+    \  a = meter(a, 2);\n  b = a;\n  b->dato = 7;\n  ver(a);\n  ver(b);\n  vaciar(a);\n  vaciar(b);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *duplicate(const tNode *p) {\n  tNode *n = NULL;\n  if (p != NULL) {\n    n = add(duplicate(p->next),\
+    \ p->item);\n  }\n  return n;\n}\n\nint main(void) {\n  tNode *a = NULL, *b;\n  a = add(a, 1);\n \
+    \ a = add(a, 2);\n  b = a;\n  b->item = 7;\n  show(a);\n  show(b);\n  clear(a);\n  clear(b);\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *duplicar(const tNodo *p) {\n  tNodo *n = NULL;\n  if (p != NULL) {\n    n = meter(duplicar(p->sig),\
+    \ p->dato);\n  }\n  return n;\n}\n\nint main(void) {\n  tNodo *a = NULL, *b;\n  a = meter(a, 1);\n\
+    \  a = meter(a, 2);\n  b = duplicar(a);\n  b->dato = 7;\n  ver(a);\n  ver(b);\n  vaciar(a);\n  vaciar(b);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *duplicate(const tNode *p) {\n  tNode *n = NULL;\n  if (p != NULL) {\n    n = add(duplicate(p->next),\
+    \ p->item);\n  }\n  return n;\n}\n\nint main(void) {\n  tNode *a = NULL, *b;\n  a = add(a, 1);\n \
+    \ a = add(a, 2);\n  b = duplicate(a);\n  b->item = 7;\n  show(a);\n  show(b);\n  clear(a);\n  clear(b);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: La función `duplicar` está escrita, pero ¿se usa?
+  en: The function `duplicate` is written, but is it used?
+explicacion:
+  es: 'Con `b = a` solo hay una lista: se cambia para las dos y se libera dos veces.'
+  en: 'With `b = a` there is only one list: it changes for both and is freed twice.'

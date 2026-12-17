@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: En `void insertar(tNodo **p, tNodo *n)` se hace `n->sig = *p; *p = n;`. ¿Qué hace `insertar(&q->sig,
+    n)`, si `q` apunta a un nodo?
+  en: In `void insert(tNode **p, tNode *n)` it does `n->next = *p; *p = n;`. What does `insert(&q->next,
+    n)` do, if `q` points to a node?
+opciones:
+- texto:
+    es: Pone `n` al final de la lista
+    en: It puts `n` at the end of the list
+  porque:
+    es: Solo si `q` era el último.
+    en: Only if `q` was the last.
+- texto:
+    es: Pone `n` detrás de `q`
+    en: It puts `n` after `q`
+  correcta: true
+  porque:
+    es: El puntero que cambia es `q->sig`.
+    en: The pointer that changes is `q->next`.
+- texto:
+    es: Sustituye a `q` por `n`
+    en: It replaces `q` with `n`
+  porque:
+    es: '`q` sigue en su sitio.'
+    en: '`q` stays in place.'
+- texto:
+    es: Pone `n` delante de `q`
+    en: It puts `n` before `q`
+  porque:
+    es: Habría que cambiar el puntero que lleva a `q`.
+    en: The pointer that leads to `q` would have to change.
+pistas:
+- es: ¿Qué es `*p` dentro de la función?
+  en: What is `*p` inside the function?
+explicacion:
+  es: La misma función sirve para el principio, con `&lista`, y para el medio.
+  en: The same function works for the start, with `&list`, and for the middle.

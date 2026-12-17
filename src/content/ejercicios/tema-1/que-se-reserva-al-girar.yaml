@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: ¿Qué memoria hay que reservar para dar la vuelta a una lista?
+  en: What memory has to be reserved to reverse a list?
+opciones:
+- texto:
+    es: Un nodo de apoyo
+    en: One helper node
+  porque:
+    es: Bastan tres punteros.
+    en: Three pointers are enough.
+- texto:
+    es: Un nodo por cada dato
+    en: One node per item
+  porque:
+    es: Los nodos sirven los mismos.
+    en: The same nodes will do.
+- texto:
+    es: Un vector con los datos
+    en: An array with the items
+  porque:
+    es: No hace falta mover los datos.
+    en: There is no need to move the items.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Solo cambian las flechas.
+    en: Only the arrows change.
+pistas:
+- es: ¿Aparece algún nodo nuevo?
+  en: Does any new node appear?
+explicacion:
+  es: Cada nodo pasa a apuntar al de antes, y ya está.
+  en: Each node comes to point to the one before, and that is all.

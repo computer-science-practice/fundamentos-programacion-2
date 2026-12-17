@@ -1,0 +1,27 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\ntNodo\
+    \ *girar(tNodo *p) {\n  tNodo *hecho = NULL, *resto;\n  while (p != NULL) {\n    resto = p->sig;\n\
+    \    p->sig = hecho;\n    hecho = p;\n    p = resto;\n  }\n  return hecho;\n}\n\nint main(void) {\n\
+    \  tNodo e = {5, NULL}, d = {4, &e}, c = {3, &d}, b = {2, &c}, a = {1, &b};\n  tNodo *p;\n  a.sig->sig\
+    \ = NULL;\n  a.sig->sig = girar(&c);\n  for (p = &a; p != NULL; p = p->sig) {\n    printf(\"%d \"\
+    , p->dato);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\ntNode\
+    \ *reverse(tNode *p) {\n  tNode *done = NULL, *rest;\n  while (p != NULL) {\n    rest = p->next;\n\
+    \    p->next = done;\n    done = p;\n    p = rest;\n  }\n  return done;\n}\n\nint main(void) {\n \
+    \ tNode e = {5, NULL}, d = {4, &e}, c = {3, &d}, b = {2, &c}, a = {1, &b};\n  tNode *p;\n  a.next->next\
+    \ = NULL;\n  a.next->next = reverse(&c);\n  for (p = &a; p != NULL; p = p->next) {\n    printf(\"\
+    %d \", p->item);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Se gira solo lo que empieza en `c`.
+  en: Only what starts at `c` is reversed.
+explicacion:
+  es: Los dos primeros se quedan como están y detrás va la segunda parte, del revés.
+  en: The first two stay as they are and after them goes the second part, reversed.

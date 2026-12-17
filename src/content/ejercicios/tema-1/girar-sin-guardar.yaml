@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: Una función gira una lista, pero `main` la llama con `girar(l);` y sigue usando `l`. ¿Qué ve `main`?
+  en: A function reverses a list, but `main` calls it with `reverse(l);` and goes on using `l`. What does
+    `main` see?
+opciones:
+- texto:
+    es: La lista girada entera
+    en: The whole reversed list
+  porque:
+    es: Empieza en otro nodo.
+    en: It starts at another node.
+- texto:
+    es: Una lista con un solo nodo
+    en: A list with a single node
+  correcta: true
+  porque:
+    es: Era el primero y ahora es el último.
+    en: It was the first and is now the last.
+- texto:
+    es: Una lista vacía
+    en: An empty list
+  porque:
+    es: '`l` sigue apuntando a un nodo.'
+    en: '`l` still points to a node.'
+- texto:
+    es: La lista como estaba
+    en: The list as it was
+  porque:
+    es: Las flechas sí han cambiado.
+    en: The arrows have changed.
+pistas:
+- es: ¿Dónde está, en la lista girada, el nodo al que apunta `l`?
+  en: Where is, in the reversed list, the node `l` points to?
+explicacion:
+  es: Además, los otros nodos se pierden. Lo correcto es `l = girar(l);`.
+  en: Besides, the other nodes are lost. The right thing is `l = reverse(l);`.

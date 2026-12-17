@@ -1,0 +1,53 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la lista del revés.
+  en: This program has a mistake. Find it and fix it so that it writes the list reversed.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *girar(tNodo *p) {\n  tNodo *hecho = NULL, *resto;\n  while (p != NULL) {\n    p->sig\
+    \ = hecho;\n    resto = p->sig;\n    hecho = p;\n    p = resto;\n  }\n  return hecho;\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL;\n  l = meter(l, 1);\n  l = meter(l, 2);\n  l = meter(l, 3);\n  l = girar(l);\n\
+    \  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *reverse(tNode *p) {\n  tNode *done = NULL, *rest;\n  while (p != NULL) {\n    p->next\
+    \ = done;\n    rest = p->next;\n    done = p;\n    p = rest;\n  }\n  return done;\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL;\n  l = add(l, 1);\n  l = add(l, 2);\n  l = add(l, 3);\n  l = reverse(l);\n\
+    \  show(l);\n  clear(l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *girar(tNodo *p) {\n  tNodo *hecho = NULL, *resto;\n  while (p != NULL) {\n    resto\
+    \ = p->sig;\n    p->sig = hecho;\n    hecho = p;\n    p = resto;\n  }\n  return hecho;\n}\n\nint main(void)\
+    \ {\n  tNodo *l = NULL;\n  l = meter(l, 1);\n  l = meter(l, 2);\n  l = meter(l, 3);\n  l = girar(l);\n\
+    \  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *reverse(tNode *p) {\n  tNode *done = NULL, *rest;\n  while (p != NULL) {\n    rest\
+    \ = p->next;\n    p->next = done;\n    done = p;\n    p = rest;\n  }\n  return done;\n}\n\nint main(void)\
+    \ {\n  tNode *l = NULL;\n  l = add(l, 1);\n  l = add(l, 2);\n  l = add(l, 3);\n  l = reverse(l);\n\
+    \  show(l);\n  clear(l);\n  return 0;\n}\n"
+pistas:
+- es: Mira el orden de las dos primeras líneas del bucle.
+  en: Look at the order of the first two lines of the loop.
+explicacion:
+  es: Al girar la flecha antes de guardar `resto` se pierde el camino hacia delante, y el bucle acaba
+    en la primera vuelta.
+  en: Turning the arrow before keeping `rest` loses the way forward, and the loop ends on the first iteration.

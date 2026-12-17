@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: Al dar la vuelta a una lista, ¿para qué sirve el puntero `resto`?
+  en: When reversing a list, what is the pointer `rest` for?
+opciones:
+- texto:
+    es: Para devolver el principio de la lista
+    en: To return the start of the list
+  porque:
+    es: Eso lo hace `hecho`.
+    en: '`done` does that.'
+- texto:
+    es: Para saber cuántos nodos quedan
+    en: To know how many nodes are left
+  porque:
+    es: No cuenta nada.
+    en: It does not count anything.
+- texto:
+    es: Para no perder los nodos que faltan
+    en: So as not to lose the nodes that are left
+  correcta: true
+  porque:
+    es: Se guarda antes de cambiar `p->sig`.
+    en: It is kept before changing `p->next`.
+- texto:
+    es: Para liberar el nodo anterior
+    en: To free the previous node
+  porque:
+    es: No se libera ninguno.
+    en: None is freed.
+pistas:
+- es: ¿Qué se pierde al hacer que `p->sig` apunte hacia atrás?
+  en: What is lost on making `p->next` point backwards?
+explicacion:
+  es: En cuanto cambia la flecha, el resto de la lista solo se alcanza desde `resto`.
+  en: As soon as the arrow changes, the rest of the list can only be reached from `rest`.

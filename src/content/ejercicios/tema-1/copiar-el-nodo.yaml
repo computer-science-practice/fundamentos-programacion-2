@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- copia-profunda
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint main(void)\
+    \ {\n  tNodo n = {3, NULL}, m;\n  m = n;\n  m.dato = 8;\n  printf(\"%d %d\\n\", n.dato, m.dato);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint main(void)\
+    \ {\n  tNode n = {3, NULL}, m;\n  m = n;\n  m.item = 8;\n  printf(\"%d %d\\n\", n.item, m.item);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Aquí se copia la estructura, no un puntero.
+  en: Here the structure is copied, not a pointer.
+explicacion:
+  es: Son dos nodos distintos, cada uno con su dato.
+  en: They are two different nodes, each with its own item.

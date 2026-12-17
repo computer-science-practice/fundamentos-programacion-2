@@ -1,0 +1,29 @@
+tipo: salida
+dificultad: media
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "type\n  tNodo = record\n    dato: integer;\n    sig: pointer to tNodo;\n  end record\nend type\n\
+    \nalgorithm girar\n  var\n    l, n, hecho, resto: pointer to tNodo;\n    i: integer;\n  end var\n\
+    \  l := null;\n  for i := 1 to 3 do\n    alloc(n);\n    n^.dato := i * 10;\n    n^.sig := l;\n   \
+    \ l := n;\n  end for\n  hecho := null;\n  while l ≠ null do\n    resto := l^.sig;\n    l^.sig := hecho;\n\
+    \    hecho := l;\n    l := resto;\n  end while\n  while hecho ≠ null do\n    writeInteger(hecho^.dato);\n\
+    \    writeString(\" \");\n    n := hecho;\n    hecho := hecho^.sig;\n    free(n);\n  end while\n \
+    \ writeString(\"fin\\n\");\nend algorithm\n"
+  en: "type\n  tNode = record\n    item: integer;\n    next: pointer to tNode;\n  end record\nend type\n\
+    \nalgorithm reverse\n  var\n    l, n, done, rest: pointer to tNode;\n    i: integer;\n  end var\n\
+    \  l := null;\n  for i := 1 to 3 do\n    alloc(n);\n    n^.item := i * 10;\n    n^.next := l;\n  \
+    \  l := n;\n  end for\n  done := null;\n  while l ≠ null do\n    rest := l^.next;\n    l^.next :=\
+    \ done;\n    done := l;\n    l := rest;\n  end while\n  while done ≠ null do\n    writeInteger(done^.item);\n\
+    \    writeString(\" \");\n    n := done;\n    done := done^.next;\n    free(n);\n  end while\n  writeString(\"\
+    end\\n\");\nend algorithm\n"
+pistas:
+- es: Primero se crea por delante, y después se gira.
+  en: First it is created from the front, and then reversed.
+explicacion:
+  es: Al crearla queda 30 20 10, y al girarla, 10 20 30.
+  en: When created it is 30 20 10, and when reversed, 10 20 30.

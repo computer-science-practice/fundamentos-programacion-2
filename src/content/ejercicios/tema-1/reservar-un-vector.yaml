@@ -1,0 +1,40 @@
+tipo: completar
+dificultad: media
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Completa el programa para que reserve un vector de `n` enteros y sume los números de 0 a `n - 1`.
+  en: Complete the program so that it reserves an array of `n` integers and adds up the numbers from 0
+    to `n - 1`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n#include <stdbool.h>\n\nbool reservar(int **v, int n)\
+    \ {\n  ____ = malloc(n * sizeof(int));\n  return *v != NULL;\n}\n\nint main(void) {\n  int *v;\n \
+    \ int i, n, s = 0;\n  scanf(\"%d\", &n);\n  if (reservar(____, n)) {\n    for (i = 0; i < n; i++)\
+    \ {\n      v[i] = i;\n      s = s + v[i];\n    }\n    printf(\"%d\\n\", s);\n    free(____);\n  }\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n#include <stdbool.h>\n\nbool reserve(int **v, int n) {\n\
+    \  ____ = malloc(n * sizeof(int));\n  return *v != NULL;\n}\n\nint main(void) {\n  int *v;\n  int\
+    \ i, n, s = 0;\n  scanf(\"%d\", &n);\n  if (reserve(____, n)) {\n    for (i = 0; i < n; i++) {\n \
+    \     v[i] = i;\n      s = s + v[i];\n    }\n    printf(\"%d\\n\", s);\n    free(____);\n  }\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - '*v'
+  - '&v'
+  - v
+  en:
+  - '*v'
+  - '&v'
+  - v
+casos:
+- '4'
+- '1'
+- '10'
+pistas:
+- es: La función tiene que cambiar a dónde apunta `v`.
+  en: The function has to change where `v` points.
+explicacion:
+  es: Recibe la dirección de `v` y guarda ahí lo que da `malloc`. Se libera el vector, no la variable.
+  en: It receives the address of `v` and stores there what `malloc` gives. The array is freed, not the
+    variable.

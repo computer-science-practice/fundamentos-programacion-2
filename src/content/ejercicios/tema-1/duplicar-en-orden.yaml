@@ -1,0 +1,50 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- copia-profunda
+enunciado:
+  es: Completa el programa para que haga una copia profunda y cambie solo la primera lista.
+  en: Complete the program so that it makes a deep copy and changes only the first list.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *duplicar(const tNodo *p) {\n  tNodo *primero = NULL, *ultimo = NULL, *n;\n  while\
+    \ (p != NULL) {\n    n = meter(NULL, ____);\n    if (primero == NULL) {\n      primero = n;\n    }\
+    \ else {\n      ____ = n;\n    }\n    ____ = n;\n    p = p->sig;\n  }\n  return primero;\n}\n\nint\
+    \ main(void) {\n  tNodo *a = NULL, *b;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    a\
+    \ = meter(a, x);\n    scanf(\"%d\", &x);\n  }\n  b = duplicar(a);\n  if (a != NULL) {\n    a->dato\
+    \ = 99;\n  }\n  ver(a);\n  ver(b);\n  vaciar(a);\n  vaciar(b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *duplicate(const tNode *p) {\n  tNode *first = NULL, *last = NULL, *n;\n  while (p\
+    \ != NULL) {\n    n = add(NULL, ____);\n    if (first == NULL) {\n      first = n;\n    } else {\n\
+    \      ____ = n;\n    }\n    ____ = n;\n    p = p->next;\n  }\n  return first;\n}\n\nint main(void)\
+    \ {\n  tNode *a = NULL, *b;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    a = add(a, x);\n\
+    \    scanf(\"%d\", &x);\n  }\n  b = duplicate(a);\n  if (a != NULL) {\n    a->item = 99;\n  }\n  show(a);\n\
+    \  show(b);\n  clear(a);\n  clear(b);\n  return 0;\n}\n"
+huecos:
+  es:
+  - p->dato
+  - ultimo->sig
+  - ultimo
+  en:
+  - p->item
+  - last->next
+  - last
+casos:
+- 1 2 3 0
+- 5 0
+- '0'
+pistas:
+- es: Cada nodo nuevo se engancha detrás del último de la copia.
+  en: Each new node is hooked on after the last one of the copy.
+explicacion:
+  es: El nuevo va detrás del último y pasa a ser el último. Así la copia queda en el mismo orden.
+  en: The new one goes after the last and becomes the last. That way the copy is left in the same order.

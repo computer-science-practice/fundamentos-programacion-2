@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copia-profunda
+enunciado:
+  es: ¿Cuántos nodos hay que reservar para hacer una copia profunda de una lista de 12?
+  en: How many nodes have to be reserved to make a deep copy of a list of 12?
+opciones:
+- texto:
+    es: Un nodo nuevo
+    en: One new node
+  porque:
+    es: Los demás quedarían compartidos.
+    en: The others would be shared.
+- texto:
+    es: Doce nodos nuevos
+    en: Twelve new nodes
+  correcta: true
+  porque:
+    es: Uno por cada nodo de la lista.
+    en: One for each node of the list.
+- texto:
+    es: Ningún nodo
+    en: No nodes
+  porque:
+    es: Eso es la copia superficial.
+    en: That is the shallow copy.
+- texto:
+    es: Veinticuatro nodos nuevos
+    en: Twenty-four new nodes
+  porque:
+    es: Los 12 primeros ya existían.
+    en: The first 12 already existed.
+pistas:
+- es: Al acabar, ¿cuántos nodos hay en total?
+  en: At the end, how many nodes are there altogether?
+explicacion:
+  es: Al final hay 24 nodos, 12 de cada lista.
+  en: At the end there are 24 nodes, 12 from each list.

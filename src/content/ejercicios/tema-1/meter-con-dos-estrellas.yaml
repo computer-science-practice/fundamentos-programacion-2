@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Completa el programa para que añada los dos datos y los escriba.
+  en: Complete the program so that it adds the two items and writes them.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\nvoid meter(tNodo **l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = ____;\n    ____ = n;\n  }\n}\n\nvoid ver(const tNodo *l) {\n \
+    \ while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n\
+    }\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n  \
+    \  free(p);\n  }\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  meter(____, 1);\n  meter(&l, 2);\n\
+    \  ver(l);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\nvoid add(tNode **l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = ____;\n    ____ = n;\n  }\n}\n\nvoid show(const tNode *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\n\
+    void clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nint main(void) {\n  tNode *l = NULL;\n  add(____, 1);\n  add(&l, 2);\n  show(l);\n  clear(l);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - '*l'
+  - '*l'
+  - '&l'
+  en:
+  - '*l'
+  - '*l'
+  - '&l'
+pistas:
+- es: Dentro de `meter`, ¿cómo se escribe la variable de `main`?
+  en: Inside `add`, how is the variable of `main` written?
+explicacion:
+  es: Se pasa la dirección de `l`, y dentro `*l` es esa variable.
+  en: The address of `l` is passed, and inside `*l` is that variable.

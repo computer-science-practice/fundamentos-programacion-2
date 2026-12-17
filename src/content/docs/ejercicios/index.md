@@ -1,0 +1,14 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Fundamentos de la Programación II.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Unos son de tipo test; en otros
+dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregirte.
+
+## Diseñar antes de programar
+
+1. [Punteros, memoria y listas](tema-1/) · [examen](tema-1/examen/)

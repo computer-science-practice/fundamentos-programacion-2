@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copia-profunda
+enunciado:
+  es: '`a` y `b` son dos listas guardadas con el puntero a su primer nodo. ¿Qué hace `b = a;`?'
+  en: '`a` and `b` are two lists stored with the pointer to their first node. What does `b = a;` do?'
+opciones:
+- texto:
+    es: Crea un nodo nuevo por cada nodo
+    en: It creates a new node for each node
+  porque:
+    es: Para eso hay que reservar memoria.
+    en: For that you have to reserve memory.
+- texto:
+    es: Da un error al compilar
+    en: It gives a compile error
+  porque:
+    es: Es una asignación correcta.
+    en: It is a valid assignment.
+- texto:
+    es: Copia el primer nodo y comparte los demás
+    en: It copies the first node and shares the rest
+  porque:
+    es: No se copia ningún nodo.
+    en: No node is copied.
+- texto:
+    es: Las dos pasan a compartir los nodos
+    en: Both come to share the nodes
+  correcta: true
+  porque:
+    es: Solo se copia una dirección.
+    en: Only an address is copied.
+pistas:
+- es: ¿Se ha llamado a `malloc`?
+  en: Has `malloc` been called?
+explicacion:
+  es: Es una copia superficial.
+  en: It is a shallow copy.

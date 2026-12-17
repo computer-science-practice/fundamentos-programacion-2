@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copia-profunda
+enunciado:
+  es: Cada nodo de una lista guarda un texto reservado con `malloc`. Una función copia la lista creando
+    nodos nuevos con `*n = *p;` y enlazándolos. ¿Es una copia profunda?
+  en: Each node of a list stores a string reserved with `malloc`. A function copies the list by creating
+    new nodes with `*n = *p;` and linking them. Is it a deep copy?
+opciones:
+- texto:
+    es: 'No: los nodos son nuevos, pero comparten los textos'
+    en: 'No: the nodes are new, but they share the strings'
+  correcta: true
+  porque:
+    es: Hay que copiar también lo que cuelga de cada nodo.
+    en: What hangs from each node has to be copied too.
+- texto:
+    es: 'No: comparten los nodos'
+    en: 'No: they share the nodes'
+  porque:
+    es: Los nodos se han reservado de nuevo.
+    en: The nodes have been reserved anew.
+- texto:
+    es: 'Sí: cada nodo es nuevo'
+    en: 'Yes: each node is new'
+  porque:
+    es: Dentro de cada uno queda un puntero compartido.
+    en: Inside each one there is still a shared pointer.
+- texto:
+    es: Sí, si los textos son cortos
+    en: Yes, if the strings are short
+  porque:
+    es: El tamaño no influye.
+    en: The size makes no difference.
+pistas:
+- es: ¿Qué copia `*n = *p` de un campo `char *`?
+  en: What does `*n = *p` copy of a `char *` field?
+explicacion:
+  es: '"Profunda" quiere decir hasta el final: un `malloc` por nodo y otro por texto.'
+  en: '"Deep" means all the way down: one `malloc` per node and another per string.'

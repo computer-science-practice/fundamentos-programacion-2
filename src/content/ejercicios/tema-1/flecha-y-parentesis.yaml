@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: Con `tNodo **p`, ¿por qué se escribe `(*p)->dato` y no `*p->dato`?
+  en: With `tNode **p`, why do you write `(*p)->item` and not `*p->item`?
+opciones:
+- texto:
+    es: 'Por claridad: las dos son iguales'
+    en: 'For clarity: both are the same'
+  porque:
+    es: La segunda no compila.
+    en: The second does not compile.
+- texto:
+    es: Porque `p` no es un puntero
+    en: Because `p` is not a pointer
+  porque:
+    es: 'Sí lo es: a otro puntero.'
+    en: 'It is: to another pointer.'
+- texto:
+    es: Porque la flecha se aplica antes que el asterisco
+    en: Because the arrow is applied before the asterisk
+  correcta: true
+  porque:
+    es: Sin paréntesis sería `*(p->dato)`.
+    en: Without brackets it would be `*(p->item)`.
+- texto:
+    es: Porque `*p` puede ser `NULL`
+    en: Because `*p` may be `NULL`
+  porque:
+    es: Los paréntesis no lo evitan.
+    en: Brackets do not prevent that.
+pistas:
+- es: ¿Qué se hace primero, `*` o `->`?
+  en: Which is done first, `*` or `->`?
+explicacion:
+  es: '`p` apunta a un puntero, que no tiene campos. Hay que seguir una flecha antes.'
+  en: '`p` points to a pointer, which has no fields. One arrow has to be followed first.'

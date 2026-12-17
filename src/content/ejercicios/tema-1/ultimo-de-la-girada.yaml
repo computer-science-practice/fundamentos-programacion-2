@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- invertir-una-lista
+enunciado:
+  es: Al empezar a girar, `hecho` vale `NULL`. ¿Por qué?
+  en: When starting to reverse, `done` is `NULL`. Why?
+opciones:
+- texto:
+    es: Porque el primer nodo será el último
+    en: Because the first node will be the last
+  correcta: true
+  porque:
+    es: Su `sig` tiene que quedar a `NULL`.
+    en: Its `next` has to be left at `NULL`.
+- texto:
+    es: Porque la lista puede estar vacía
+    en: Because the list may be empty
+  porque:
+    es: Eso lo resuelve la condición del bucle.
+    en: The loop condition takes care of that.
+- texto:
+    es: 'Por costumbre: no influye'
+    en: 'Out of habit: it makes no difference'
+  porque:
+    es: Sin ese valor, la lista girada no tendría final.
+    en: Without that value, the reversed list would have no end.
+- texto:
+    es: Porque aún no se ha reservado
+    en: Because it has not been reserved yet
+  porque:
+    es: No se reserva nunca.
+    en: It is never reserved.
+pistas:
+- es: ¿A dónde apunta el primer nodo después de la primera vuelta?
+  en: Where does the first node point after the first iteration?
+explicacion:
+  es: En la primera vuelta, `p->sig = hecho` pone el `NULL` del final.
+  en: On the first iteration, `p->next = done` sets the `NULL` at the end.

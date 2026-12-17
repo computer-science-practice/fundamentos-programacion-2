@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid cambiar(int **p, int *q) {\n  *p = q;\n  **p = 7;\n}\n\nint main(void)\
+    \ {\n  int a = 1, b = 2;\n  int *r = &a;\n  cambiar(&r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid change(int **p, int *q) {\n  *p = q;\n  **p = 7;\n}\n\nint main(void)\
+    \ {\n  int a = 1, b = 2;\n  int *r = &a;\n  change(&r, &b);\n  printf(\"%d %d %d\\n\", a, b, *r);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Qué variable de `main` es `*p`?
+  en: Which variable of `main` is `*p`?
+explicacion:
+  es: '`*p` es `r`, que pasa a apuntar a `b`. Después, `**p` es `b`.'
+  en: '`*p` is `r`, which comes to point to `b`. Then `**p` is `b`.'

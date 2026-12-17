@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puntero-a-puntero
+enunciado:
+  es: ¿Cómo se llama a `void crear(int **v, int n)` para que reserve el vector `int *datos`?
+  en: How do you call `void create(int **v, int n)` so that it reserves the array `int *items`?
+opciones:
+- texto:
+    es: Con `crear(*datos, 10);`
+    en: With `create(*items, 10);`
+  porque:
+    es: Eso es un entero.
+    en: That is an integer.
+- texto:
+    es: Con `crear(&datos, 10);`
+    en: With `create(&items, 10);`
+  correcta: true
+  porque:
+    es: Recibe la dirección del puntero.
+    en: It receives the address of the pointer.
+- texto:
+    es: Con `crear(**datos, 10);`
+    en: With `create(**items, 10);`
+  porque:
+    es: 'No se pueden seguir dos flechas: solo hay una.'
+    en: 'Two arrows cannot be followed: there is only one.'
+- texto:
+    es: Con `crear(datos, 10);`
+    en: With `create(items, 10);`
+  porque:
+    es: 'Falta el `&`: los tipos no coinciden.'
+    en: 'The `&` is missing: the types do not match.'
+pistas:
+- es: ¿Qué tipo tiene `&datos`?
+  en: What type is `&items`?
+explicacion:
+  es: Para cambiar una variable se pasa su dirección, también si es un puntero.
+  en: To change a variable you pass its address, also if it is a pointer.
