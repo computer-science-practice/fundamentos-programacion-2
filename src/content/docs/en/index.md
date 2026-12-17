@@ -22,10 +22,16 @@ with the syllabus of your own course.
 - **Concepts**: one card per definition, technique or method. Linked terms in the text open a small
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **Exercises**: easy, medium and hard, with hints and instant feedback. The programs are really run, in
+  your browser. Each topic has its own exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten medium and hard questions from the topics you choose, without
+  knowing which topic each one comes from.
+- **[Resources](recursos/)**: videos, open notes and tools to see what a program does on the inside.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
-Topics are published one at a time. Each one builds on the previous ones, so it is best to follow the
-order.
+Each topic builds on the previous ones, so it is best to follow the order.
 
 ## The topics
 
@@ -51,3 +57,6 @@ order.
 9. [Abstract types and programs in several files](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
 10. [Doubly linked lists](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. [Structures inside structures](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
+
+Once you have finished the topics in your exam, take the [final exam](examen-final/): tick those
+topics and check whether you can recognise what each question asks for.

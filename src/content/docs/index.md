@@ -22,10 +22,17 @@ docente de tu asignatura.
 - **Conceptos**: una ficha por definición, técnica o método. Los términos enlazados del texto abren una
   ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **Ejercicios**: de nivel fácil, medio y difícil, con pistas y corrección al momento. Los programas se
+  ejecutan de verdad, en tu navegador. Cada tema tiene su examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Recursos](recursos/)**: vídeos, apuntes abiertos y herramientas para ver qué hace un programa por
+  dentro.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
-Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
-orden.
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ## Los temas
 
@@ -51,3 +58,6 @@ orden.
 9. [Tipos abstractos y programas en varios archivos](temario/tema-9/) · [resumen](resumen/tema-9/) · [ejercicios](ejercicios/tema-9/) · [examen](ejercicios/tema-9/examen/)
 10. [Listas dobles](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
 11. [Estructuras dentro de estructuras](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
+
+Cuando hayas terminado los temas que entran en tu examen, haz el [examen final](examen-final/):
+marca esos temas y comprueba si sabes reconocer qué pide cada pregunta.
