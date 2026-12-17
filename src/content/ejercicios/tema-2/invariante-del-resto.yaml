@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 23, d = 5, q = 0, r = 23;\n  while (r >= d) {\n\
+    \    r = r - d;\n    q = q + 1;\n    if (a != d * q + r) {\n      printf(\"mal\\n\");\n    }\n  }\n\
+    \  printf(\"%d %d\\n\", q, r);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 23, d = 5, q = 0, r = 23;\n  while (r >= d) {\n\
+    \    r = r - d;\n    q = q + 1;\n    if (a != d * q + r) {\n      printf(\"wrong\\n\");\n    }\n \
+    \ }\n  printf(\"%d %d\\n\", q, r);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cambia alguna vez `d * q + r`?
+  en: Does `d * q + r` ever change?
+explicacion:
+  es: 'En cada vuelta se quitan 5 de un lado y se suman en el otro. Al salir, `r < d`: son el cociente
+    y el resto.'
+  en: 'In each iteration 5 is taken from one side and added to the other. On leaving, `r < d`: they are
+    the quotient and the remainder.'

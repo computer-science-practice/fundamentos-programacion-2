@@ -1,0 +1,32 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la suma de los `n` primeros.
+  en: This program has a mistake. Find it and fix it so that it writes the sum of the first `n`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10};\n  int i = 0, s = 0, n;\n\
+    \  scanf(\"%d\", &n);\n  while (i < n) {\n    i = i + 1;\n    s = s + v[i];\n  }\n  printf(\"%d\\\
+    n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10};\n  int i = 0, s = 0, n;\n\
+    \  scanf(\"%d\", &n);\n  while (i < n) {\n    i = i + 1;\n    s = s + v[i];\n  }\n  printf(\"%d\\\
+    n\", s);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10};\n  int i = 0, s = 0, n;\n\
+    \  scanf(\"%d\", &n);\n  while (i < n) {\n    s = s + v[i];\n    i = i + 1;\n  }\n  printf(\"%d\\\
+    n\", s);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {2, 4, 6, 8, 10};\n  int i = 0, s = 0, n;\n\
+    \  scanf(\"%d\", &n);\n  while (i < n) {\n    s = s + v[i];\n    i = i + 1;\n  }\n  printf(\"%d\\\
+    n\", s);\n  return 0;\n}\n"
+casos:
+- '2'
+- '5'
+- '0'
+pistas:
+- es: Al acabar cada vuelta, `s` tiene que ser la suma de `v[0..i - 1]`.
+  en: At the end of each iteration, `s` has to be the sum of `v[0..i - 1]`.
+explicacion:
+  es: Al sumar 1 antes, se salta `v[0]` y al final mira fuera del vector.
+  en: Adding 1 first skips `v[0]` and looks outside the array at the end.

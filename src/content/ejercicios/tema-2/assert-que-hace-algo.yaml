@@ -1,0 +1,30 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- assert
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que los `assert` no cambien nada y escriba
+    1, lo mismo que sin ellos.
+  en: This program has a mistake. Find it and fix it so that it lets the `assert` calls change nothing
+    and writes 1, the same as without them.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint siguiente(int *n) {\n  *n = *n + 1;\n  return *n;\n\
+    }\n\nint main(void) {\n  int n = 0, x;\n  x = siguiente(&n);\n  assert(x == 1);\n  assert(siguiente(&n)\
+    \ == 2);\n  assert(siguiente(&n) == 3);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint following(int *n) {\n  *n = *n + 1;\n  return *n;\n\
+    }\n\nint main(void) {\n  int n = 0, x;\n  x = following(&n);\n  assert(x == 1);\n  assert(following(&n)\
+    \ == 2);\n  assert(following(&n) == 3);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint siguiente(int *n) {\n  *n = *n + 1;\n  return *n;\n\
+    }\n\nint main(void) {\n  int n = 0, x;\n  x = siguiente(&n);\n  assert(x == 1);\n  assert(n == 1);\n\
+    \  assert(x == n);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint following(int *n) {\n  *n = *n + 1;\n  return *n;\n\
+    }\n\nint main(void) {\n  int n = 0, x;\n  x = following(&n);\n  assert(x == 1);\n  assert(n == 1);\n\
+    \  assert(x == n);\n  printf(\"%d\\n\", n);\n  return 0;\n}\n"
+pistas:
+- es: Si se quitan los `assert`, ¿sale lo mismo?
+  en: If the `assert` lines are removed, does the same come out?
+explicacion:
+  es: Dentro de un `assert`, solo preguntas. Al desactivarlos, `n` valdría otra cosa.
+  en: Inside an `assert`, only questions. If they were turned off, `n` would have a different value.

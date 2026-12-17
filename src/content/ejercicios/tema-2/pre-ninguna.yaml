@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- precondicion
+enunciado:
+  es: '¿Qué quiere decir `Pre: ninguna`?'
+  en: 'What does `Pre: none` mean?'
+opciones:
+- texto:
+    es: Que no promete ningún resultado
+    en: That it promises no result
+  porque:
+    es: Eso lo dice la postcondición.
+    en: The postcondition says that.
+- texto:
+    es: Que la función acepta cualquier dato
+    en: That the function accepts any data
+  correcta: true
+  porque:
+    es: Y así se ve que no es un olvido.
+    en: And that way you can see it has not been forgotten.
+- texto:
+    es: Que nadie la ha escrito todavía
+    en: That nobody has written it yet
+  porque:
+    es: 'Está escrita: no exige nada.'
+    en: 'It is written: it requires nothing.'
+- texto:
+    es: Que la función no recibe parámetros
+    en: That the function takes no parameters
+  porque:
+    es: Puede recibirlos.
+    en: It may take them.
+pistas:
+- es: ¿Cuándo se puede llamar?
+  en: When can it be called?
+explicacion:
+  es: Es la precondición más débil posible.
+  en: It is the weakest possible precondition.

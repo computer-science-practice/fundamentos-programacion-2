@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- assert
+enunciado:
+  es: ¿Qué hace `assert(n > 0);` cuando `n` vale 5?
+  en: What does `assert(n > 0);` do when `n` is 5?
+opciones:
+- texto:
+    es: Devuelve `true`
+    en: It returns `true`
+  porque:
+    es: No devuelve nada.
+    en: It returns nothing.
+- texto:
+    es: Para el programa
+    en: It stops the program
+  porque:
+    es: Eso, si la condición no se cumple.
+    en: That is if the condition does not hold.
+- texto:
+    es: 'Nada: el programa sigue'
+    en: 'Nothing: the program goes on'
+  correcta: true
+  porque:
+    es: Solo actúa si la condición es falsa.
+    en: It only acts if the condition is false.
+- texto:
+    es: Escribe que se cumple
+    en: It writes that it holds
+  porque:
+    es: No escribe nada.
+    en: It writes nothing.
+pistas:
+- es: ¿Se cumple la condición?
+  en: Does the condition hold?
+explicacion:
+  es: Si no se cumple, para y dice en qué línea.
+  en: If it does not hold, it stops and says on which line.

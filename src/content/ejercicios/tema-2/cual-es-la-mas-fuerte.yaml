@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-fuerte
+enunciado:
+  es: ¿Cuál de estas condiciones es la más fuerte?
+  en: Which of these conditions is the strongest?
+opciones:
+- texto:
+    es: La condición `x > 5`
+    en: The condition `x > 5`
+  porque:
+    es: La cumple el 6, que no es 8.
+    en: 6 meets it, and it is not 8.
+- texto:
+    es: La condición `x >= 5`
+    en: The condition `x >= 5`
+  porque:
+    es: Es más débil que `x > 5`.
+    en: It is weaker than `x > 5`.
+- texto:
+    es: La condición `x = 8`
+    en: The condition `x = 8`
+  correcta: true
+  porque:
+    es: Si se cumple, se cumplen las otras tres.
+    en: If it holds, the other three hold.
+- texto:
+    es: La condición `x > 0`
+    en: The condition `x > 0`
+  porque:
+    es: Es la más débil de las cuatro.
+    en: It is the weakest of the four.
+pistas:
+- es: ¿Cuál deja pasar menos valores?
+  en: Which one lets fewer values through?
+explicacion:
+  es: 'De más fuerte a más débil: `x = 8`, `x > 5`, `x >= 5`, `x > 0`.'
+  en: 'From strongest to weakest: `x = 8`, `x > 5`, `x >= 5`, `x > 0`.'

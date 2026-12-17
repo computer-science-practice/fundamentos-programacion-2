@@ -1,0 +1,31 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: Completa el programa para que calcule `x` elevado a `n`, con `n >= 0`.
+  en: Complete the program so that it works out `x` to the power `n`, with `n >= 0`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int x, n, p = ____, i = 0;\n  scanf(\"%d %d\", &x, &n);\n\
+    \  while (____) {\n    p = p * x;\n    i = i + 1;\n  }\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int x, n, p = ____, i = 0;\n  scanf(\"%d %d\", &x, &n);\n\
+    \  while (____) {\n    p = p * x;\n    i = i + 1;\n  }\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '1'
+  - i < n
+  en:
+  - '1'
+  - i < n
+casos:
+- 2 5
+- 7 0
+- 3 3
+- 0 2
+pistas:
+- es: En todo momento, `p` es `x` elevado a `i`. ¿Y antes de empezar?
+  en: At all times, `p` is `x` to the power `i`. And before starting?
+explicacion:
+  es: Con `i` = 0, `p` tiene que ser 1. Al salir, `i` = `n` y `p` es la potencia.
+  en: With `i` = 0, `p` has to be 1. On leaving, `i` = `n` and `p` is the power.

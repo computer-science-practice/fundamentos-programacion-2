@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contrato
+enunciado:
+  es: Se llama a una función cumpliendo su precondición, y al acabar no se cumple la postcondición. ¿Dónde
+    está el error?
+  en: A function is called meeting its precondition, and at the end the postcondition does not hold. Where
+    is the mistake?
+opciones:
+- texto:
+    es: En los datos
+    en: In the data
+  porque:
+    es: 'Eran válidos: cumplían la precondición.'
+    en: 'They were valid: they met the precondition.'
+- texto:
+    es: Dentro de la función
+    en: Inside the function
+  correcta: true
+  porque:
+    es: Había prometido conseguirla.
+    en: It had promised to achieve it.
+- texto:
+    es: En la llamada
+    en: In the call
+  porque:
+    es: La llamada ha cumplido su parte.
+    en: The call has done its part.
+- texto:
+    es: No hay ningún error
+    en: There is no mistake
+  porque:
+    es: Se ha roto el contrato.
+    en: The contract has been broken.
+pistas:
+- es: ¿Quién no ha cumplido su parte?
+  en: Who has not done their part?
+explicacion:
+  es: Si fuera la precondición la que falla, el error estaría en la llamada.
+  en: If it were the precondition that failed, the mistake would be in the call.

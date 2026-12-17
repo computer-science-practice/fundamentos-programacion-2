@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-fuerte
+- precondicion
+enunciado:
+  es: Una función sirve para cualquier `n >= 1`. ¿Qué precondición es mejor?
+  en: A function works for any `n >= 1`. Which precondition is better?
+opciones:
+- texto:
+    es: '`n = 1`, la más exacta'
+    en: '`n = 1`, the most exact'
+  porque:
+    es: Solo se podría usar con un valor.
+    en: It could only be used with one value.
+- texto:
+    es: '`n >= 1`, la más débil que basta'
+    en: '`n >= 1`, the weakest that is enough'
+  correcta: true
+  porque:
+    es: Deja usarla en todos los casos en que funciona.
+    en: It allows it to be used in every case where it works.
+- texto:
+    es: '`n >= 0`, para que valga más veces'
+    en: '`n >= 0`, so that it is valid more often'
+  porque:
+    es: 'Con 0 no funciona: prometería de más.'
+    en: 'It does not work with 0: it would promise too much.'
+- texto:
+    es: '`n >= 10`, para ir sobre seguro'
+    en: '`n >= 10`, to be on the safe side'
+  porque:
+    es: Prohíbe casos que resuelve bien.
+    en: It forbids cases it solves properly.
+pistas:
+- es: La precondición es lo que se le pide a quien llama.
+  en: The precondition is what is asked of the caller.
+explicacion:
+  es: 'Exigir lo justo: ni casos que funcionan fuera, ni casos que fallan dentro.'
+  en: 'Require just enough: neither working cases left out, nor failing cases let in.'

@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: media
+conceptos:
+- valor-al-entrar
+- assert
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nvoid subir(int *x, int n) {\n  int antes = *x;\n  *x\
+    \ = *x + n;\n  assert(*x - antes == n);\n}\n\nint main(void) {\n  int a = 5;\n  subir(&a, 3);\n  subir(&a,\
+    \ -10);\n  printf(\"%d\\n\", a);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nvoid raise(int *x, int n) {\n  int before = *x;\n  *x\
+    \ = *x + n;\n  assert(*x - before == n);\n}\n\nint main(void) {\n  int a = 5;\n  raise(&a, 3);\n \
+    \ raise(&a, -10);\n  printf(\"%d\\n\", a);\n  return 0;\n}\n"
+pistas:
+- es: '`antes` guarda lo que valía al entrar.'
+  en: '`before` keeps what it was on entry.'
+explicacion:
+  es: 5 + 3 = 8 y 8 − 10 = −2. Las dos veces se cumple lo que dice el `assert`.
+  en: 5 + 3 = 8 and 8 − 10 = −2. Both times what the `assert` says holds.

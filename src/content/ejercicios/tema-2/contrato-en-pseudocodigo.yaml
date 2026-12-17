@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- contrato
+enunciado:
+  es: ¿Qué muestra este algoritmo?
+  en: What does this algorithm show?
+lenguaje: pseudocodigo
+programa:
+  es: "function precio(edad: integer): integer\n  var\n    p: integer;\n  end var\n  { Pre: edad >= 0\
+    \ }\n  if edad < 12 then\n    p := 4;\n  else\n    p := 7;\n  end if\n  { Post: p = 4 si edad < 12;\
+    \ si no, p = 7 }\n  return p;\nend function\n\nalgorithm entradas\n  writeInteger(precio(11));\n \
+    \ writeString(\" \");\n  writeInteger(precio(12));\nend algorithm\n"
+  en: "function price(age: integer): integer\n  var\n    p: integer;\n  end var\n  { Pre: age >= 0 }\n\
+    \  if age < 12 then\n    p := 4;\n  else\n    p := 7;\n  end if\n  { Post: p = 4 if age < 12; otherwise,\
+    \ p = 7 }\n  return p;\nend function\n\nalgorithm tickets\n  writeInteger(price(11));\n  writeString(\"\
+    \ \");\n  writeInteger(price(12));\nend algorithm\n"
+pistas:
+- es: La postcondición ya dice lo que sale.
+  en: The postcondition already says what comes out.
+explicacion:
+  es: 'No hace falta leer el código: con 11 años da 4 y con 12, 7.'
+  en: 'There is no need to read the code: at 11 it gives 4 and at 12, 7.'

@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- condicion-fuerte
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int x, a = 0, b = 0, c = 0;\n  for (x = 0; x <= 12; x++)\
+    \ {\n    if (x > 5) {\n      a++;\n    }\n    if (x > 8) {\n      b++;\n    }\n    if (x > 8 && x\
+    \ <= 5) {\n      c++;\n    }\n  }\n  printf(\"%d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int x, a = 0, b = 0, c = 0;\n  for (x = 0; x <= 12; x++)\
+    \ {\n    if (x > 5) {\n      a++;\n    }\n    if (x > 8) {\n      b++;\n    }\n    if (x > 8 && x\
+    \ <= 5) {\n      c++;\n    }\n  }\n  printf(\"%d %d %d\\n\", a, b, c);\n  return 0;\n}\n"
+pistas:
+- es: Cuenta cuántos números de 0 a 12 cumplen cada condición.
+  en: Count how many numbers from 0 to 12 meet each condition.
+explicacion:
+  es: '`x > 8` es más fuerte: la cumplen menos, y ninguno que la cumpla falla `x > 5`.'
+  en: '`x > 8` is stronger: fewer meet it, and none of those fails `x > 5`.'

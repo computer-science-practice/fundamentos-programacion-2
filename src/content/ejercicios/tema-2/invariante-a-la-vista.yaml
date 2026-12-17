@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {3, 1, 8, 2, 9};\n  int i, m = v[0];\n  for\
+    \ (i = 1; i < 5; i++) {\n    if (v[i] > m) {\n      m = v[i];\n    }\n    printf(\"%d \", m);\n  }\n\
+    \  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {3, 1, 8, 2, 9};\n  int i, m = v[0];\n  for\
+    \ (i = 1; i < 5; i++) {\n    if (v[i] > m) {\n      m = v[i];\n    }\n    printf(\"%d \", m);\n  }\n\
+    \  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: '`m` es el mayor de los que se han visto hasta ese momento.'
+  en: '`m` is the largest of those seen up to that moment.'
+explicacion:
+  es: Mayor de 3 1, de 3 1 8, de 3 1 8 2 y de todos.
+  en: The largest of 3 1, of 3 1 8, of 3 1 8 2 and of all.

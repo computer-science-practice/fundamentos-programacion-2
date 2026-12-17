@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: media
+conceptos:
+- comprobar-o-exigir
+enunciado:
+  es: Completa el programa para que escriba la media de los `n` primeros, o `sin datos` si no hay ninguno.
+  en: Complete the program so that it writes the average of the first `n`, or `no data` if there are none.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool media(const double v[], int n, double *m) {\n\
+    \  int i;\n  double s = 0.0;\n  if (____) {\n    return ____;\n  }\n  for (i = 0; i < n; i++) {\n\
+    \    s = s + v[i];\n  }\n  ____ = s / n;\n  return true;\n}\n\nint main(void) {\n  double v[3] = {1.0,\
+    \ 2.0, 6.0};\n  double m;\n  int n;\n  scanf(\"%d\", &n);\n  if (media(v, n, &m)) {\n    printf(\"\
+    %.1f\\n\", m);\n  } else {\n    printf(\"sin datos\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool average(const double v[], int n, double *m) {\n\
+    \  int i;\n  double s = 0.0;\n  if (____) {\n    return ____;\n  }\n  for (i = 0; i < n; i++) {\n\
+    \    s = s + v[i];\n  }\n  ____ = s / n;\n  return true;\n}\n\nint main(void) {\n  double v[3] = {1.0,\
+    \ 2.0, 6.0};\n  double m;\n  int n;\n  scanf(\"%d\", &n);\n  if (average(v, n, &m)) {\n    printf(\"\
+    %.1f\\n\", m);\n  } else {\n    printf(\"no data\\n\");\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - n == 0
+  - 'false'
+  - '*m'
+  en:
+  - n == 0
+  - 'false'
+  - '*m'
+casos:
+- '3'
+- '0'
+- '1'
+pistas:
+- es: El resultado dice si ha podido, y la media sale por el parámetro.
+  en: The result says whether it was able to, and the average comes out through the parameter.
+explicacion:
+  es: 'El caso sin datos se trata en un solo sitio: dentro de la función.'
+  en: 'The case without data is dealt with in a single place: inside the function.'

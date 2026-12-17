@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-al-entrar
+enunciado:
+  es: Una función suma 1 a `*x`. ¿Cuál es la postcondición correcta?
+  en: A function adds 1 to `*x`. Which is the right postcondition?
+opciones:
+- texto:
+    es: '`X = *x + 1`, con `Pre: *x = X`'
+    en: '`X = *x + 1`, with `Pre: *x = X`'
+  porque:
+    es: 'Es al revés: diría que ha restado.'
+    en: 'It is the other way round: it would say it has subtracted.'
+- texto:
+    es: '`*x > 0`, para todo `X`'
+    en: '`*x > 0`, for every `X`'
+  porque:
+    es: No dice nada de sumar 1, y puede ser falsa.
+    en: It says nothing about adding 1, and may be false.
+- texto:
+    es: '`*x = *x + 1`, sin más'
+    en: '`*x = *x + 1`, nothing else'
+  porque:
+    es: Dice que un número es igual a sí mismo más 1.
+    en: It says a number equals itself plus 1.
+- texto:
+    es: '`*x = X + 1`, con `Pre: *x = X`'
+    en: '`*x = X + 1`, with `Pre: *x = X`'
+  correcta: true
+  porque:
+    es: '`X` es lo que valía al entrar.'
+    en: '`X` is what it was on entry.'
+pistas:
+- es: Una postcondición es una afirmación, no una instrucción.
+  en: A postcondition is a statement, not an instruction.
+explicacion:
+  es: Hace falta un nombre para el valor de antes.
+  en: You need a name for the value from before.

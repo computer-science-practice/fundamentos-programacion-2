@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- postcondicion
+- precondicion
+enunciado:
+  es: ¿Por qué "devuelve el mayor de `v[0..n - 1]`" necesita la precondición `n > 0`?
+  en: Why does "returns the largest of `v[0..n - 1]`" need the precondition `n > 0`?
+opciones:
+- texto:
+    es: Porque con 0 datos ningún resultado la cumple
+    en: Because with 0 items no result meets it
+  correcta: true
+  porque:
+    es: El resultado tiene que estar en el vector.
+    en: The result has to be in the array.
+- texto:
+    es: Porque un vector no puede tener 0 datos
+    en: Because an array cannot have 0 items
+  porque:
+    es: Puede tener 0 casillas ocupadas.
+    en: It may have 0 boxes in use.
+- texto:
+    es: Porque el bucle no terminaría
+    en: Because the loop would not end
+  porque:
+    es: No daría ninguna vuelta.
+    en: It would not go round even once.
+- texto:
+    es: Porque el resultado sería 0
+    en: Because the result would be 0
+  porque:
+    es: El 0 no estaría en el vector.
+    en: 0 would not be in the array.
+pistas:
+- es: ¿Cuál es el mayor de nada?
+  en: What is the largest of nothing?
+explicacion:
+  es: '"Existe un dato que…" es falso si no hay datos.'
+  en: '"There is an item that…" is false if there are no items.'

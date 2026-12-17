@@ -1,0 +1,45 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- comprobar-o-exigir
+- contrato
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el menor de los números,
+    o `nada` si no hay ninguno.
+  en: This program has a mistake. Find it and fix it so that it writes the smallest of the numbers, or
+    `nothing` if there are none.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint menor(const int v[], int n) {\n  int i, m;\n  assert(n\
+    \ > 0);\n  m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] < m) {\n      m = v[i];\n    }\n \
+    \ }\n  return m;\n}\n\nint main(void) {\n  int v[10];\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while\
+    \ (x != 0 && n < 10) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  printf(\"%d\\n\",\
+    \ menor(v, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint smallest(const int v[], int n) {\n  int i, m;\n\
+    \  assert(n > 0);\n  m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] < m) {\n      m = v[i];\n\
+    \    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[10];\n  int n = 0, x;\n  scanf(\"%d\", &x);\n\
+    \  while (x != 0 && n < 10) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  printf(\"%d\\\
+    n\", smallest(v, n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint menor(const int v[], int n) {\n  int i, m;\n  assert(n\
+    \ > 0);\n  m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] < m) {\n      m = v[i];\n    }\n \
+    \ }\n  return m;\n}\n\nint main(void) {\n  int v[10];\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while\
+    \ (x != 0 && n < 10) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  if (n > 0) {\n   \
+    \ printf(\"%d\\n\", menor(v, n));\n  } else {\n    printf(\"nada\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint smallest(const int v[], int n) {\n  int i, m;\n\
+    \  assert(n > 0);\n  m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] < m) {\n      m = v[i];\n\
+    \    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[10];\n  int n = 0, x;\n  scanf(\"%d\", &x);\n\
+    \  while (x != 0 && n < 10) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  if (n > 0)\
+    \ {\n    printf(\"%d\\n\", smallest(v, n));\n  } else {\n    printf(\"nothing\\n\");\n  }\n  return\
+    \ 0;\n}\n"
+casos:
+- 5 3 8 0
+- '0'
+- 4 0
+pistas:
+- es: La función está bien. ¿Quién no cumple su parte?
+  en: The function is right. Who is not doing their part?
+explicacion:
+  es: La precondición es `n > 0` y `main` la incumple si el primer número es 0. El fallo está en la llamada.
+  en: The precondition is `n > 0` and `main` breaks it if the first number is 0. The mistake is in the
+    call.

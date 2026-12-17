@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contrato
+- condicion-fuerte
+enunciado:
+  es: '`f` promete `r >= 0` y `g` exige `r > 0`. ¿Se puede escribir `g(f(x))` sin más?'
+  en: '`f` promises `r >= 0` and `g` requires `r > 0`. Can you just write `g(f(x))`?'
+opciones:
+- texto:
+    es: 'Sí: las dos hablan de números no negativos'
+    en: 'Yes: both talk about non-negative numbers'
+  porque:
+    es: El 0 lo cumple una y la otra no.
+    en: 0 meets one and not the other.
+- texto:
+    es: Sí, si `x` es positivo
+    en: Yes, if `x` is positive
+  porque:
+    es: El contrato de `f` no dice nada de eso.
+    en: The contract of `f` says nothing about that.
+- texto:
+    es: 'No: una función no puede recibir el resultado de otra'
+    en: 'No: a function cannot receive the result of another'
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: 'No: puede dar 0, y hay que comprobarlo antes'
+    en: 'No: it may give 0, and that has to be checked first'
+  correcta: true
+  porque:
+    es: Lo prometido no basta para lo exigido.
+    en: What is promised is not enough for what is required.
+pistas:
+- es: ¿Hay algún valor que `f` pueda dar y `g` no acepte?
+  en: Is there any value that `f` may give and `g` does not accept?
+explicacion:
+  es: La postcondición de la primera tiene que ser al menos tan fuerte como la precondición de la segunda.
+  en: The postcondition of the first has to be at least as strong as the precondition of the second.

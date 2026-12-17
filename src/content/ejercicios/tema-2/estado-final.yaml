@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- estado-de-un-programa
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int x = 4, y = 10;\n  x = y - x;\n  y = y - x;\n  printf(\"\
+    %d %d\\n\", x, y);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int x = 4, y = 10;\n  x = y - x;\n  y = y - x;\n  printf(\"\
+    %d %d\\n\", x, y);\n  return 0;\n}\n"
+pistas:
+- es: Apunta lo que vale cada variable después de cada línea.
+  en: Write down what each variable is after each line.
+explicacion:
+  es: De `x` = 4, `y` = 10 se pasa a `x` = 6, `y` = 10 y, después, a `x` = 6, `y` = 4.
+  en: From `x` = 4, `y` = 10 you go to `x` = 6, `y` = 10 and then to `x` = 6, `y` = 4.

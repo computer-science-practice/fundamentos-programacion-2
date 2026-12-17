@@ -12,3 +12,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 ## Diseñar antes de programar
 
 1. [Punteros, memoria y listas](tema-1/) · [examen](tema-1/examen/)
+2. [Precondiciones y postcondiciones](tema-2/) · [examen](tema-2/examen/)

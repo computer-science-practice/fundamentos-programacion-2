@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- postcondicion-completa
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que dé siempre el mayor del vector.
+  en: This program has a mistake. Find it and fix it so that it always gives the largest in the array.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint mayor(const int v[], int n) {\n  int i, m = 0;\n  for (i = 1; i < n; i++)\
+    \ {\n    if (v[i] > m) {\n      m = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[3];\n\
+    \  scanf(\"%d %d %d\", &v[0], &v[1], &v[2]);\n  printf(\"%d\\n\", mayor(v, 3));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint largest(const int v[], int n) {\n  int i, m = 0;\n  for (i = 1; i < n;\
+    \ i++) {\n    if (v[i] > m) {\n      m = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n \
+    \ int v[3];\n  scanf(\"%d %d %d\", &v[0], &v[1], &v[2]);\n  printf(\"%d\\n\", largest(v, 3));\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint mayor(const int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n;\
+    \ i++) {\n    if (v[i] > m) {\n      m = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n \
+    \ int v[3];\n  scanf(\"%d %d %d\", &v[0], &v[1], &v[2]);\n  printf(\"%d\\n\", mayor(v, 3));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nint largest(const int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i <\
+    \ n; i++) {\n    if (v[i] > m) {\n      m = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n\
+    \  int v[3];\n  scanf(\"%d %d %d\", &v[0], &v[1], &v[2]);\n  printf(\"%d\\n\", largest(v, 3));\n \
+    \ return 0;\n}\n"
+casos:
+- 9 4 2
+- -3 -1 -7
+- 2 2 2
+pistas:
+- es: Prueba con tres números negativos.
+  en: Try with three negative numbers.
+explicacion:
+  es: 'Con todos negativos da 0, que no está en el vector: cumple solo media postcondición.'
+  en: 'With all negative numbers it gives 0, which is not in the array: it only meets half the postcondition.'

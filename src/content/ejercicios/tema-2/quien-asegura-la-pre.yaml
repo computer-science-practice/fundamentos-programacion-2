@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- precondicion
+- contrato
+enunciado:
+  es: ¿Quién tiene que asegurarse de que se cumple la precondición de una función?
+  en: Who has to make sure that the precondition of a function holds?
+opciones:
+- texto:
+    es: La propia función
+    en: The function itself
+  porque:
+    es: Su tarea es la postcondición.
+    en: Its job is the postcondition.
+- texto:
+    es: Quien la llama
+    en: Whoever calls it
+  correcta: true
+  porque:
+    es: La función puede darla por cierta.
+    en: The function can take it for granted.
+- texto:
+    es: 'Nadie: es solo un comentario'
+    en: 'Nobody: it is only a comment'
+  porque:
+    es: Es un compromiso, aunque esté en un comentario.
+    en: It is a commitment, even if it is in a comment.
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: No entiende de contratos.
+    en: It knows nothing about contracts.
+pistas:
+- es: Piensa en la etiqueta de una lavadora.
+  en: Think of the label on a washing machine.
+explicacion:
+  es: La precondición obliga a quien llama, y la postcondición, a la función.
+  en: The precondition binds the caller, and the postcondition, the function.

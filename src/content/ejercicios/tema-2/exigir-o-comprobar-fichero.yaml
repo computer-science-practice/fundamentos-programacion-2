@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comprobar-o-exigir
+enunciado:
+  es: Una función pide memoria para un nodo. ¿Cómo debe tratar el caso de que no quede?
+  en: A function asks for memory for a node. How should it deal with the case in which there is none left?
+opciones:
+- texto:
+    es: Usar `assert` y parar el programa
+    en: Use `assert` and stop the program
+  porque:
+    es: No es un error de programación.
+    en: It is not a programming mistake.
+- texto:
+    es: Comprobarlo y avisar con su resultado
+    en: Check it and report it with its result
+  correcta: true
+  porque:
+    es: Solo se sabe al intentarlo.
+    en: You only know when you try.
+- texto:
+    es: Exigir en la precondición que haya memoria
+    en: Require in the precondition that there is memory
+  porque:
+    es: Quien llama no puede saberlo antes.
+    en: The caller cannot know beforehand.
+- texto:
+    es: No decir nada en el contrato
+    en: Say nothing in the contract
+  porque:
+    es: Nadie sabría qué esperar.
+    en: Nobody would know what to expect.
+pistas:
+- es: ¿Puede quien llama saberlo antes?
+  en: Can the caller know it beforehand?
+explicacion:
+  es: Se exige lo que quien llama puede comprobar con facilidad; lo demás lo comprueba la función.
+  en: What the caller can easily check is required; the rest is checked by the function.

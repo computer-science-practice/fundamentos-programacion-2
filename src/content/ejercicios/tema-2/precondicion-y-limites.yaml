@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- precondicion
+enunciado:
+  es: '`int cuadrado(int n)` devuelve `n * n`. ¿Qué tiene de malo `Pre: ninguna`?'
+  en: '`int square(int n)` returns `n * n`. What is wrong with `Pre: none`?'
+opciones:
+- texto:
+    es: Que con negativos da un resultado negativo
+    en: That with negatives it gives a negative result
+  porque:
+    es: Menos por menos es más.
+    en: Minus times minus is plus.
+- texto:
+    es: 'Nada: funciona siempre'
+    en: 'Nothing: it always works'
+  porque:
+    es: Prueba con 100 000.
+    en: Try with 100,000.
+- texto:
+    es: Que con números grandes no cabe en un `int`
+    en: That with large numbers it does not fit in an `int`
+  correcta: true
+  porque:
+    es: Promete un resultado que no puede dar.
+    en: It promises a result it cannot give.
+- texto:
+    es: Que con 0 no funciona
+    en: That it does not work with 0
+  porque:
+    es: Da 0, que es correcto.
+    en: It gives 0, which is right.
+pistas:
+- es: ¿Cuál es el mayor `int`?
+  en: What is the largest `int`?
+explicacion:
+  es: 'El máximo es algo más de dos mil millones: con `n` = 100 000 ya se pasa. Vale `-40000 <= n <= 40000`.'
+  en: 'The maximum is a little over two thousand million: with `n` = 100,000 it already goes over. `-40000
+    <= n <= 40000` works.'

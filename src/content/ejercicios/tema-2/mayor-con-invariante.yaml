@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: Completa el programa para que escriba el mayor.
+  en: Complete the program so that it writes the largest.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  m = ____;\n  /* m: v[0..i - 1] */\n  for (i = 1; i < 5; i++) {\n\
+    \    if (____) {\n      m = v[i];\n    }\n  }\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  m = ____;\n  /* m: v[0..i - 1] */\n  for (i = 1; i < 5; i++) {\n\
+    \    if (____) {\n      m = v[i];\n    }\n  }\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+huecos:
+  es:
+  - v[0]
+  - v[i] > m
+  en:
+  - v[0]
+  - v[i] > m
+casos:
+- 3 9 1 4 2
+- -5 -2 -8 -3 -9
+- 1 1 1 1 7
+pistas:
+- es: 'Antes de la primera vuelta, `m` es el mayor de los que se han visto: solo el primero.'
+  en: 'Before the first iteration, `m` is the largest of those seen: only the first.'
+explicacion:
+  es: 'Empezar con 0 falla si todos son negativos: el 0 no está en el vector.'
+  en: 'Starting with 0 fails if they are all negative: 0 is not in the array.'

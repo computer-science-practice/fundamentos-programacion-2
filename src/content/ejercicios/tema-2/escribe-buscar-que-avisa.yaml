@@ -1,0 +1,42 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- comprobar-o-exigir
+- postcondicion
+enunciado:
+  es: 'Escribe la función `buscar`. Post: si `x` está en `v[0..n - 1]`, `*pos` es la primera casilla en
+    la que está y devuelve `true`; si no, `*pos` no cambia y devuelve `false`.'
+  en: 'Write the function `search`. Post: if `x` is in `v[0..n - 1]`, `*pos` is the first box it is in
+    and it returns `true`; if not, `*pos` does not change and it returns `false`.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n/* Pre: n >= 0 */\nbool buscar(const int v[], int n,\
+    \ int x, int *pos) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  int v[5] = {7, 3, 9, 3, 1};\n\
+    \  int x, pos = -1;\n  scanf(\"%d\", &x);\n  if (buscar(v, 5, x, &pos)) {\n    printf(\"en %d\\n\"\
+    , pos);\n  } else {\n    printf(\"no %d\\n\", pos);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n/* Pre: n >= 0 */\nbool search(const int v[], int n,\
+    \ int x, int *pos) {\n  /* write here */\n}\n\nint main(void) {\n  int v[5] = {7, 3, 9, 3, 1};\n \
+    \ int x, pos = -1;\n  scanf(\"%d\", &x);\n  if (search(v, 5, x, &pos)) {\n    printf(\"at %d\\n\"\
+    , pos);\n  } else {\n    printf(\"no %d\\n\", pos);\n  }\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\n/* Pre: n >= 0 */\nbool buscar(const int v[], int n,\
+    \ int x, int *pos) {\n  int i = 0;\n  while (i < n && v[i] != x) {\n    i++;\n  }\n  if (i < n) {\n\
+    \    *pos = i;\n  }\n  return i < n;\n}\n\nint main(void) {\n  int v[5] = {7, 3, 9, 3, 1};\n  int\
+    \ x, pos = -1;\n  scanf(\"%d\", &x);\n  if (buscar(v, 5, x, &pos)) {\n    printf(\"en %d\\n\", pos);\n\
+    \  } else {\n    printf(\"no %d\\n\", pos);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\n/* Pre: n >= 0 */\nbool search(const int v[], int n,\
+    \ int x, int *pos) {\n  int i = 0;\n  while (i < n && v[i] != x) {\n    i++;\n  }\n  if (i < n) {\n\
+    \    *pos = i;\n  }\n  return i < n;\n}\n\nint main(void) {\n  int v[5] = {7, 3, 9, 3, 1};\n  int\
+    \ x, pos = -1;\n  scanf(\"%d\", &x);\n  if (search(v, 5, x, &pos)) {\n    printf(\"at %d\\n\", pos);\n\
+    \  } else {\n    printf(\"no %d\\n\", pos);\n  }\n  return 0;\n}\n"
+casos:
+- '3'
+- '1'
+- '7'
+- '8'
+pistas:
+- es: Solo se toca `*pos` si se ha encontrado.
+  en: '`*pos` is only touched if it has been found.'
+explicacion:
+  es: 'El contrato también dice qué pasa con `*pos` cuando no está: nada.'
+  en: 'The contract also says what happens to `*pos` when it is not there: nothing.'

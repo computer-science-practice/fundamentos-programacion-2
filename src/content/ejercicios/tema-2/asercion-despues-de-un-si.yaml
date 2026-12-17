@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asercion
+enunciado:
+  es: Después de `if (x < 0) { x = -x; }`, ¿qué se puede afirmar siempre?
+  en: After `if (x < 0) { x = -x; }`, what can always be stated?
+opciones:
+- texto:
+    es: Que `x` ha cambiado
+    en: That `x` has changed
+  porque:
+    es: Si era positivo, no.
+    en: If it was positive, it has not.
+- texto:
+    es: Que `x < 0`
+    en: That `x < 0`
+  porque:
+    es: Es justo lo que se ha evitado.
+    en: That is just what has been avoided.
+- texto:
+    es: Que `x >= 0`
+    en: That `x >= 0`
+  correcta: true
+  porque:
+    es: Si era negativo, ha cambiado de signo; si no, ya lo cumplía.
+    en: If it was negative, its sign has changed; if not, it already held.
+- texto:
+    es: Que `x > 0`
+    en: That `x > 0`
+  porque:
+    es: Falla si `x` era 0.
+    en: It fails if `x` was 0.
+pistas:
+- es: Prueba con 3, con −3 y con 0.
+  en: Try with 3, with −3 and with 0.
+explicacion:
+  es: Una aserción tiene que cumplirse para todos los valores posibles.
+  en: An assertion has to hold for every possible value.

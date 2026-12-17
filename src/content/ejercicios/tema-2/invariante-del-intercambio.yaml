@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: Un bucle empieza con `a = 0; b = n;` y en cada vuelta hace `a = a + 1; b = b - 1;` mientras `a <
+    b`. ¿Cuál es un invariante?
+  en: A loop starts with `a = 0; b = n;` and in each iteration does `a = a + 1; b = b - 1;` while `a <
+    b`. Which is an invariant?
+opciones:
+- texto:
+    es: Que `b - a = n`
+    en: That `b - a = n`
+  porque:
+    es: La diferencia baja de 2 en 2.
+    en: The difference goes down by 2 each time.
+- texto:
+    es: Que `a < b`
+    en: That `a < b`
+  porque:
+    es: Al salir ya no se cumple.
+    en: On leaving it no longer holds.
+- texto:
+    es: Que `a + b = n`
+    en: That `a + b = n`
+  correcta: true
+  porque:
+    es: Uno sube lo que baja el otro.
+    en: One goes up by what the other goes down.
+- texto:
+    es: Que `a = b`
+    en: That `a = b`
+  porque:
+    es: Al empezar es falso, salvo con `n` = 0.
+    en: At the start it is false, except with `n` = 0.
+pistas:
+- es: Calcula las cuatro con `n` = 6 tras una vuelta.
+  en: Work out all four with `n` = 6 after one iteration.
+explicacion:
+  es: Es lo que pasa al recorrer un vector desde los dos extremos.
+  en: It is what happens on going through an array from both ends.

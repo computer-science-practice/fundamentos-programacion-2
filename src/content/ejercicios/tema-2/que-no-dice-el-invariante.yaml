@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: Se ha comprobado que un invariante se cumple antes de empezar y en cada vuelta. ¿Qué falta por comprobar
+    aparte?
+  en: It has been checked that an invariant holds before starting and in each iteration. What is left
+    to check separately?
+opciones:
+- texto:
+    es: Que se cumple al salir
+    en: That it holds on leaving
+  porque:
+    es: Es consecuencia de lo anterior.
+    en: It follows from the above.
+- texto:
+    es: Que se dan al menos dos vueltas
+    en: That there are at least two iterations
+  porque:
+    es: Puede no darse ninguna.
+    en: There may be none.
+- texto:
+    es: Que el bucle acaba
+    en: That the loop ends
+  correcta: true
+  porque:
+    es: El invariante no dice nada de eso.
+    en: The invariant says nothing about that.
+- texto:
+    es: Que las variables tienen valor
+    en: That the variables have a value
+  porque:
+    es: Sin eso, no se cumpliría al empezar.
+    en: Without that, it would not hold at the start.
+pistas:
+- es: Piensa en un bucle que no hace nada y no termina.
+  en: Think of a loop that does nothing and never ends.
+explicacion:
+  es: Para eso se busca algo que crece o baja en cada vuelta hasta un límite.
+  en: For that you look for something that goes up or down in each iteration towards a limit.

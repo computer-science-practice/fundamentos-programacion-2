@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- assert
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint mitad(int n) {\n  assert(n % 2 == 0);\n  return\
+    \ n / 2;\n}\n\nint main(void) {\n  printf(\"%d\\n\", mitad(10));\n  printf(\"%d\\n\", mitad(mitad(12)));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint half(int n) {\n  assert(n % 2 == 0);\n  return n\
+    \ / 2;\n}\n\nint main(void) {\n  printf(\"%d\\n\", half(10));\n  printf(\"%d\\n\", half(half(12)));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Son pares los números que recibe?
+  en: Are the numbers it receives even?
+explicacion:
+  es: Recibe 10, 12 y 6, todos pares, así que los `assert` no hacen nada.
+  en: It receives 10, 12 and 6, all even, so the `assert` calls do nothing.

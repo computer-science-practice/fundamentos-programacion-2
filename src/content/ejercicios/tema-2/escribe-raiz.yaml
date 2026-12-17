@@ -1,0 +1,39 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- postcondicion
+- invariante-de-bucle
+enunciado:
+  es: Escribe el cuerpo de `raiz`, que da el resultado `r` que cumple su postcondición. `main` ya está
+    hecho.
+  en: Write the body of `root`, which gives the result `r` that meets its postcondition. `main` is already
+    done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n/* Pre: 0 <= n <= 1000000 */\n/* Post: r * r <= n < (r + 1) * (r + 1) */\n\
+    int raiz(int n) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n \
+    \ printf(\"%d\\n\", raiz(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n/* Pre: 0 <= n <= 1000000 */\n/* Post: r * r <= n < (r + 1) * (r + 1) */\n\
+    int root(int n) {\n  /* write here */\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", root(n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n/* Pre: 0 <= n <= 1000000 */\n/* Post: r * r <= n < (r + 1) * (r + 1) */\n\
+    int raiz(int n) {\n  int r = 0;\n  while ((r + 1) * (r + 1) <= n) {\n    r = r + 1;\n  }\n  return\
+    \ r;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", raiz(n));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n/* Pre: 0 <= n <= 1000000 */\n/* Post: r * r <= n < (r + 1) * (r + 1) */\n\
+    int root(int n) {\n  int r = 0;\n  while ((r + 1) * (r + 1) <= n) {\n    r = r + 1;\n  }\n  return\
+    \ r;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", root(n));\n  return\
+    \ 0;\n}\n"
+casos:
+- '10'
+- '0'
+- '15'
+- '16'
+- '1000000'
+pistas:
+- es: Mantén siempre `r * r <= n` y sube `r` mientras se pueda.
+  en: Always keep `r * r <= n` and raise `r` while you can.
+explicacion:
+  es: Al salir del bucle se cumplen las dos mitades de la postcondición.
+  en: On leaving the loop both halves of the postcondition hold.

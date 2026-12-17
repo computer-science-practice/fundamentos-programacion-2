@@ -1,0 +1,35 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- assert
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba `no vale` si el número es
+    negativo, y el doble si no.
+  en: This program has a mistake. Find it and fix it so that it writes `not valid` if the number is negative,
+    and twice the number if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint doblar(int n) {\n  assert(n >= 0);\n  return 2 *\
+    \ n;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", doblar(n));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint twice(int n) {\n  assert(n >= 0);\n  return 2 *\
+    \ n;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", twice(n));\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <assert.h>\n\nint doblar(int n) {\n  assert(n >= 0);\n  return 2 *\
+    \ n;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n >= 0) {\n    printf(\"%d\\n\"\
+    , doblar(n));\n  } else {\n    printf(\"no vale\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n\nint twice(int n) {\n  assert(n >= 0);\n  return 2 *\
+    \ n;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  if (n >= 0) {\n    printf(\"%d\\n\"\
+    , twice(n));\n  } else {\n    printf(\"not valid\\n\");\n  }\n  return 0;\n}\n"
+casos:
+- '7'
+- '-4'
+- '0'
+pistas:
+- es: El número lo escribe una persona. ¿Es un error del programa si es negativo?
+  en: The number is typed by a person. Is it a mistake in the program if it is negative?
+explicacion:
+  es: '`assert` es para fallos de programación. Lo que llega de fuera se comprueba con un `if` antes de
+    llamar.'
+  en: '`assert` is for programming mistakes. What comes from outside is checked with an `if` before calling.'

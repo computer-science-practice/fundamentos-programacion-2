@@ -1,0 +1,27 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- postcondicion-completa
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool cumple(const int v[], int n, int m) {\n  int i;\n\
+    \  for (i = 0; i < n; i++) {\n    if (v[i] > m) {\n      return false;\n    }\n  }\n  return true;\n\
+    }\n\nbool esta(const int v[], int n, int m) {\n  int i;\n  for (i = 0; i < n; i++) {\n    if (v[i]\
+    \ == m) {\n      return true;\n    }\n  }\n  return false;\n}\n\nint main(void) {\n  int v[3] = {4,\
+    \ 9, 2};\n  int p[3] = {9, 100, 4};\n  int i;\n  for (i = 0; i < 3; i++) {\n    printf(\"%d %d\\n\"\
+    , cumple(v, 3, p[i]), esta(v, 3, p[i]));\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool holds(const int v[], int n, int m) {\n  int i;\n\
+    \  for (i = 0; i < n; i++) {\n    if (v[i] > m) {\n      return false;\n    }\n  }\n  return true;\n\
+    }\n\nbool isIn(const int v[], int n, int m) {\n  int i;\n  for (i = 0; i < n; i++) {\n    if (v[i]\
+    \ == m) {\n      return true;\n    }\n  }\n  return false;\n}\n\nint main(void) {\n  int v[3] = {4,\
+    \ 9, 2};\n  int p[3] = {9, 100, 4};\n  int i;\n  for (i = 0; i < 3; i++) {\n    printf(\"%d %d\\n\"\
+    , holds(v, 3, p[i]), isIn(v, 3, p[i]));\n  }\n  return 0;\n}\n"
+pistas:
+- es: La primera función comprueba que ninguno es mayor; la segunda, que está en el vector.
+  en: The first function checks that none is larger; the second, that it is in the array.
+explicacion:
+  es: El 100 cumple la primera mitad y no está. El 4 está y no es el mayor. Solo el 9 cumple las dos.
+  en: 100 meets the first half and is not there. 4 is there and is not the largest. Only 9 meets both.

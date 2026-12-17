@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- valor-al-entrar
+enunciado:
+  es: Completa el programa para que cumpla su postcondición.
+  en: Complete the program so that it meets its postcondition.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n/* Pre: *x = X, *y = Y */\n/* Post: *x = Y, *y = X */\nvoid intercambiar(int\
+    \ *x, int *y) {\n  int t = ____;\n  *x = *y;\n  *y = ____;\n}\n\nint main(void) {\n  int a, b;\n \
+    \ scanf(\"%d %d\", &a, &b);\n  intercambiar(&a, &b);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n/* Pre: *x = X, *y = Y */\n/* Post: *x = Y, *y = X */\nvoid swap(int *x, int\
+    \ *y) {\n  int t = ____;\n  *x = *y;\n  *y = ____;\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
+    %d %d\", &a, &b);\n  swap(&a, &b);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '*x'
+  - t
+  en:
+  - '*x'
+  - t
+casos:
+- 3 8
+- 5 5
+- -1 0
+pistas:
+- es: Al cambiar `*x` se pierde lo que valía al entrar.
+  en: On changing `*x`, what it was on entry is lost.
+explicacion:
+  es: Se guarda `X` en `t` antes de perderlo, y al final va a `*y`.
+  en: '`X` is kept in `t` before it is lost, and at the end it goes to `*y`.'

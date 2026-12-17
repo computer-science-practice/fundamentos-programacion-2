@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- asercion
+- estado-de-un-programa
+enunciado:
+  es: Se sabe que `x > 3`. Se ejecuta `y = x * 2;`. ¿Qué se puede afirmar después, si `x` es entero?
+  en: It is known that `x > 3`. `y = x * 2;` is run. What can be stated afterwards, if `x` is an integer?
+opciones:
+- texto:
+    es: Que `x > 6`
+    en: That `x > 6`
+  porque:
+    es: '`x` no ha cambiado.'
+    en: '`x` has not changed.'
+- texto:
+    es: Que `y = 8`
+    en: That `y = 8`
+  porque:
+    es: Solo si `x` es 4.
+    en: Only if `x` is 4.
+- texto:
+    es: Que `y > 10`
+    en: That `y > 10`
+  porque:
+    es: Con `x` = 4 no se cumple.
+    en: It does not hold with `x` = 4.
+- texto:
+    es: Que `y >= 8`
+    en: That `y >= 8`
+  correcta: true
+  porque:
+    es: El menor `x` posible es 4.
+    en: The smallest possible `x` is 4.
+pistas:
+- es: ¿Cuál es el menor valor que puede tener `x`?
+  en: What is the smallest value `x` can have?
+explicacion:
+  es: No se sabe el estado exacto, pero sí algo que cumplen todos.
+  en: The exact state is not known, but something they all meet is.

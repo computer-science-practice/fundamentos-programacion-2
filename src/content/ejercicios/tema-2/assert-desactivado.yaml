@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- assert
+enunciado:
+  es: Un programa se compila con los `assert` desactivados. ¿Qué cambia?
+  en: A program is compiled with the `assert` calls turned off. What changes?
+opciones:
+- texto:
+    es: Que avisa, pero no se para
+    en: That it warns, but does not stop
+  porque:
+    es: No hace nada.
+    en: It does nothing.
+- texto:
+    es: Que las funciones no cumplen su contrato
+    en: That the functions do not meet their contract
+  porque:
+    es: El código es el mismo.
+    en: The code is the same.
+- texto:
+    es: Que sus condiciones no se evalúan
+    en: That their conditions are not evaluated
+  correcta: true
+  porque:
+    es: Por eso dentro no puede haber nada necesario.
+    en: That is why there can be nothing necessary inside.
+- texto:
+    es: Que los fallos desaparecen
+    en: That the mistakes disappear
+  porque:
+    es: Siguen ahí, pero no avisan.
+    en: They are still there, but give no warning.
+pistas:
+- es: ¿Se ejecuta lo que hay entre los paréntesis?
+  en: Is what is inside the brackets run?
+explicacion:
+  es: '`assert(scanf("%d", &n) == 1)` dejaría de leer el número.'
+  en: '`assert(scanf("%d", &n) == 1)` would stop reading the number.'

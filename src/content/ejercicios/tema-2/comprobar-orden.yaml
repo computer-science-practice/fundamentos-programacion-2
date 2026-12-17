@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: media
+conceptos:
+- assert
+- precondicion
+enunciado:
+  es: Completa el programa para que diga 1 si los datos están ordenados de menor a mayor y 0 si no.
+  en: Complete the program so that it says 1 if the items are sorted from smallest to largest and 0 if
+    not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <assert.h>\n#include <stdbool.h>\n\nbool ordenado(const int v[], int\
+    \ n) {\n  int i;\n  for (i = 0; i < ____; i++) {\n    if (____) {\n      return false;\n    }\n  }\n\
+    \  return true;\n}\n\nint main(void) {\n  int v[4];\n  int i;\n  for (i = 0; i < 4; i++) {\n    scanf(\"\
+    %d\", &v[i]);\n  }\n  printf(\"%d\\n\", ordenado(v, 4));\n  assert(ordenado(v, 1));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n#include <assert.h>\n#include <stdbool.h>\n\nbool sorted(const int v[], int\
+    \ n) {\n  int i;\n  for (i = 0; i < ____; i++) {\n    if (____) {\n      return false;\n    }\n  }\n\
+    \  return true;\n}\n\nint main(void) {\n  int v[4];\n  int i;\n  for (i = 0; i < 4; i++) {\n    scanf(\"\
+    %d\", &v[i]);\n  }\n  printf(\"%d\\n\", sorted(v, 4));\n  assert(sorted(v, 1));\n  return 0;\n}\n"
+huecos:
+  es:
+  - n - 1
+  - v[i] > v[i + 1]
+  en:
+  - n - 1
+  - v[i] > v[i + 1]
+casos:
+- 1 3 3 8
+- 5 4 6 7
+- 1 2 9 8
+- 2 2 2 2
+pistas:
+- es: Cada dato se compara con el siguiente.
+  en: Each item is compared with the next.
+explicacion:
+  es: El último no tiene siguiente, así que se llega hasta el penúltimo. Dos iguales seguidos también
+    valen.
+  en: The last has no next one, so you go up to the second to last. Two equal ones in a row are fine too.

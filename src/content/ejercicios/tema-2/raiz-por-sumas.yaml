@@ -1,0 +1,24 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- invariante-de-bucle
+- postcondicion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int n = 20, r = 0, c = 0;\n  while (c + 2 * r + 1 <=\
+    \ n) {\n    c = c + 2 * r + 1;\n    r = r + 1;\n  }\n  printf(\"%d %d %d\\n\", r, c, n - c);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int n = 20, r = 0, c = 0;\n  while (c + 2 * r + 1 <=\
+    \ n) {\n    c = c + 2 * r + 1;\n    r = r + 1;\n  }\n  printf(\"%d %d %d\\n\", r, c, n - c);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: Comprueba en cada vuelta que `c` es `r * r`.
+  en: Check in each iteration that `c` is `r * r`.
+explicacion:
+  es: 'El invariante es `c = r * r`, porque el cuadrado siguiente es `r * r + 2 * r + 1`. Se para con
+    `r` = 4: el siguiente, 25, se pasa de 20.'
+  en: 'The invariant is `c = r * r`, because the next square is `r * r + 2 * r + 1`. It stops with `r`
+    = 4: the next one, 25, goes past 20.'

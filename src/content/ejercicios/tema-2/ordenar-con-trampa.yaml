@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- postcondicion-completa
+enunciado:
+  es: '¿Qué le falta a esta postcondición de una función que ordena? "Post: `v[0..n - 1]` está ordenado."'
+  en: 'What is missing from this postcondition of a function that sorts? "Post: `v[0..n - 1]` is sorted."'
+opciones:
+- texto:
+    es: Que el primero sea el menor
+    en: That the first is the smallest
+  porque:
+    es: Ya lo dice el estar ordenado.
+    en: Being sorted already says so.
+- texto:
+    es: Que `n` sea mayor que 0
+    en: That `n` is greater than 0
+  porque:
+    es: Eso sería parte de la precondición.
+    en: That would be part of the precondition.
+- texto:
+    es: Que los datos sean los mismos que al entrar
+    en: That the items are the same as on entry
+  correcta: true
+  porque:
+    es: Si no, vale llenarlo de ceros.
+    en: Otherwise, filling it with zeros would do.
+- texto:
+    es: Que no haya datos repetidos
+    en: That there are no repeated items
+  porque:
+    es: Puede haberlos.
+    en: There may be some.
+pistas:
+- es: Intenta cumplirla haciendo trampa.
+  en: Try to meet it by cheating.
+explicacion:
+  es: '"Ordenado, y con los mismos datos que al entrar."'
+  en: '"Sorted, and with the same items as on entry."'

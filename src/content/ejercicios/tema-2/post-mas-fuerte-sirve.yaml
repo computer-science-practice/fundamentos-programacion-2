@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-fuerte
+- postcondicion
+enunciado:
+  es: Se cambia una función por otra con la misma precondición y una postcondición más fuerte. ¿Qué pasa
+    con los programas que la usaban?
+  en: A function is replaced by another with the same precondition and a stronger postcondition. What
+    happens to the programs that used it?
+opciones:
+- texto:
+    es: Hay que revisarlos todos
+    en: They all have to be checked
+  porque:
+    es: Se cumple todo lo que daban por cierto.
+    en: Everything they took for granted still holds.
+- texto:
+    es: Siguen funcionando igual
+    en: They go on working the same
+  correcta: true
+  porque:
+    es: La nueva promete lo de antes y más.
+    en: The new one promises what the old one did and more.
+- texto:
+    es: Solo funcionan si cambian la llamada
+    en: They only work if they change the call
+  porque:
+    es: La precondición es la misma.
+    en: The precondition is the same.
+- texto:
+    es: Fallan los que no cumplan la nueva
+    en: Those that do not meet the new one fail
+  porque:
+    es: La postcondición la cumple la función, no ellos.
+    en: The function meets the postcondition, not them.
+pistas:
+- es: ¿Se sigue cumpliendo lo que se prometía antes?
+  en: Does what was promised before still hold?
+explicacion:
+  es: Se puede exigir menos o prometer más sin romper a nadie. Al revés, no.
+  en: You can require less or promise more without breaking anyone. Not the other way round.

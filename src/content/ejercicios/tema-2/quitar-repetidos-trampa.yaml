@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- postcondicion-completa
+enunciado:
+  es: 'Una función quita los repetidos: "Post: en `v[0..*n - 1]` no hay dos datos iguales". ¿Qué función
+    absurda la cumple?'
+  en: 'A function removes duplicates: "Post: in `v[0..*n - 1]` there are no two equal items". Which absurd
+    function meets it?'
+opciones:
+- texto:
+    es: La que ordena el vector
+    en: The one that sorts the array
+  porque:
+    es: Los repetidos seguirían, ahora juntos.
+    en: The duplicates would still be there, now together.
+- texto:
+    es: La que pone todos los datos a 0
+    en: The one that sets all the items to 0
+  porque:
+    es: Serían todos iguales.
+    en: They would all be equal.
+- texto:
+    es: La que hace `*n = 0;`
+    en: The one that does `*n = 0;`
+  correcta: true
+  porque:
+    es: En un vector vacío no hay dos iguales.
+    en: In an empty array there are no two equal items.
+- texto:
+    es: La que no hace nada
+    en: The one that does nothing
+  porque:
+    es: Si había repetidos, siguen ahí.
+    en: If there were duplicates, they are still there.
+pistas:
+- es: ¿Con qué vector se cumple seguro?
+  en: With which array does it surely hold?
+explicacion:
+  es: Falta decir que están todos los valores que había al entrar, y solo esos.
+  en: It should also say that all the values there were on entry are there, and only those.

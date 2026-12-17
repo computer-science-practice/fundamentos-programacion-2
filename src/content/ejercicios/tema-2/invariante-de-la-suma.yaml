@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- invariante-de-bucle
+enunciado:
+  es: ¿Cuál es un invariante útil de `s = 0; for (i = 0; i < n; i++) { s = s + v[i]; }`?
+  en: Which is a useful invariant of `s = 0; for (i = 0; i < n; i++) { s = s + v[i]; }`?
+opciones:
+- texto:
+    es: '`s` es la suma de `v[0..n - 1]`'
+    en: '`s` is the sum of `v[0..n - 1]`'
+  porque:
+    es: Solo es cierto al final.
+    en: It is only true at the end.
+- texto:
+    es: '`i` es menor que `n`'
+    en: '`i` is less than `n`'
+  porque:
+    es: Al salir es falso.
+    en: On leaving it is false.
+- texto:
+    es: '`s` es la suma de `v[0..i - 1]`'
+    en: '`s` is the sum of `v[0..i - 1]`'
+  correcta: true
+  porque:
+    es: Vale antes de empezar, con cero datos, y tras cada vuelta.
+    en: It holds before starting, with zero items, and after each iteration.
+- texto:
+    es: '`s` es mayor que `i`'
+    en: '`s` is greater than `i`'
+  porque:
+    es: Depende de los datos.
+    en: It depends on the items.
+pistas:
+- es: Di qué vale `s` cuando `i` es 2.
+  en: Say what `s` is when `i` is 2.
+explicacion:
+  es: Al salir, `i = n`, y el invariante se convierte en la postcondición.
+  en: On leaving, `i = n`, and the invariant becomes the postcondition.
