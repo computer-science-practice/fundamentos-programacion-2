@@ -1,0 +1,183 @@
+---
+title: 'Topic 4. Kinds of recursion'
+description: How a recursive function is classified and why it is worth knowing. Linear, multiple, tail, mutual and nested, helper functions, recursion with lists and how to check that it is correct.
+sidebar:
+  label: '4. Kinds of recursion'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+In Programming Fundamentals you learnt to write functions that [[fundamentos-programacion/recursividad|call themselves]]: a [[fundamentos-programacion/caso-base|base case]], a [[fundamentos-programacion/caso-recursivo|recursive case]] and the [[fundamentos-programacion/pila-de-llamadas|call stack]] underneath.
+
+They are not all alike. Some turn into a loop in a minute and others do not. Some use little memory and others repeat the same work a thousand times. To find out, just ask them **three questions**: how many calls it makes, what is left to do afterwards and whom it calls.
+
+## How many calls does it make?
+
+<Explica concepto="recursividad-lineal">
+
+If each call makes **at most one more**, the recursion is **linear**. It is the most common:
+
+<Programa nombre="tema-4/suma" />
+
+The calls form a line. You go down to the base case and come back the same way:
+
+<Llamadas nombre="tema-4/suma" lenguaje="c" pie="A single call on each level. The addition is done on the way back." />
+
+Be careful when counting. Binary search has two calls written, one for each half. But they are in different branches of an `if`, and at each step **only one is executed**. It is linear too.
+
+</Explica>
+
+If two or more are executed, it is [[fundamentos-programacion/recursion-multiple|multiple]], and the drawing becomes a tree. You already know this example, the ways to climb a staircase:
+
+<Programa nombre="tema-4/formas" />
+
+<Llamadas nombre="tema-4/formas" lenguaje="c" resalta="ways(2)" pie="ways(2) is calculated twice from scratch." />
+
+The tree shows the problem: there are repeated pieces. Topic 5 fixes it, and topic 7 works out how much it costs.
+
+## What is left to do afterwards?
+
+<Explica concepto="recursividad-final">
+
+Look at these two lines:
+
+```c
+return sum(v, n - 1) + v[n - 1];
+```
+
+```c
+return gcd(b, a % b);
+```
+
+In the first one, when the call returns, **the addition is still to be done**. In the second one nothing is left: whatever the call returns is already the result. That is **tail** recursion.
+
+The greatest common divisor is the classic example. The largest number that divides `a` and `b` is the same one that divides `b` and the remainder of `a` by `b`:
+
+<Programa nombre="tema-4/mcd" />
+
+<Llamadas nombre="tema-4/mcd" lenguaje="c" pie="The 6 appears at the end and goes up unchanged." />
+
+Notice that the result goes up the same on every level. Nobody touches it. So why keep the calls above, if they are not going to do anything else? There is no reason, and that is why a tail-recursive function turns into a loop effortlessly. That is topic 5.
+
+It does not matter that the call is on the last line. What matters is **what is left to do when it returns**. In a function that returns nothing, it is a tail call if there are no more statements after the call.
+
+</Explica>
+
+## Whom does it call?
+
+So far, the function called itself: **direct** recursion.
+
+<Explica concepto="recursividad-mutua">
+
+In **mutual** recursion there are two or more functions, and they call each other in a circle. It comes naturally when the data are made that way.
+
+Think of a sum such as `3+(2+(1+4))+5`. An **addition** is several terms separated by `+`. A **term** is a digit or an addition in parentheses. Each thing is explained with the other:
+
+<Programa nombre="tema-4/expresion" />
+
+The variable `i` says how far the reading has got, and all the calls share it. Each function leaves `*i` just after what it has read, so the next one knows where to start.
+
+In C the [[fundamentos-programacion/prototipo|prototype]] of `term` is needed, because `sum` uses it before it is written.
+
+</Explica>
+
+<Explica concepto="recursividad-anidada">
+
+The last kind is an oddity. In **nested** recursion, the argument of the call is **another call**:
+
+<Programa nombre="tema-4/anidada" />
+
+What does `f(50)` give? 91. And so does `f(99)`. In fact, it gives 91 for any number up to 100, and seeing that by reading the code is very hard.
+
+You will not need it. It is here so that you recognise it, and for a lesson: a short function is not necessarily one that can be understood.
+
+</Explica>
+
+The questions are independent, so a function has several surnames:
+
+| Function | Calls | Afterwards | Whom |
+|---|---|---|---|
+| `sum` of an array | Linear | Not tail | Direct |
+| `gcd` | Linear | Tail | Direct |
+| `ways` | Multiple | Not tail | Direct |
+| `sum` and `term` | Multiple | Not tail | Mutual |
+
+## When parameters are missing
+
+<Explica concepto="inmersion">
+
+Is a word a palindrome? It is if the first letter and the last are equal and what is in the middle is also a palindrome. That is clear, but the header we want is `bool isPalindrome(const char s[])`, and with it **there is no way to say "what is in the middle"**.
+
+Another function is written with the missing parameters, and the original one just sets it going:
+
+<Programa nombre="tema-4/capicua" />
+
+Whoever uses `isPalindrome` knows nothing about `i` or `j`. The initial ends, 0 and the last one, are set in a single place and cannot be got wrong.
+
+`symmetric` has its own contract, a more general one: it talks about any **piece**. It is almost always like this: to be able to call itself, the function has to solve a slightly broader problem than the original.
+
+The `(int)` is needed because `strlen` gives an unsigned number. With the empty word, subtracting 1 from it would not give −1.
+
+</Explica>
+
+## With lists
+
+<Explica concepto="recursividad-con-listas">
+
+A list is empty, or it is a node followed by **another list**. That sentence is already a recursive function: the base case is `NULL` and the call goes with `p->next`.
+
+With a loop, inserting in order needed [[fundamentos-programacion/insertar-en-una-lista|two pointers and a special case]] for the first one. This way, it does not:
+
+<Programa nombre="tema-4/en-orden" />
+
+The idea is in the postcondition: `insert` returns **the start of the list already fixed**. If the new one goes in front, the start is the new one. If not, the start is still `p`, and what comes after `p` is whatever the call returns.
+
+That is why what it returns always has to be stored, in `main` too: `list = insert(list, 7);`.
+
+Compare `show` and `release`. The first works **on the way down** and the second, **on the way back**: it first frees what is behind and then its own node. The other way round, `p->next` could no longer be read.
+
+The price is one pending call per node. With a list of a million, the stack may overflow. For long lists, a loop is better.
+
+</Explica>
+
+## How to be sure that it works
+
+<Explica concepto="medida-que-baja">
+
+First, that it **ends**. Look for a **measure**: an integer that is never negative and is smaller in each call. It cannot go down forever, so at some moment the base case is reached.
+
+| Function | Measure |
+|---|---|
+| `sum(v, n)` | `n` |
+| `gcd(a, b)` | `b`, because the remainder is less than the divisor |
+| `symmetric(s, i, j)` | The letters between `i` and `j` |
+| `insert(p, x)` | The nodes left from `p` |
+
+If you cannot find the measure, be suspicious of the function.
+
+</Explica>
+
+<Explica concepto="comprobar-una-recursiva">
+
+Then, that it gives **what it promises**. You do not follow all the calls. You look at one step, contract in hand. For `sum(v, n)`:
+
+1. **The base case meets the postcondition.** With `n = 0` there are no boxes, and their total is 0.
+2. **The call meets the precondition.** It asks for `n >= 0`. It is called with `n - 1`, and `n` is at least 1, so it is fine.
+3. **If the call is right, so is the result.** We assume that `sum(v, n - 1)` is the total of the first `n - 1` boxes. Adding `v[n - 1]`, it is that of all `n`.
+
+With the three, the function is correct for any `n`. It is the [[algebra/principio-de-induccion|principle of induction]], the same one used in mathematics: it holds for the first, and if it holds for one it holds for the next.
+
+Point 2 is the one most often forgotten. If the call does not meet the precondition, the function is misusing **itself**.
+
+</Explica>
+
+## Practice
+
+1. Classify the towers of Hanoi function with the three questions.
+2. Is it a tail call? `int count(int n) { if (n < 10) { return 1; } return 1 + count(n / 10); }`. Why?
+3. Write with recursion a function that removes from a list the first node with a given item. It returns the start, like `insert`.
+4. Find the decreasing measure in `symmetric`. How much does it go down in each call? Can the base case be jumped over?
+5. Extend the additions program so that it accepts products: `2*(3+4)`. Hint: one more function is needed, between the two.

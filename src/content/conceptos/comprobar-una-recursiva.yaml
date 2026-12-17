@@ -1,0 +1,13 @@
+nombre: { es: "Comprobar una función recursiva", en: "Checking a recursive function" }
+tipo: metodo
+definicion:
+  es: "Con su contrato: el caso base cumple la postcondición, la llamada cumple la precondición y, si lo que devuelve es correcto, el resultado también."
+  en: "With its contract: the base case meets the postcondition, the call meets the precondition and, if what it returns is right, so is the result."
+relacionados:
+  - medida-que-baja
+  - contrato
+  - { id: fundamentos-programacion/pensar-en-recursivo, nombre: { es: "Escribir una función recursiva", en: "Writing a recursive function" } }
+  - { id: algebra/principio-de-induccion, nombre: { es: "Principio de inducción", en: "Principle of induction" } }
+errores:
+  - es: "Seguir todas las llamadas de una en una. Basta con mirar un paso, dando por buena la llamada pequeña."
+    en: "Following all the calls one by one. It is enough to look at one step, taking the smaller call as right."

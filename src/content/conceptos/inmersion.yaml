@@ -1,0 +1,15 @@
+nombre: { es: "Función auxiliar con más parámetros", en: "Helper function with more parameters" }
+tipo: metodo
+definicion:
+  es: "Cuando a una función le faltan parámetros para poder llamarse a sí misma, se escribe otra que sí los tiene, y la primera solo hace la primera llamada."
+  en: "When a function lacks the parameters to call itself, another one that has them is written, and the first only makes the first call."
+ejemplo:
+  es: "`esCapicua(s)` llama a `simetrico(s, 0, longitud - 1)`, que es la recursiva."
+  en: "`isPalindrome(s)` calls `symmetric(s, 0, length - 1)`, which is the recursive one."
+alias: { es: ["inmersión", "generalización"], en: ["wrapper function", "generalisation"] }
+relacionados:
+  - recursividad-final
+  - contrato
+errores:
+  - es: "Dejar los parámetros de más a la vista: quien llama no tiene por qué saber que hay que empezar en 0."
+    en: "Leaving the extra parameters in view: the caller does not have to know that it must start at 0."

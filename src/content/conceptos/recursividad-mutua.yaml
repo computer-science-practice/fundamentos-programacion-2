@@ -1,0 +1,16 @@
+nombre: { es: "Recursividad mutua", en: "Mutual recursion" }
+tipo: definicion
+definicion:
+  es: "Dos funciones o más que se llaman en círculo: la primera llama a la segunda y la segunda, a la primera."
+  en: "Two or more functions that call each other in a circle: the first calls the second and the second, the first."
+ejemplo:
+  es: "Una suma está hecha de términos, y un término puede ser una suma entre paréntesis."
+  en: "An addition is made of terms, and a term can be an addition in parentheses."
+alias: { es: ["recursividad indirecta"], en: ["indirect recursion"] }
+relacionados:
+  - recursividad-lineal
+  - { id: fundamentos-programacion/recursividad, nombre: { es: "Recursividad", en: "Recursion" } }
+  - { id: fundamentos-programacion/prototipo, nombre: { es: "Prototipo", en: "Prototype" } }
+errores:
+  - es: "Olvidar en C el prototipo de la segunda, que se usa antes de escribirla."
+    en: "Forgetting the prototype of the second one in C, which is used before it is written."

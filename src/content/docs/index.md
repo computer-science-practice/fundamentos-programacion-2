@@ -37,7 +37,7 @@ orden.
 
 ### Recursividad
 
-4. Clases de recursividad
+4. [Clases de recursividad](temario/tema-4/) · [resumen](resumen/tema-4/)
 5. De la recursividad al bucle
 
 ### El coste de los algoritmos

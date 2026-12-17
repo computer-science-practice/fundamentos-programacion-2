@@ -1,0 +1,15 @@
+nombre: { es: "Recursividad lineal", en: "Linear recursion" }
+tipo: definicion
+definicion:
+  es: "Cada llamada hace, como mucho, otra. Las llamadas forman una fila, no un árbol."
+  en: "Each call makes at most one more. The calls form a line, not a tree."
+ejemplo:
+  es: "`return suma(v, n - 1) + v[n - 1];`"
+  en: "`return sum(v, n - 1) + v[n - 1];`"
+alias: { es: ["recursividad simple"], en: ["single recursion"] }
+relacionados:
+  - recursividad-final
+  - { id: fundamentos-programacion/recursion-multiple, nombre: { es: "Varias llamadas recursivas", en: "Multiple recursive calls" } }
+errores:
+  - es: "Contar las llamadas que están escritas. La búsqueda binaria tiene dos en el código, pero cada vez se ejecuta solo una: es lineal."
+    en: "Counting the calls that are written. Binary search has two in the code, but only one is executed each time: it is linear."

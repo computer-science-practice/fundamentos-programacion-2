@@ -1,0 +1,11 @@
+nombre: { es: "Recursividad anidada", en: "Nested recursion" }
+tipo: definicion
+definicion:
+  es: "En los argumentos de la llamada hay otra llamada a la misma función. Es rara y difícil de seguir."
+  en: "The arguments of the call contain another call to the same function. It is rare and hard to follow."
+ejemplo:
+  es: "`return f(f(n + 11));`"
+  en: "`return f(f(n + 11));`"
+relacionados:
+  - recursividad-lineal
+  - { id: fundamentos-programacion/recursion-multiple, nombre: { es: "Varias llamadas recursivas", en: "Multiple recursive calls" } }

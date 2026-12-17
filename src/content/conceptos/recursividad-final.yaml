@@ -1,0 +1,16 @@
+nombre: { es: "Recursividad final", en: "Tail recursion" }
+tipo: definicion
+definicion:
+  es: "La llamada es lo último que hace la función: lo que devuelve se devuelve tal cual, sin hacer nada más con ello."
+  en: "The call is the last thing the function does: what it returns is returned as it is, without doing anything else with it."
+ejemplo:
+  es: "`return mcd(b, a % b);` es final. `return n * factorial(n - 1);`, no: falta multiplicar."
+  en: "`return gcd(b, a % b);` is a tail call. `return n * factorial(n - 1);` is not: the multiplication is still to come."
+alias: { es: ["recursividad de cola"], en: ["tail call"] }
+relacionados:
+  - recursividad-lineal
+  - inmersion
+  - { id: fundamentos-programacion/antes-y-despues, nombre: { es: "Antes o después de la llamada", en: "Before or after the call" } }
+errores:
+  - es: "Creer que es final porque está en la última línea. Importa lo que queda por hacer cuando la llamada vuelve."
+    en: "Thinking it is a tail call because it is on the last line. What matters is what is left to do when the call returns."

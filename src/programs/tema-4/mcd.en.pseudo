@@ -1,0 +1,20 @@
+{ Pre: a ≥ 0, b ≥ 0 and not both are 0 }
+{ Post: returns the largest number that divides both }
+function gcd(a: integer, b: integer): integer
+  assert(a ≥ 0);
+  assert(b ≥ 0);
+  assert(a + b > 0);
+  if b = 0 then
+    return a;
+  end if
+  return gcd(b, a mod b);
+end function
+
+algorithm divisor
+  var
+    a, b: integer;
+  end var
+  a := readInteger();
+  b := readInteger();
+  writeInteger(gcd(a, b));
+end algorithm

@@ -16,7 +16,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 ## Recursividad
 
-4. Clases de recursividad
+4. [Clases de recursividad](tema-4/)
 5. De la recursividad al bucle
 
 ## El coste de los algoritmos

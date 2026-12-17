@@ -1,0 +1,183 @@
+---
+title: 'Tema 4. Clases de recursividad'
+description: Cómo se clasifica una función recursiva y para qué sirve saberlo. Lineal, múltiple, final, mutua y anidada, funciones auxiliares, recursividad con listas y cómo comprobar que es correcta.
+sidebar:
+  label: '4. Clases de recursividad'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+En Fundamentos aprendiste a escribir funciones que [[fundamentos-programacion/recursividad|se llaman a sí mismas]]: un [[fundamentos-programacion/caso-base|caso base]], un [[fundamentos-programacion/caso-recursivo|caso recursivo]] y la [[fundamentos-programacion/pila-de-llamadas|pila de llamadas]] por debajo.
+
+No todas son iguales. Unas se convierten en un bucle en un minuto y otras no. Unas gastan poca memoria y otras repiten el mismo trabajo mil veces. Para saberlo basta con hacerles **tres preguntas**: cuántas llamadas hace, qué queda por hacer después y a quién llama.
+
+## ¿Cuántas llamadas hace?
+
+<Explica concepto="recursividad-lineal">
+
+Si cada llamada hace **como mucho otra**, la recursividad es **lineal**. Es la más corriente:
+
+<Programa nombre="tema-4/suma" />
+
+Las llamadas forman una fila. Se baja hasta el caso base y se vuelve por el mismo camino:
+
+<Llamadas nombre="tema-4/suma" lenguaje="c" pie="Una sola llamada en cada nivel. La suma se hace a la vuelta." />
+
+Cuidado al contar. En la búsqueda binaria hay dos llamadas escritas, una para cada mitad. Pero están en ramas distintas de un `if`, y en cada paso **se ejecuta solo una**. También es lineal.
+
+</Explica>
+
+Si se ejecutan dos o más, es [[fundamentos-programacion/recursion-multiple|múltiple]], y el dibujo se convierte en un árbol. Ya conoces este ejemplo, las formas de subir una escalera:
+
+<Programa nombre="tema-4/formas" />
+
+<Llamadas nombre="tema-4/formas" lenguaje="c" resalta="formas(2)" pie="formas(2) se calcula dos veces desde cero." />
+
+El árbol enseña el problema: hay trozos repetidos. En el tema 5 se arregla, y en el 7 se calcula cuánto cuesta.
+
+## ¿Qué queda por hacer después?
+
+<Explica concepto="recursividad-final">
+
+Mira estas dos líneas:
+
+```c
+return suma(v, n - 1) + v[n - 1];
+```
+
+```c
+return mcd(b, a % b);
+```
+
+En la primera, cuando la llamada vuelve, aún **falta sumar**. En la segunda no falta nada: lo que devuelva la llamada es ya el resultado. Esa es la recursividad **final**.
+
+El máximo común divisor es el ejemplo clásico. El mayor número que divide a `a` y a `b` es el mismo que divide a `b` y al resto de `a` entre `b`:
+
+<Programa nombre="tema-4/mcd" />
+
+<Llamadas nombre="tema-4/mcd" lenguaje="c" pie="El 6 aparece al final y sube sin cambiar." />
+
+Fíjate en que el resultado sube igual en todos los niveles. Nadie lo toca. Entonces, ¿para qué guardar las llamadas de arriba, si ya no van a hacer nada? Para nada, y por eso una función final se convierte en un bucle sin esfuerzo. Es el tema 5.
+
+No importa que la llamada esté en la última línea. Importa **qué queda por hacer cuando vuelve**. En una acción, que no devuelve nada, es final si después de la llamada no hay ninguna instrucción más.
+
+</Explica>
+
+## ¿A quién llama?
+
+Hasta ahora, la función se llamaba a sí misma: recursividad **directa**.
+
+<Explica concepto="recursividad-mutua">
+
+En la recursividad **mutua** hay dos funciones o más, y se llaman en círculo. Sale sola cuando los datos están hechos así.
+
+Piensa en una cuenta como `3+(2+(1+4))+5`. Una **suma** son varios términos separados por `+`. Un **término** es una cifra o una suma entre paréntesis. Cada cosa se explica con la otra:
+
+<Programa nombre="tema-4/expresion" />
+
+La variable `i` dice por dónde va la lectura, y la comparten todas las llamadas. Cada función deja `*i` justo detrás de lo que ha leído, y así la siguiente sabe dónde empezar.
+
+En C hace falta el [[fundamentos-programacion/prototipo|prototipo]] de `termino`, porque `suma` la usa antes de que esté escrita.
+
+</Explica>
+
+<Explica concepto="recursividad-anidada">
+
+La última clase es una rareza. En la recursividad **anidada**, el argumento de la llamada es **otra llamada**:
+
+<Programa nombre="tema-4/anidada" />
+
+¿Qué da `f(50)`? 91. Y `f(99)`, también. De hecho, da 91 para cualquier número hasta el 100, y verlo leyendo el código es muy difícil.
+
+No la vas a necesitar. Sirve para reconocerla y para una lección: que una función sea corta no quiere decir que se entienda.
+
+</Explica>
+
+Las preguntas son independientes, así que una función tiene varios apellidos:
+
+| Función | Llamadas | Después | A quién |
+|---|---|---|---|
+| `suma` de un vector | Lineal | No final | Directa |
+| `mcd` | Lineal | Final | Directa |
+| `formas` | Múltiple | No final | Directa |
+| `suma` y `termino` | Múltiple | No final | Mutua |
+
+## Cuando faltan parámetros
+
+<Explica concepto="inmersion">
+
+¿Es capicúa una palabra? Lo es si la primera letra y la última son iguales y lo de en medio también es capicúa. Está claro, pero la cabecera que queremos es `bool esCapicua(const char s[])`, y con ella **no se puede decir "lo de en medio"**.
+
+Se escribe otra función con los parámetros que faltan, y la original solo la pone en marcha:
+
+<Programa nombre="tema-4/capicua" />
+
+Quien usa `esCapicua` no sabe nada de `i` ni de `j`. Los extremos iniciales, 0 y el último, se ponen en un solo sitio y no se pueden equivocar.
+
+`simetrico` tiene su propio contrato, más general: habla de un **trozo** cualquiera. Casi siempre es así: para poder llamarse, la función tiene que resolver un problema un poco más amplio que el original.
+
+El `(int)` hace falta porque `strlen` da un número sin signo. Con la palabra vacía, restarle 1 no daría −1.
+
+</Explica>
+
+## Con listas
+
+<Explica concepto="recursividad-con-listas">
+
+Una lista es vacía, o es un nodo seguido de **otra lista**. Esa frase ya es una función recursiva: el caso base es `NULL` y la llamada va con `p->sig`.
+
+Con un bucle, insertar en orden necesitaba [[fundamentos-programacion/insertar-en-una-lista|dos punteros y un caso aparte]] para el primero. Así, no:
+
+<Programa nombre="tema-4/en-orden" />
+
+La idea está en la postcondición: `insertar` devuelve **el principio de la lista ya arreglada**. Si el nuevo va delante, el principio es el nuevo. Si no, el principio sigue siendo `p`, y lo que hay detrás de `p` es lo que devuelva la llamada.
+
+Por eso hay que guardar siempre lo que devuelve, también en `main`: `lista = insertar(lista, 7);`.
+
+Compara `escribir` y `liberar`. La primera trabaja **a la ida** y la segunda, **a la vuelta**: primero libera lo de detrás y después su nodo. Al revés, `p->sig` ya no se podría leer.
+
+El precio es una llamada pendiente por nodo. Con una lista de un millón, la pila puede desbordarse. Para listas largas, mejor un bucle.
+
+</Explica>
+
+## Cómo estar seguro de que funciona
+
+<Explica concepto="medida-que-baja">
+
+Primero, que **acaba**. Se busca una **medida**: un número entero que nunca es negativo y que en cada llamada es más pequeño. No puede bajar para siempre, así que en algún momento se llega al caso base.
+
+| Función | Medida |
+|---|---|
+| `suma(v, n)` | `n` |
+| `mcd(a, b)` | `b`, porque el resto es menor que el divisor |
+| `simetrico(s, i, j)` | Las letras que hay entre `i` y `j` |
+| `insertar(p, x)` | Los nodos que quedan desde `p` |
+
+Si no encuentras la medida, desconfía de la función.
+
+</Explica>
+
+<Explica concepto="comprobar-una-recursiva">
+
+Después, que da **lo que promete**. No se siguen todas las llamadas. Se mira un paso, con el contrato en la mano. Para `suma(v, n)`:
+
+1. **El caso base cumple la postcondición.** Con `n = 0` no hay casillas, y su suma es 0.
+2. **La llamada cumple la precondición.** Pide `n >= 0`. Se llama con `n - 1`, y `n` es al menos 1, así que bien.
+3. **Si la llamada es correcta, el resultado también.** Suponemos que `suma(v, n - 1)` es la suma de las primeras `n - 1` casillas. Añadiendo `v[n - 1]`, es la de las `n`.
+
+Con las tres, la función es correcta para cualquier `n`. Es el [[algebra/principio-de-induccion|principio de inducción]], el mismo que se usa en matemáticas: vale para el primero, y si vale para uno vale para el siguiente.
+
+El punto 2 es el que más se olvida. Si la llamada no cumple la precondición, la función se está usando mal **a sí misma**.
+
+</Explica>
+
+## Para practicar
+
+1. Clasifica la función de las torres de Hanói con las tres preguntas.
+2. ¿Es final? `int cuenta(int n) { if (n < 10) { return 1; } return 1 + cuenta(n / 10); }`. ¿Por qué?
+3. Escribe con recursividad una función que quite de una lista el primer nodo con un dato. Devuelve el principio, como `insertar`.
+4. Busca la medida que baja en `simetrico`. ¿Cuánto baja en cada llamada? ¿Se puede saltar el caso base?
+5. Amplía el programa de las sumas para que admita productos: `2*(3+4)`. Pista: hace falta una función más, en medio de las dos.

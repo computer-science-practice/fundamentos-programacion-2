@@ -1,0 +1,15 @@
+nombre: { es: "Recursividad con listas", en: "Recursion with lists" }
+tipo: metodo
+definicion:
+  es: "Una lista es vacía, o es un nodo seguido de otra lista. El caso base es `NULL` y la llamada se hace con `p->sig`."
+  en: "A list is empty, or it is a node followed by another list. The base case is `NULL` and the call is made with `p->next`."
+ejemplo:
+  es: "`p->sig = insertar(p->sig, x); return p;`"
+  en: "`p->next = insert(p->next, x); return p;`"
+relacionados:
+  - recursividad-lineal
+  - { id: fundamentos-programacion/lista-enlazada, nombre: { es: "Lista enlazada", en: "Linked list" } }
+  - { id: fundamentos-programacion/recursion-o-bucle, nombre: { es: "Recursión o bucle", en: "Recursion or loop" } }
+errores:
+  - es: "No guardar lo que devuelve: `insertar(p->sig, x);` crea el nodo, pero nadie apunta a él."
+    en: "Not storing what it returns: `insert(p->next, x);` creates the node, but nobody points to it."

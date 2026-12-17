@@ -1,0 +1,14 @@
+nombre: { es: "Medida que baja", en: "Decreasing measure" }
+tipo: regla
+definicion:
+  es: "Para saber que una recursividad acaba, se busca un número entero que nunca es negativo y que es más pequeño en cada llamada."
+  en: "To know that a recursion ends, look for an integer that is never negative and is smaller in each call."
+ejemplo:
+  es: "En `mcd(b, a % b)` es el segundo número: el resto es siempre menor que `b`."
+  en: "In `gcd(b, a % b)` it is the second number: the remainder is always less than `b`."
+relacionados:
+  - comprobar-una-recursiva
+  - { id: fundamentos-programacion/recursion-infinita, nombre: { es: "Recursión que no termina", en: "Infinite recursion" } }
+errores:
+  - es: "Elegir algo que baja, pero que se puede saltar el caso base: restar 2 hasta llegar exactamente a 0."
+    en: "Choosing something that decreases but can jump over the base case: subtracting 2 until it is exactly 0."
