@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pila-propia
+enunciado:
+  es: Al cambiar una recursividad que no es final por un bucle con una pila, ¿qué se guarda en la pila?
+  en: On replacing recursion that is not tail recursion with a loop and a stack, what is stored in the
+    stack?
+opciones:
+- texto:
+    es: El resultado final
+    en: The final result
+  porque:
+    es: Todavía no se conoce.
+    en: It is not known yet.
+- texto:
+    es: Siempre todos los datos de entrada
+    en: Always all the input data
+  porque:
+    es: Solo si se necesitan después.
+    en: Only if they are needed later.
+- texto:
+    es: Lo que hace falta a la vuelta
+    en: What is needed on the way back
+  correcta: true
+  porque:
+    es: Solo eso, no todas las variables.
+    en: Only that, not all the variables.
+- texto:
+    es: El código de la función
+    en: The code of the function
+  porque:
+    es: El código no se guarda.
+    en: The code is not stored.
+pistas:
+- es: Las llamadas dejaban algo pendiente. ¿Qué?
+  en: The calls left something pending. What?
+explicacion:
+  es: A la ida se guarda y a la vuelta se saca, en orden contrario.
+  en: On the way you store and on the way back you take out, in reverse order.

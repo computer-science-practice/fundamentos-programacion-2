@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-final-a-bucle
+enunciado:
+  es: Una función recursiva final tiene el caso base `if (n < 10)`. ¿Cuál es la condición del bucle?
+  en: A tail-recursive function has the base case `if (n < 10)`. What is the loop condition?
+opciones:
+- texto:
+    es: La condición `while (n > 10)`
+    en: The condition `while (n > 10)`
+  porque:
+    es: Con 10 pararía antes de tiempo.
+    en: With 10 it would stop too early.
+- texto:
+    es: 'La misma: `while (n < 10)`'
+    en: 'The same: `while (n < 10)`'
+  porque:
+    es: Seguiría justo cuando hay que parar.
+    en: It would go on just when it has to stop.
+- texto:
+    es: 'La contraria: `while (n >= 10)`'
+    en: 'The opposite: `while (n >= 10)`'
+  correcta: true
+  porque:
+    es: Se sigue mientras no sea el caso base.
+    en: You go on while it is not the base case.
+- texto:
+    es: La condición `while (n != 0)`
+    en: The condition `while (n != 0)`
+  porque:
+    es: Daría una vuelta de más.
+    en: It would do one iteration too many.
+pistas:
+- es: ¿Cuándo hay que hacer otra llamada?
+  en: When does another call have to be made?
+explicacion:
+  es: Al salir del bucle se devuelve lo que daba el caso base.
+  en: On leaving the loop you return what the base case gave.

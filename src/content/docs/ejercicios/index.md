@@ -18,3 +18,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 ## Recursividad
 
 4. [Clases de recursividad](tema-4/) · [examen](tema-4/examen/)
+5. [De la recursividad al bucle](tema-5/) · [examen](tema-5/examen/)

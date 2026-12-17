@@ -1,0 +1,36 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- de-bucle-a-recursiva
+enunciado:
+  es: 'Este bucle cuenta los negativos: `i = 0; c = 0; while (i < n) { if (v[i] < 0) { c++; } i++; }`.
+    Escribe la función recursiva `contar` que hace lo mismo.'
+  en: 'This loop counts the negatives: `i = 0; c = 0; while (i < n) { if (v[i] < 0) { c++; } i++; }`.
+    Write the recursive function `tally` that does the same.'
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint contar(const int v[], int n, int i, int c) {\n  /* escribe aquí */\n}\n\
+    \nint main(void) {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n\
+    \  }\n  printf(\"%d\\n\", contar(v, 6, 0, 0));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint tally(const int v[], int n, int i, int c) {\n  /* write here */\n}\n\n\
+    int main(void) {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n\
+    \  }\n  printf(\"%d\\n\", tally(v, 6, 0, 0));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint contar(const int v[], int n, int i, int c) {\n  if (i >= n) {\n    return\
+    \ c;\n  }\n  if (v[i] < 0) {\n    c = c + 1;\n  }\n  return contar(v, n, i + 1, c);\n}\n\nint main(void)\
+    \ {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"\
+    %d\\n\", contar(v, 6, 0, 0));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint tally(const int v[], int n, int i, int c) {\n  if (i >= n) {\n    return\
+    \ c;\n  }\n  if (v[i] < 0) {\n    c = c + 1;\n  }\n  return tally(v, n, i + 1, c);\n}\n\nint main(void)\
+    \ {\n  int v[6];\n  int i;\n  for (i = 0; i < 6; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"\
+    %d\\n\", tally(v, 6, 0, 0));\n  return 0;\n}\n"
+casos:
+- 1 -2 3 -4 5 6
+- -1 -1 -1 -1 -1 -1
+- 0 0 0 0 0 0
+pistas:
+- es: Una vuelta es una llamada, y lo contrario de la condición, el caso base.
+  en: One iteration is one call, and the opposite of the condition, the base case.
+explicacion:
+  es: '`i` y `c` son parámetros, y sus valores iniciales están en la primera llamada.'
+  en: '`i` and `c` are parameters, and their initial values are in the first call.'

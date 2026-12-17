@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-final-a-bucle
+- pila-propia
+enunciado:
+  es: Una función recursiva escribe los datos de una lista del último al primero. ¿Qué hace falta para
+    pasarla a bucle?
+  en: A recursive function writes the items of a list from last to first. What is needed to turn it into
+    a loop?
+opciones:
+- texto:
+    es: 'Nada: es final'
+    en: 'Nothing: it is tail recursion'
+  porque:
+    es: Se escribe después de la llamada.
+    en: It writes after the call.
+- texto:
+    es: Solo un acumulador con la suma
+    en: Only an accumulator with the sum
+  porque:
+    es: Hay que escribirlos todos, no sumarlos.
+    en: They all have to be written, not added up.
+- texto:
+    es: Una pila con los datos
+    en: A stack with the items
+  correcta: true
+  porque:
+    es: 'Lo pendiente importa: hay que recordarlo.'
+    en: 'What is pending matters: it has to be remembered.'
+- texto:
+    es: Una libreta de resultados
+    en: A notebook of results
+  porque:
+    es: No se repite ningún caso.
+    en: No case is repeated.
+pistas:
+- es: ¿Qué queda por hacer al volver de cada llamada?
+  en: What is left to do on returning from each call?
+explicacion:
+  es: La alternativa es dar la vuelta a la lista, escribirla y volver a darle la vuelta.
+  en: The alternative is to reverse the list, write it and reverse it again.

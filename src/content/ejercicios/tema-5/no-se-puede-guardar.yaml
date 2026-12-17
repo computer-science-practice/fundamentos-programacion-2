@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- guardar-resultados
+enunciado:
+  es: ¿Cuál de estas funciones **no** se puede acelerar guardando resultados?
+  en: Which of these functions **cannot** be made faster by saving results?
+opciones:
+- texto:
+    es: La que lee un número del teclado y lo suma
+    en: The one that reads a number from the keyboard and adds it
+  correcta: true
+  porque:
+    es: Con los mismos parámetros puede dar algo distinto.
+    en: With the same parameters it may give something different.
+- texto:
+    es: La que cuenta caminos en una rejilla
+    en: The one that counts paths in a grid
+  porque:
+    es: Los mismos cruces se repiten mucho.
+    en: The same crossings are repeated a lot.
+- texto:
+    es: La que cuenta formas de pagar con monedas
+    en: The one that counts ways of paying with coins
+  porque:
+    es: Las mismas cantidades se repiten.
+    en: The same amounts are repeated.
+- texto:
+    es: La que cuenta formas de subir una escalera
+    en: The one that counts ways of climbing stairs
+  porque:
+    es: Es el ejemplo típico.
+    en: It is the typical example.
+pistas:
+- es: ¿Cuál puede dar dos resultados distintos para los mismos datos?
+  en: Which one can give two different results for the same data?
+explicacion:
+  es: Guardar solo vale si el resultado depende nada más que de los parámetros.
+  en: Saving only works if the result depends on nothing but the parameters.

@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- guardar-resultados
+enunciado:
+  es: Completa el programa para que calcule de cuántas formas se suben `n` escalones, de 1 en 1 o de 3
+    en 3.
+  en: Complete the program so that it works out in how many ways `n` steps can be climbed, 1 or 3 at a
+    time.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint formas(int n, int guardado[]) {\n  if (n <= 2) {\n    return 1;\n  }\n\
+    \  if (____) {\n    ____ = formas(n - 1, guardado) + formas(n - 3, guardado);\n  }\n  return ____;\n\
+    }\n\nint main(void) {\n  int g[60] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", formas(n,\
+    \ g));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint ways(int n, int saved[]) {\n  if (n <= 2) {\n    return 1;\n  }\n  if (____)\
+    \ {\n    ____ = ways(n - 1, saved) + ways(n - 3, saved);\n  }\n  return ____;\n}\n\nint main(void)\
+    \ {\n  int g[60] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n, g));\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - guardado[n] == 0
+  - guardado[n]
+  - guardado[n]
+  en:
+  - saved[n] == 0
+  - saved[n]
+  - saved[n]
+casos:
+- '5'
+- '2'
+- '3'
+- '50'
+pistas:
+- es: Antes de calcular, mira si ya está.
+  en: Before working it out, see if it is already there.
+explicacion:
+  es: Un 0 quiere decir "no lo sé todavía". Sin apuntar el resultado, con `n` = 50 no acabaría a tiempo.
+  en: A 0 means "I do not know yet". Without noting the result, with `n` = 50 it would not finish in time.

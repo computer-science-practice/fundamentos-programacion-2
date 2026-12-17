@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- guardar-resultados
+- pila-propia
+enunciado:
+  es: Las torres de Hanói con 6 discos se resuelven con una función recursiva de cuatro líneas. ¿Merece
+    la pena quitar la recursividad?
+  en: The towers of Hanoi with 6 discs are solved with a four-line recursive function. Is it worth removing
+    the recursion?
+opciones:
+- texto:
+    es: 'Sí: repite los mismos casos'
+    en: 'Yes: it repeats the same cases'
+  porque:
+    es: Cada movimiento hay que hacerlo.
+    en: Each move has to be made.
+- texto:
+    es: 'Sí: cualquier recursividad es peor que un bucle'
+    en: 'Yes: any recursion is worse than a loop'
+  porque:
+    es: Aquí el bucle necesita una pila y es más largo.
+    en: Here the loop needs a stack and is longer.
+- texto:
+    es: 'No: la profundidad es pequeña y es más clara'
+    en: 'No: the depth is small and it is clearer'
+  correcta: true
+  porque:
+    es: Nunca hay más de 6 llamadas a medias.
+    en: There are never more than 6 half-done calls.
+- texto:
+    es: Sí, porque es final
+    en: Yes, because it is tail recursion
+  porque:
+    es: Tiene dos llamadas y algo en medio.
+    en: It has two calls and something in between.
+pistas:
+- es: ¿Qué problema habría que arreglar?
+  en: What problem would have to be fixed?
+explicacion:
+  es: Si el problema se parte en trozos distintos y hay poca profundidad, la recursividad es la mejor
+    solución.
+  en: If the problem is split into different parts and there is little depth, recursion is the best solution.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- parametro-acumulador
+enunciado:
+  es: En `f(n, ac)`, que calcula el factorial llamándose con `f(n - 1, ac * n)`, ¿qué vale lo mismo en
+    todas las llamadas?
+  en: In `f(n, ac)`, which works out the factorial by calling `f(n - 1, ac * n)`, what is the same in
+    every call?
+opciones:
+- texto:
+    es: El producto de `ac` por `n`
+    en: The product of `ac` and `n`
+  porque:
+    es: Con 4 y 1 da 4, y con 3 y 4, 12.
+    en: With 4 and 1 it is 4, and with 3 and 4, 12.
+- texto:
+    es: El producto de `ac` por el factorial de `n`
+    en: The product of `ac` and the factorial of `n`
+  correcta: true
+  porque:
+    es: Lo ya multiplicado por lo que falta.
+    en: What has been multiplied times what is left.
+- texto:
+    es: La suma de `ac` y `n`
+    en: The sum of `ac` and `n`
+  porque:
+    es: Con 4 y 1 da 5, y con 3 y 4, 7.
+    en: With 4 and 1 it is 5, and with 3 and 4, 7.
+- texto:
+    es: El valor de `ac`
+    en: The value of `ac`
+  porque:
+    es: Crece en cada llamada.
+    en: It grows in each call.
+pistas:
+- es: Comprueba cada una con (4, 1) y (3, 4).
+  en: Check each one with (4, 1) and (3, 4).
+explicacion:
+  es: Al empezar es 1 · 4! y al final, 24 · 0!.
+  en: At the start it is 1 · 4! and at the end, 24 · 0!.

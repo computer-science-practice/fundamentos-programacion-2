@@ -1,0 +1,37 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- de-final-a-bucle
+- parametro-acumulador
+enunciado:
+  es: El comentario tiene la versión recursiva, que se llama con `f(n, 0)`. Escribe `cifras` con un bucle
+    que haga lo mismo.
+  en: The comment has the recursive version, which is called with `f(n, 0)`. Write `digits` with a loop
+    that does the same.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n/* f(n, ac): if (n == 0) return ac; return f(n / 10, ac + n % 10); */\nint\
+    \ cifras(int n) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n \
+    \ printf(\"%d\\n\", cifras(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n/* f(n, ac): if (n == 0) return ac; return f(n / 10, ac + n % 10); */\nint\
+    \ digits(int n) {\n  /* write here */\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"\
+    %d\\n\", digits(n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n/* f(n, ac): if (n == 0) return ac; return f(n / 10, ac + n % 10); */\nint\
+    \ cifras(int n) {\n  int ac = 0;\n  while (n != 0) {\n    ac = ac + n % 10;\n    n = n / 10;\n  }\n\
+    \  return ac;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", cifras(n));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n/* f(n, ac): if (n == 0) return ac; return f(n / 10, ac + n % 10); */\nint\
+    \ digits(int n) {\n  int ac = 0;\n  while (n != 0) {\n    ac = ac + n % 10;\n    n = n / 10;\n  }\n\
+    \  return ac;\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", digits(n));\n\
+    \  return 0;\n}\n"
+casos:
+- '345'
+- '0'
+- '1001'
+pistas:
+- es: Los parámetros pasan a ser variables, y el caso base, la condición contraria.
+  en: The parameters become variables, and the base case, the opposite condition.
+explicacion:
+  es: El acumulador empieza en 0. Se suma antes de quitar la cifra.
+  en: The accumulator starts at 0. You add before removing the digit.

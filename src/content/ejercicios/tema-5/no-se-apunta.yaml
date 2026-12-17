@@ -1,0 +1,37 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- guardar-resultados
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que calcule deprisa las formas de subir
+    30 escalones.
+  en: This program has a mistake. Find it and fix it so that it quickly works out the ways of climbing
+    30 steps.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint formas(int n, int guardado[]) {\n  if (n <= 1) {\n    return 1;\n  }\n\
+    \  if (guardado[n] == 0) {\n    return formas(n - 1, guardado) + formas(n - 2, guardado);\n  }\n \
+    \ return guardado[n];\n}\n\nint main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n\
+    \  printf(\"%d\\n\", formas(n, g));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint ways(int n, int saved[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (saved[n]\
+    \ == 0) {\n    return ways(n - 1, saved) + ways(n - 2, saved);\n  }\n  return saved[n];\n}\n\nint\
+    \ main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n, g));\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint formas(int n, int guardado[]) {\n  if (n <= 1) {\n    return 1;\n  }\n\
+    \  if (guardado[n] == 0) {\n    guardado[n] = formas(n - 1, guardado) + formas(n - 2, guardado);\n\
+    \  }\n  return guardado[n];\n}\n\nint main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\",\
+    \ &n);\n  printf(\"%d\\n\", formas(n, g));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint ways(int n, int saved[]) {\n  if (n <= 1) {\n    return 1;\n  }\n  if (saved[n]\
+    \ == 0) {\n    saved[n] = ways(n - 1, saved) + ways(n - 2, saved);\n  }\n  return saved[n];\n}\n\n\
+    int main(void) {\n  int g[45] = {0};\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", ways(n,\
+    \ g));\n  return 0;\n}\n"
+casos:
+- '30'
+- '4'
+pistas:
+- es: El resultado es correcto, pero no llega a tiempo. ¿Se usa la libreta?
+  en: The result is right, but it does not arrive in time. Is the notebook used?
+explicacion:
+  es: 'Se mira si el caso está apuntado, pero no se apunta nunca: hace millones de llamadas.'
+  en: 'It checks whether the case is noted, but it is never noted: it makes millions of calls.'

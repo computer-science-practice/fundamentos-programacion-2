@@ -1,0 +1,35 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- parametro-acumulador
+enunciado:
+  es: Completa el programa para que calcule el factorial.
+  en: Complete the program so that it works out the factorial.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint conAc(int n, int ac) {\n  if (n == 0) {\n    return ____;\n  }\n  return\
+    \ conAc(n - 1, ____);\n}\n\nint factorial(int n) {\n  return conAc(n, ____);\n}\n\nint main(void)\
+    \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", factorial(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint withAc(int n, int ac) {\n  if (n == 0) {\n    return ____;\n  }\n  return\
+    \ withAc(n - 1, ____);\n}\n\nint factorial(int n) {\n  return withAc(n, ____);\n}\n\nint main(void)\
+    \ {\n  int n;\n  scanf(\"%d\", &n);\n  printf(\"%d\\n\", factorial(n));\n  return 0;\n}\n"
+huecos:
+  es:
+  - ac
+  - ac * n
+  - '1'
+  en:
+  - ac
+  - ac * n
+  - '1'
+casos:
+- '5'
+- '0'
+- '1'
+- '8'
+pistas:
+- es: El acumulador empieza en el valor del caso base.
+  en: The accumulator starts at the value of the base case.
+explicacion:
+  es: El factorial de 0 es 1. Si empezara en 0, el producto sería siempre 0.
+  en: The factorial of 0 is 1. If it started at 0, the product would always be 0.

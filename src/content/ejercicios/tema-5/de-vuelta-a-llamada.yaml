@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-bucle-a-recursiva
+enunciado:
+  es: Al pasar un bucle a una función recursiva, ¿en qué se convierten las variables que cambian en cada
+    vuelta?
+  en: On turning a loop into a recursive function, what do the variables that change in each iteration
+    become?
+opciones:
+- texto:
+    es: En constantes
+    en: Constants
+  porque:
+    es: Cambian, así que no pueden serlo.
+    en: They change, so they cannot be.
+- texto:
+    es: En parámetros
+    en: Parameters
+  correcta: true
+  porque:
+    es: Cada llamada recibe sus nuevos valores.
+    en: Each call receives their new values.
+- texto:
+    es: En variables locales sin valor
+    en: Local variables without a value
+  porque:
+    es: Se perdería lo calculado.
+    en: What has been worked out would be lost.
+- texto:
+    es: En casos base
+    en: Base cases
+  porque:
+    es: El caso base sale de la condición.
+    en: The base case comes from the condition.
+pistas:
+- es: ¿Cómo se pasa algo de una llamada a la siguiente?
+  en: How is something passed from one call to the next?
+explicacion:
+  es: Y sus valores iniciales van en la primera llamada.
+  en: And their initial values go in the first call.

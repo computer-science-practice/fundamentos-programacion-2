@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- pila-propia
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba las cifras del número, de
+    izquierda a derecha.
+  en: This program has a mistake. Find it and fix it so that it writes the digits of the number, from
+    left to right.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int pila[30];\n  int cima = 0, n;\n  scanf(\"%d\", &n);\n\
+    \  pila[cima++] = n;\n  while (cima > 0) {\n    n = pila[--cima];\n    if (n > 9) {\n      pila[cima++]\
+    \ = n / 10;\n      pila[cima++] = n % 10;\n    } else {\n      printf(\"%d \", n);\n    }\n  }\n \
+    \ printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int stack[30];\n  int top = 0, n;\n  scanf(\"%d\", &n);\n\
+    \  stack[top++] = n;\n  while (top > 0) {\n    n = stack[--top];\n    if (n > 9) {\n      stack[top++]\
+    \ = n / 10;\n      stack[top++] = n % 10;\n    } else {\n      printf(\"%d \", n);\n    }\n  }\n \
+    \ printf(\"end\\n\");\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int pila[30];\n  int cima = 0, n;\n  scanf(\"%d\", &n);\n\
+    \  pila[cima++] = n;\n  while (cima > 0) {\n    n = pila[--cima];\n    if (n > 9) {\n      pila[cima++]\
+    \ = n % 10;\n      pila[cima++] = n / 10;\n    } else {\n      printf(\"%d \", n);\n    }\n  }\n \
+    \ printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int stack[30];\n  int top = 0, n;\n  scanf(\"%d\", &n);\n\
+    \  stack[top++] = n;\n  while (top > 0) {\n    n = stack[--top];\n    if (n > 9) {\n      stack[top++]\
+    \ = n % 10;\n      stack[top++] = n / 10;\n    } else {\n      printf(\"%d \", n);\n    }\n  }\n \
+    \ printf(\"end\\n\");\n  return 0;\n}\n"
+casos:
+- '407'
+- '5'
+- '1234'
+pistas:
+- es: Lo último que se apunta es lo primero que se hace.
+  en: The last thing noted is the first thing done.
+explicacion:
+  es: Primero hay que escribir las cifras de `n / 10`, así que tiene que ser la última en entrar.
+  en: First the digits of `n / 10` have to be written, so it has to be the last one in.

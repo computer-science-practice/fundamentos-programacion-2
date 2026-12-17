@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: media
+conceptos:
+- de-final-a-bucle
+enunciado:
+  es: Completa el programa para que diga 1 si la palabra se lee igual al revés y 0 si no.
+  en: Complete the program so that it says 1 if the word reads the same backwards and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\nbool capicua(const char s[]) {\n\
+    \  int i = 0, j = (int) strlen(s) - 1;\n  while (____) {\n    if (s[i] != s[j]) {\n      return false;\n\
+    \    }\n    ____;\n    ____;\n  }\n  return true;\n}\n\nint main(void) {\n  char t[21];\n  scanf(\"\
+    %20s\", t);\n  printf(\"%d\\n\", capicua(t));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\nbool palindrome(const char s[])\
+    \ {\n  int i = 0, j = (int) strlen(s) - 1;\n  while (____) {\n    if (s[i] != s[j]) {\n      return\
+    \ false;\n    }\n    ____;\n    ____;\n  }\n  return true;\n}\n\nint main(void) {\n  char t[21];\n\
+    \  scanf(\"%20s\", t);\n  printf(\"%d\\n\", palindrome(t));\n  return 0;\n}\n"
+huecos:
+  es:
+  - i < j
+  - i++
+  - j--
+  en:
+  - i < j
+  - i++
+  - j--
+casos:
+- RECONOCER
+- SOL
+- AA
+- X
+pistas:
+- es: La recursiva paraba con `i >= j` y llamaba con `i + 1, j - 1`.
+  en: The recursive one stopped with `i >= j` and called with `i + 1, j - 1`.
+explicacion:
+  es: La condición del bucle es la contraria del caso base. Aquí da igual qué variable cambia antes.
+  en: The loop condition is the opposite of the base case. Here it does not matter which variable changes
+    first.

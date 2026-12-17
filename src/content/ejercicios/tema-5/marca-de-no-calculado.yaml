@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- guardar-resultados
+enunciado:
+  es: Los resultados de una función pueden ser 0. ¿Qué marca sirve para "todavía no calculado"?
+  en: The results of a function may be 0. Which mark works for "not worked out yet"?
+opciones:
+- texto:
+    es: El 0, como siempre
+    en: 0, as always
+  porque:
+    es: Los casos que dan 0 se calcularían una y otra vez.
+    en: Cases that give 0 would be worked out again and again.
+- texto:
+    es: Dejar el vector sin valores iniciales
+    en: Leaving the array without initial values
+  porque:
+    es: Habría cualquier cosa.
+    en: There could be anything.
+- texto:
+    es: Un valor que no pueda salir, como −1
+    en: A value that cannot come out, such as −1
+  correcta: true
+  porque:
+    es: Así no se confunde con un resultado.
+    en: That way it is not mistaken for a result.
+- texto:
+    es: El mayor resultado posible
+    en: The largest possible result
+  porque:
+    es: También puede salir.
+    en: It may come out too.
+pistas:
+- es: ¿Qué pasaría con un caso que da 0?
+  en: What would happen with a case that gives 0?
+explicacion:
+  es: Si tampoco −1 está libre, se usa otro vector de sí o no.
+  en: If −1 is not free either, another yes-or-no array is used.

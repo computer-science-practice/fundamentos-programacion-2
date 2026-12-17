@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- pila-propia
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int pila[20];\n  int cima = 0, n;\n  pila[cima++] = 3;\n\
+    \  while (cima > 0) {\n    n = pila[--cima];\n    if (n > 0) {\n      printf(\"%d \", n);\n      pila[cima++]\
+    \ = n - 2;\n      pila[cima++] = n - 1;\n    }\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int stack[20];\n  int top = 0, n;\n  stack[top++] = 3;\n\
+    \  while (top > 0) {\n    n = stack[--top];\n    if (n > 0) {\n      printf(\"%d \", n);\n      stack[top++]\
+    \ = n - 2;\n      stack[top++] = n - 1;\n    }\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuál de las dos tareas apuntadas se hace antes?
+  en: Which of the two noted tasks is done first?
+explicacion:
+  es: Hace lo mismo que una función que escribe `n` y se llama con `n - 1` y después con `n - 2`. La última
+    que se apunta es la primera que sale.
+  en: It does the same as a function that writes `n` and calls itself with `n - 1` and then with `n -
+    2`. The last one noted is the first one out.

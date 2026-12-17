@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- parametro-acumulador
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint f(int n, int ac) {\n  printf(\"%d %d\\n\", n, ac);\n  if (n == 0) {\n \
+    \   return ac;\n  }\n  return f(n - 1, ac + n);\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(3, 0));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint f(int n, int ac) {\n  printf(\"%d %d\\n\", n, ac);\n  if (n == 0) {\n \
+    \   return ac;\n  }\n  return f(n - 1, ac + n);\n}\n\nint main(void) {\n  printf(\"%d\\n\", f(3, 0));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: La suma se hace antes de llamar.
+  en: The addition is done before calling.
+explicacion:
+  es: Al llegar a 0 ya está sumado todo, 3 + 2 + 1.
+  en: On reaching 0 everything has already been added, 3 + 2 + 1.

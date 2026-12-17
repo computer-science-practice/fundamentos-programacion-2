@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- de-pequeno-a-grande
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int t[7];\n  int i;\n  t[0] = 1;\n  t[1] = 1;\n  for\
+    \ (i = 2; i <= 6; i++) {\n    t[i] = t[i - 1] + t[i - 2];\n  }\n  printf(\"%d %d\\n\", t[4], t[6]);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int t[7];\n  int i;\n  t[0] = 1;\n  t[1] = 1;\n  for\
+    \ (i = 2; i <= 6; i++) {\n    t[i] = t[i - 1] + t[i - 2];\n  }\n  printf(\"%d %d\\n\", t[4], t[6]);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Cada casilla es la suma de las dos anteriores.
+  en: Each box is the sum of the two before it.
+explicacion:
+  es: 1, 1, 2, 3, 5, 8, 13.
+  en: 1, 1, 2, 3, 5, 8, 13.

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- de-final-a-bucle
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 45, b = 12, resto;\n  while (b != 0) {\n    resto\
+    \ = a % b;\n    a = b;\n    b = resto;\n    printf(\"%d %d\\n\", a, b);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 45, b = 12, rest;\n  while (b != 0) {\n    rest\
+    \ = a % b;\n    a = b;\n    b = rest;\n    printf(\"%d %d\\n\", a, b);\n  }\n  return 0;\n}\n"
+pistas:
+- es: Cada vuelta es una llamada.
+  en: Each iteration is a call.
+explicacion:
+  es: 45 entre 12 deja 9; 12 entre 9, 3; y 9 entre 3, 0.
+  en: 45 divided by 12 leaves 9; 12 by 9, 3; and 9 by 3, 0.

@@ -1,0 +1,19 @@
+tipo: salida
+dificultad: media
+conceptos:
+- de-final-a-bucle
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int a = 45, b = 12;\n  while (b != 0) {\n    a = b;\n\
+    \    b = a % b;\n  }\n  printf(\"%d\\n\", a);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int a = 45, b = 12;\n  while (b != 0) {\n    a = b;\n\
+    \    b = a % b;\n  }\n  printf(\"%d\\n\", a);\n  return 0;\n}\n"
+pistas:
+- es: Cuando se calcula el resto, ¿cuánto vale ya `a`?
+  en: When the remainder is worked out, what is `a` by then?
+explicacion:
+  es: '`a` ya es 12, y 12 entre 12 deja 0. Acaba en una vuelta con un resultado que no es.'
+  en: '`a` is already 12, and 12 divided by 12 leaves 0. It ends in one iteration with the wrong result.'

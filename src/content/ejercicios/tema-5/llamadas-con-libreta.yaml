@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- guardar-resultados
+enunciado:
+  es: '`formas(n)` llama a `formas(n - 1)` y `formas(n - 2)`, y para con `n <= 1`. Guardando resultados,
+    ¿cuántas llamadas hace `formas(20)`?'
+  en: '`ways(n)` calls `ways(n - 1)` and `ways(n - 2)`, and stops with `n <= 1`. Saving results, how many
+    calls does `ways(20)` make?'
+opciones:
+- texto:
+    es: Hace 21 891
+    en: It makes 21,891
+  porque:
+    es: Esas son sin guardar nada.
+    en: Those are without saving anything.
+- texto:
+    es: Hace 20
+    en: It makes 20
+  porque:
+    es: Cada caso calculado hace dos llamadas.
+    en: Each case worked out makes two calls.
+- texto:
+    es: Hace 39
+    en: It makes 39
+  correcta: true
+  porque:
+    es: La primera y dos por cada caso, del 2 al 20.
+    en: The first and two for each case, from 2 to 20.
+- texto:
+    es: Hace 400
+    en: It makes 400
+  porque:
+    es: 'No hay dos bucles: cada caso se calcula una vez.'
+    en: 'There are not two loops: each case is worked out once.'
+pistas:
+- es: ¿Cuántos casos se calculan, y cuántas llamadas hace cada uno?
+  en: How many cases are worked out, and how many calls does each make?
+explicacion:
+  es: 1 + 2 · 19 = 39.
+  en: 1 + 2 · 19 = 39.

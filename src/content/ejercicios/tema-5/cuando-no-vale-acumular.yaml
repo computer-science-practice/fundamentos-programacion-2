@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parametro-acumulador
+enunciado:
+  es: ¿En qué caso puede dar otro resultado calcular a la ida con un acumulador?
+  en: In which case can calculating on the way down with an accumulator give a different result?
+opciones:
+- texto:
+    es: Cuando es una suma de enteros
+    en: When it is a sum of integers
+  porque:
+    es: El orden da igual.
+    en: The order does not matter.
+- texto:
+    es: Cuando es un producto de enteros
+    en: When it is a product of integers
+  porque:
+    es: El orden da igual.
+    en: The order does not matter.
+- texto:
+    es: Cuando se cuentan nodos
+    en: When nodes are counted
+  porque:
+    es: Es una suma de unos.
+    en: It is a sum of ones.
+- texto:
+    es: Cuando la operación es una resta
+    en: When the operation is a subtraction
+  correcta: true
+  porque:
+    es: Cambia el orden de las cuentas.
+    en: The order of the calculations changes.
+pistas:
+- es: ¿En cuál importan los paréntesis?
+  en: In which one do brackets matter?
+explicacion:
+  es: 10 − (5 − 2) es 7 y (10 − 5) − 2 es 3.
+  en: 10 − (5 − 2) is 7 and (10 − 5) − 2 is 3.

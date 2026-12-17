@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guardar-resultados
+enunciado:
+  es: ¿Cuándo ayuda guardar los resultados de una función recursiva?
+  en: When does saving the results of a recursive function help?
+opciones:
+- texto:
+    es: Siempre que es recursiva
+    en: Whenever it is recursive
+  porque:
+    es: Si no se repiten casos, solo gasta memoria.
+    en: If cases are not repeated, it only uses up memory.
+- texto:
+    es: Cuando es final
+    en: When it is tail recursion
+  porque:
+    es: Entonces hay una sola fila de llamadas.
+    en: Then there is a single row of calls.
+- texto:
+    es: Cuando los mismos casos se piden muchas veces
+    en: When the same cases are asked for many times
+  correcta: true
+  porque:
+    es: Cada uno se calcula una vez.
+    en: Each one is worked out once.
+- texto:
+    es: Cuando da algo distinto cada vez
+    en: When it gives something different each time
+  porque:
+    es: Entonces no se puede guardar.
+    en: Then it cannot be saved.
+pistas:
+- es: Piensa en el árbol de llamadas de las escaleras.
+  en: Think of the call tree for the stairs.
+explicacion:
+  es: 'En el factorial, por ejemplo, no serviría: cada caso se pide una vez.'
+  en: 'For the factorial, for example, it would be no use: each case is asked for once.'

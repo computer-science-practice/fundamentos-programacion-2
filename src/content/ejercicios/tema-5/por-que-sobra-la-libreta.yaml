@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-pequeno-a-grande
+enunciado:
+  es: Si cada caso solo necesita los dos anteriores, ¿qué se puede ahorrar al calcular de pequeño a grande?
+  en: If each case only needs the two before it, what can be saved by working from small to large?
+opciones:
+- texto:
+    es: 'El vector: bastan dos variables'
+    en: 'The array: two variables are enough'
+  correcta: true
+  porque:
+    es: Los más viejos ya no se usan.
+    en: The older ones are no longer used.
+- texto:
+    es: 'El bucle: basta una cuenta'
+    en: 'The loop: one calculation is enough'
+  porque:
+    es: Hay que pasar por todos los casos.
+    en: You have to go through all the cases.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: El vector entero no hace falta.
+    en: The whole array is not needed.
+- texto:
+    es: Los casos base
+    en: The base cases
+  porque:
+    es: Son el punto de partida.
+    en: They are the starting point.
+pistas:
+- es: ¿Se vuelve a mirar alguna vez el caso 2 al calcular el 10?
+  en: Is case 2 ever looked at again when working out 10?
+explicacion:
+  es: Si cada caso usara todos los anteriores, el vector sí haría falta.
+  en: If each case used all the previous ones, the array would be needed.

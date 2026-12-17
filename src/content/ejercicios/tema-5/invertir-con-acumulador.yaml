@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- parametro-acumulador
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint invertir(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
+    \ invertir(n / 10, ac * 10 + n % 10);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", invertir(472,\
+    \ 0), invertir(50, 0));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint reverse(int n, int ac) {\n  if (n == 0) {\n    return ac;\n  }\n  return\
+    \ reverse(n / 10, ac * 10 + n % 10);\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", reverse(472, 0),\
+    \ reverse(50, 0));\n  return 0;\n}\n"
+pistas:
+- es: 'Sigue `ac`: 0, después 2…'
+  en: 'Follow `ac`: 0, then 2…'
+explicacion:
+  es: '`ac` pasa por 2, 27 y 274. Con 50 pasa por 0 y por 5.'
+  en: '`ac` goes through 2, 27 and 274. With 50 it goes through 0 and 5.'

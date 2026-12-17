@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- parametro-acumulador
+enunciado:
+  es: Se suma con un acumulador. ¿Con qué valor se hace la primera llamada?
+  en: You are adding up with an accumulator. With which value is the first call made?
+opciones:
+- texto:
+    es: Con el primer dato
+    en: With the first item
+  porque:
+    es: Se sumaría dos veces.
+    en: It would be added twice.
+- texto:
+    es: Con 0
+    en: With 0
+  correcta: true
+  porque:
+    es: No cambia la suma.
+    en: It does not change the sum.
+- texto:
+    es: Con −1
+    en: With −1
+  porque:
+    es: El resultado saldría uno menos.
+    en: The result would be one less.
+- texto:
+    es: Con 1
+    en: With 1
+  porque:
+    es: Ese es el de un producto.
+    en: That is for a product.
+pistas:
+- es: ¿Cuánto da la suma si no hay nada que sumar?
+  en: What does the sum give if there is nothing to add?
+explicacion:
+  es: El acumulador empieza en lo que daba el caso base.
+  en: The accumulator starts at what the base case gave.
