@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- ordenacion-por-conteo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[8] = {2, 0, 3, 2, 1, 2, 0, 3};\n  int veces[4]\
+    \ = {0};\n  int i;\n  for (i = 0; i < 8; i++) {\n    veces[v[i]]++;\n  }\n  for (i = 0; i < 4; i++)\
+    \ {\n    printf(\"%d \", veces[i]);\n  }\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[8] = {2, 0, 3, 2, 1, 2, 0, 3};\n  int times[4]\
+    \ = {0};\n  int i;\n  for (i = 0; i < 8; i++) {\n    times[v[i]]++;\n  }\n  for (i = 0; i < 4; i++)\
+    \ {\n    printf(\"%d \", times[i]);\n  }\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántos ceros hay? ¿Y unos?
+  en: How many zeros are there? And ones?
+explicacion:
+  es: Con esos contadores ya se puede escribir 0 0 1 2 2 2 3 3 sin haber comparado nada.
+  en: With those counters you can already write 0 0 1 2 2 2 3 3 without having compared anything.

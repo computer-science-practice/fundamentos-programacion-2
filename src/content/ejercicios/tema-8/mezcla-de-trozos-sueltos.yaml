@@ -1,0 +1,31 @@
+tipo: salida
+dificultad: media
+conceptos:
+- ordenacion-por-mezcla
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid mezclar(int v[], int ini, int m, int fin) {\n  int aux[50];\n  int i\
+    \ = ini, j = m + 1, k;\n  for (k = 0; k <= fin - ini; k++) {\n    if (j > fin || (i <= m && v[i] <=\
+    \ v[j])) {\n      aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n   \
+    \ }\n  }\n  for (k = 0; k <= fin - ini; k++) {\n    v[ini + k] = aux[k];\n  }\n}\n\nvoid ver(const\
+    \ int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    fin\\n\");\n}\n\nint main(void) {\n  int v[6] = {5, 3, 4, 2, 6, 1};\n  int i;\n  for (i = 0; i < 6;\
+    \ i = i + 2) {\n    mezclar(v, i, i, i + 1);\n  }\n  ver(v, 6);\n  mezclar(v, 0, 1, 3);\n  ver(v,\
+    \ 6);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid merge(int v[], int start, int m, int end) {\n  int aux[50];\n  int i\
+    \ = start, j = m + 1, k;\n  for (k = 0; k <= end - start; k++) {\n    if (j > end || (i <= m && v[i]\
+    \ <= v[j])) {\n      aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n\
+    \    }\n  }\n  for (k = 0; k <= end - start; k++) {\n    v[start + k] = aux[k];\n  }\n}\n\nvoid show(const\
+    \ int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    end\\n\");\n}\n\nint main(void) {\n  int v[6] = {5, 3, 4, 2, 6, 1};\n  int i;\n  for (i = 0; i < 6;\
+    \ i = i + 2) {\n    merge(v, i, i, i + 1);\n  }\n  show(v, 6);\n  merge(v, 0, 1, 3);\n  show(v, 6);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Primero junta trozos de un dato; después, los dos primeros trozos de 2.
+  en: First it joins parts of one item; then, the first two parts of 2.
+explicacion:
+  es: Tras el bucle, cada pareja está ordenada. Después se mezclan 3 5 y 2 4.
+  en: After the loop, each pair is sorted. Then 3 5 and 2 4 are merged.

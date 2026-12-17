@@ -1,0 +1,61 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- ordenacion-por-mezcla
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que ordene el vector.
+  en: This program has a mistake. Find it and fix it so that it sorts the array.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid mezclar(int v[], int ini, int m, int fin) {\n  int aux[50];\n  int i\
+    \ = ini, j = m + 1, k;\n  for (k = 0; k <= fin - ini; k++) {\n    if (v[i] <= v[j]) {\n      aux[k]\
+    \ = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n    }\n  }\n  for (k = 0; k\
+    \ <= fin - ini; k++) {\n    v[ini + k] = aux[k];\n  }\n}\n\nvoid ordenar(int v[], int ini, int fin)\
+    \ {\n  int m;\n  if (ini < fin) {\n    m = (ini + fin) / 2;\n    ordenar(v, ini, m);\n    ordenar(v,\
+    \ m + 1, fin);\n    mezclar(v, ini, m, fin);\n  }\n}\n\nvoid ver(const int v[], int n) {\n  int i;\n\
+    \  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n}\n\nint main(void)\
+    \ {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\"\
+    , &v[i]);\n  }\n  ordenar(v, 0, n - 1);\n  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid merge(int v[], int start, int m, int end) {\n  int aux[50];\n  int i\
+    \ = start, j = m + 1, k;\n  for (k = 0; k <= end - start; k++) {\n    if (v[i] <= v[j]) {\n      aux[k]\
+    \ = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n    }\n  }\n  for (k = 0; k\
+    \ <= end - start; k++) {\n    v[start + k] = aux[k];\n  }\n}\n\nvoid sort(int v[], int start, int\
+    \ end) {\n  int m;\n  if (start < end) {\n    m = (start + end) / 2;\n    sort(v, start, m);\n   \
+    \ sort(v, m + 1, end);\n    merge(v, start, m, end);\n  }\n}\n\nvoid show(const int v[], int n) {\n\
+    \  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n}\n\
+    \nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 0, n - 1);\n  show(v, n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nvoid mezclar(int v[], int ini, int m, int fin) {\n  int aux[50];\n  int i\
+    \ = ini, j = m + 1, k;\n  for (k = 0; k <= fin - ini; k++) {\n    if (j > fin || (i <= m && v[i] <=\
+    \ v[j])) {\n      aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n   \
+    \ }\n  }\n  for (k = 0; k <= fin - ini; k++) {\n    v[ini + k] = aux[k];\n  }\n}\n\nvoid ordenar(int\
+    \ v[], int ini, int fin) {\n  int m;\n  if (ini < fin) {\n    m = (ini + fin) / 2;\n    ordenar(v,\
+    \ ini, m);\n    ordenar(v, m + 1, fin);\n    mezclar(v, ini, m, fin);\n  }\n}\n\nvoid ver(const int\
+    \ v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    fin\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 0, n - 1);\n  ver(v, n);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nvoid merge(int v[], int start, int m, int end) {\n  int aux[50];\n  int i\
+    \ = start, j = m + 1, k;\n  for (k = 0; k <= end - start; k++) {\n    if (j > end || (i <= m && v[i]\
+    \ <= v[j])) {\n      aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n\
+    \    }\n  }\n  for (k = 0; k <= end - start; k++) {\n    v[start + k] = aux[k];\n  }\n}\n\nvoid sort(int\
+    \ v[], int start, int end) {\n  int m;\n  if (start < end) {\n    m = (start + end) / 2;\n    sort(v,\
+    \ start, m);\n    sort(v, m + 1, end);\n    merge(v, start, m, end);\n  }\n}\n\nvoid show(const int\
+    \ v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    end\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 0, n - 1);\n  show(v, n);\n  return 0;\n\
+    }\n"
+casos:
+- 6 5 2 9 1 5 7
+- 1 4
+- '0'
+- 5 5 4 3 2 1
+- 4 1 2 3 4
+pistas:
+- es: ¿Qué compara cuando uno de los dos trozos ya se ha acabado?
+  en: What does it compare when one of the two parts has already run out?
+explicacion:
+  es: Cuando un trozo se acaba hay que coger del otro sin comparar. Si no, se miran casillas que no tocan.
+  en: When one part runs out you have to take from the other without comparing. Otherwise, boxes that
+    do not belong are looked at.

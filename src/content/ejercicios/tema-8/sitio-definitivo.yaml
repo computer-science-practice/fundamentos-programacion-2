@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- particion
+enunciado:
+  es: Después de una partición, ¿qué dato está seguro en su sitio definitivo?
+  en: After a partition, which item is certainly in its final place?
+opciones:
+- texto:
+    es: Todos los menores que el pivote
+    en: All those smaller than the pivot
+  porque:
+    es: Están en su lado, pero en cualquier orden.
+    en: They are on their side, but in any order.
+- texto:
+    es: El mayor de todos
+    en: The largest of all
+  porque:
+    es: Está a la derecha, pero puede no ser el último.
+    en: It is on the right, but it may not be the last.
+- texto:
+    es: El pivote
+    en: The pivot
+  correcta: true
+  porque:
+    es: Delante tiene solo menores y detrás, ninguno.
+    en: In front of it there are only smaller ones and behind it, none.
+- texto:
+    es: El primero
+    en: The first one
+  porque:
+    es: El lado izquierdo no está ordenado.
+    en: The left side is not sorted.
+pistas:
+- es: ¿Cuál no se vuelve a tocar?
+  en: Which one is not touched again?
+explicacion:
+  es: Por eso no entra en las llamadas siguientes.
+  en: That is why it is not included in the next calls.

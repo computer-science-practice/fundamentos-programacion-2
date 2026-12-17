@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- particion
+enunciado:
+  es: Se busca el tercer dato más pequeño de un vector grande. Tras una partición, el pivote queda en
+    la casilla 10. ¿Dónde hay que seguir buscando?
+  en: The third smallest item of a large array is wanted. After a partition, the pivot ends up in box
+    10. Where do you have to go on searching?
+opciones:
+- texto:
+    es: Solo en el lado izquierdo
+    en: Only on the left side
+  correcta: true
+  porque:
+    es: Ahí están los 10 más pequeños.
+    en: The 10 smallest are there.
+- texto:
+    es: 'En ninguno: es el pivote'
+    en: 'On neither: it is the pivot'
+  porque:
+    es: El pivote es el undécimo.
+    en: The pivot is the eleventh.
+- texto:
+    es: En los dos lados
+    en: On both sides
+  porque:
+    es: El derecho se puede descartar.
+    en: The right one can be discarded.
+- texto:
+    es: Solo en el lado derecho
+    en: Only on the right side
+  porque:
+    es: Todos esos tienen al menos 11 delante.
+    en: All of those have at least 11 before them.
+pistas:
+- es: ¿Cuántos datos son menores que el pivote?
+  en: How many items are smaller than the pivot?
+explicacion:
+  es: 'No hace falta ordenar el vector entero: cada partición descarta un lado.'
+  en: 'There is no need to sort the whole array: each partition discards one side.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-ordenar
+enunciado:
+  es: Un vector de 5000 datos está ordenado, salvo dos vecinos que están cambiados. ¿Qué método da menos
+    pasos?
+  en: An array of 5000 items is sorted, except for two neighbours that are swapped. Which method takes
+    the fewest steps?
+opciones:
+- texto:
+    es: La mezcla
+    en: Merge sort
+  porque:
+    es: Hace siempre lo mismo, $n \log n$.
+    en: It always does the same, $n \log n$.
+- texto:
+    es: La rápida, con el último como pivote
+    en: Quicksort, with the last one as pivot
+  porque:
+    es: Es casi su peor caso.
+    en: It is almost its worst case.
+- texto:
+    es: La inserción
+    en: Insertion sort
+  correcta: true
+  porque:
+    es: 'Casi no mueve nada: es casi lineal.'
+    en: 'It hardly moves anything: it is almost linear.'
+- texto:
+    es: La selección
+    en: Selection sort
+  porque:
+    es: Siempre es cuadrática.
+    en: It is always quadratic.
+pistas:
+- es: ¿Cuál aprovecha que ya esté ordenado?
+  en: Which one takes advantage of it being sorted already?
+explicacion:
+  es: El mejor método depende de cómo son los datos, no solo de cuántos.
+  en: The best method depends on what the items are like, not only on how many.

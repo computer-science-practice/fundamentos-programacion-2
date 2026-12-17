@@ -1,0 +1,49 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- particion
+enunciado:
+  es: Escribe la función `separar`, que deja delante los menores que `x` y detrás los demás, en cualquier
+    orden, y devuelve cuántos son menores. `main` comprueba si está bien.
+  en: Write the function `separate`, which leaves those smaller than `x` in front and the rest behind,
+    in any order, and returns how many are smaller. `main` checks whether it is right.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid intercambiar(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b =\
+    \ aux;\n}\n\n/* Post: v[0..p - 1] < x, v[p..n - 1] >= x, devuelve p */\nint separar(int v[], int n,\
+    \ int x) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  int v[20];\n  int i, n, x, p, bien = 1;\n\
+    \  scanf(\"%d %d\", &n, &x);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  p = separar(v,\
+    \ n, x);\n  for (i = 0; i < n; i++) {\n    if ((i < p) != (v[i] < x)) {\n      bien = 0;\n    }\n\
+    \  }\n  printf(\"%d %d\\n\", p, bien);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b = aux;\n}\n\
+    \n/* Post: v[0..p - 1] < x, v[p..n - 1] >= x, returns p */\nint separate(int v[], int n, int x) {\n\
+    \  /* write here */\n}\n\nint main(void) {\n  int v[20];\n  int i, n, x, p, ok = 1;\n  scanf(\"%d\
+    \ %d\", &n, &x);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  p = separate(v, n,\
+    \ x);\n  for (i = 0; i < n; i++) {\n    if ((i < p) != (v[i] < x)) {\n      ok = 0;\n    }\n  }\n\
+    \  printf(\"%d %d\\n\", p, ok);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nvoid intercambiar(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b =\
+    \ aux;\n}\n\n/* Post: v[0..p - 1] < x, v[p..n - 1] >= x, devuelve p */\nint separar(int v[], int n,\
+    \ int x) {\n  int i, p = 0;\n  for (i = 0; i < n; i++) {\n    if (v[i] < x) {\n      intercambiar(&v[i],\
+    \ &v[p]);\n      p++;\n    }\n  }\n  return p;\n}\n\nint main(void) {\n  int v[20];\n  int i, n, x,\
+    \ p, bien = 1;\n  scanf(\"%d %d\", &n, &x);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n\
+    \  }\n  p = separar(v, n, x);\n  for (i = 0; i < n; i++) {\n    if ((i < p) != (v[i] < x)) {\n   \
+    \   bien = 0;\n    }\n  }\n  printf(\"%d %d\\n\", p, bien);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b = aux;\n}\n\
+    \n/* Post: v[0..p - 1] < x, v[p..n - 1] >= x, returns p */\nint separate(int v[], int n, int x) {\n\
+    \  int i, p = 0;\n  for (i = 0; i < n; i++) {\n    if (v[i] < x) {\n      swap(&v[i], &v[p]);\n  \
+    \    p++;\n    }\n  }\n  return p;\n}\n\nint main(void) {\n  int v[20];\n  int i, n, x, p, ok = 1;\n\
+    \  scanf(\"%d %d\", &n, &x);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  p = separate(v,\
+    \ n, x);\n  for (i = 0; i < n; i++) {\n    if ((i < p) != (v[i] < x)) {\n      ok = 0;\n    }\n  }\n\
+    \  printf(\"%d %d\\n\", p, ok);\n  return 0;\n}\n"
+casos:
+- 6 5 7 2 9 1 5 4
+- 3 0 1 2 3
+- 3 9 1 2 3
+- 0 4
+pistas:
+- es: Lleva la cuenta de dónde empiezan los que no son menores.
+  en: Keep track of where those that are not smaller start.
+explicacion:
+  es: 'Es la partición con `x` de pivote, sin que `x` esté en el vector. Basta un recorrido: $O(n)$.'
+  en: 'It is the partition with `x` as pivot, without `x` being in the array. One pass is enough: $O(n)$.'

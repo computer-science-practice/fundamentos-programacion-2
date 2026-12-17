@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- ordenacion-por-conteo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {4, 1, 4, 4, 0};\n  int veces[6] = {0};\n\
+    \  int i, x, c = 0;\n  for (i = 0; i < 5; i++) {\n    veces[v[i]]++;\n  }\n  for (x = 0; x < 6; x++)\
+    \ {\n    for (i = 0; i < veces[x]; i++) {\n      printf(\"%d \", x);\n      c++;\n    }\n  }\n  printf(\"\
+    %d\\n\", c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int v[5] = {4, 1, 4, 4, 0};\n  int times[6] = {0};\n\
+    \  int i, x, c = 0;\n  for (i = 0; i < 5; i++) {\n    times[v[i]]++;\n  }\n  for (x = 0; x < 6; x++)\
+    \ {\n    for (i = 0; i < times[x]; i++) {\n      printf(\"%d \", x);\n      c++;\n    }\n  }\n  printf(\"\
+    %d\\n\", c);\n  return 0;\n}\n"
+pistas:
+- es: El bucle de dentro da tantas vueltas como veces está el valor.
+  en: The inner loop goes round as many times as the value appears.
+explicacion:
+  es: 'Los cinco datos ordenados y, después, las vueltas de dentro: 5 en total, una por dato.'
+  en: 'The five items sorted and then the inner iterations: 5 altogether, one per item.'

@@ -1,0 +1,49 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- divide-y-venceras
+- ordenacion-por-mezcla
+enunciado:
+  es: Completa el programa para que ordene el vector por mezcla.
+  en: Complete the program so that it sorts the array with merge sort.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid mezclar(int v[], int ini, int m, int fin) {\n  int aux[50];\n  int i\
+    \ = ini, j = m + 1, k;\n  for (k = 0; k <= fin - ini; k++) {\n    if (j > fin || (i <= m && v[i] <=\
+    \ v[j])) {\n      aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n   \
+    \ }\n  }\n  for (k = 0; k <= fin - ini; k++) {\n    v[ini + k] = aux[k];\n  }\n}\n\nvoid ordenar(int\
+    \ v[], int ini, int fin) {\n  int m;\n  if (____) {\n    m = (ini + fin) / 2;\n    ____;\n    ____;\n\
+    \    mezclar(v, ini, m, fin);\n  }\n}\n\nvoid ver(const int v[], int n) {\n  int i;\n  for (i = 0;\
+    \ i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n}\n\nint main(void) {\n \
+    \ int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n\
+    \  }\n  ordenar(v, 0, n - 1);\n  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid merge(int v[], int start, int m, int end) {\n  int aux[50];\n  int i\
+    \ = start, j = m + 1, k;\n  for (k = 0; k <= end - start; k++) {\n    if (j > end || (i <= m && v[i]\
+    \ <= v[j])) {\n      aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = v[j];\n      j++;\n\
+    \    }\n  }\n  for (k = 0; k <= end - start; k++) {\n    v[start + k] = aux[k];\n  }\n}\n\nvoid sort(int\
+    \ v[], int start, int end) {\n  int m;\n  if (____) {\n    m = (start + end) / 2;\n    ____;\n   \
+    \ ____;\n    merge(v, start, m, end);\n  }\n}\n\nvoid show(const int v[], int n) {\n  int i;\n  for\
+    \ (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n}\n\nint main(void)\
+    \ {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\"\
+    , &v[i]);\n  }\n  sort(v, 0, n - 1);\n  show(v, n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - ini < fin
+  - ordenar(v, ini, m)
+  - ordenar(v, m + 1, fin)
+  en:
+  - start < end
+  - sort(v, start, m)
+  - sort(v, m + 1, end)
+casos:
+- 6 5 2 9 1 5 7
+- 1 4
+- '0'
+- 5 5 4 3 2 1
+- 4 1 2 3 4
+pistas:
+- es: Para poder mezclar, las dos mitades tienen que estar ya ordenadas.
+  en: To be able to merge, the two halves have to be sorted already.
+explicacion:
+  es: Dividir, resolver cada mitad y combinar. Con un dato o ninguno no hay nada que hacer.
+  en: Divide, solve each half and combine. With one item or none there is nothing to do.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- divide-y-venceras
+enunciado:
+  es: ¿Cuáles son los tres pasos de divide y vencerás?
+  en: What are the three steps of divide and conquer?
+opciones:
+- texto:
+    es: Leer, calcular y escribir
+    en: Read, calculate and write
+  porque:
+    es: Eso vale para casi cualquier programa.
+    en: That goes for almost any program.
+- texto:
+    es: Dividir, repetir y contar
+    en: Divide, repeat and count
+  porque:
+    es: Falta juntar las soluciones.
+    en: Joining the solutions is missing.
+- texto:
+    es: Dividir, resolver cada trozo y combinar
+    en: Divide, solve each part and combine
+  correcta: true
+  porque:
+    es: Los trozos se resuelven con la misma función.
+    en: The parts are solved with the same function.
+- texto:
+    es: Ordenar, buscar y comparar
+    en: Sort, search and compare
+  porque:
+    es: Son tareas, no los pasos del método.
+    en: They are tasks, not the steps of the method.
+pistas:
+- es: ¿Qué se hace con las soluciones de los trozos?
+  en: What is done with the solutions of the parts?
+explicacion:
+  es: La mezcla trabaja sobre todo al combinar; la rápida, al dividir.
+  en: Merge sort works mostly when combining; quicksort, when dividing.

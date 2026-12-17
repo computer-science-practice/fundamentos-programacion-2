@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- elegir-el-pivote
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint mediano(int a, int b, int c) {\n  if ((a <= b && b <= c) || (c <= b &&\
+    \ b <= a)) {\n    return b;\n  }\n  if ((b <= a && a <= c) || (c <= a && a <= b)) {\n    return a;\n\
+    \  }\n  return c;\n}\n\nint main(void) {\n  int v[7] = {9, 4, 1, 6, 8, 2, 3};\n  printf(\"%d \", mediano(v[0],\
+    \ v[3], v[6]));\n  printf(\"%d \", mediano(v[0], v[1], v[2]));\n  printf(\"%d\\n\", mediano(5, 5,\
+    \ 1));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint median(int a, int b, int c) {\n  if ((a <= b && b <= c) || (c <= b &&\
+    \ b <= a)) {\n    return b;\n  }\n  if ((b <= a && a <= c) || (c <= a && a <= b)) {\n    return a;\n\
+    \  }\n  return c;\n}\n\nint main(void) {\n  int v[7] = {9, 4, 1, 6, 8, 2, 3};\n  printf(\"%d \", median(v[0],\
+    \ v[3], v[6]));\n  printf(\"%d \", median(v[0], v[1], v[2]));\n  printf(\"%d\\n\", median(5, 5, 1));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Ni el mayor ni el menor de los tres.
+  en: Neither the largest nor the smallest of the three.
+explicacion:
+  es: De 9, 6 y 3, el 6. De 9, 4 y 1, el 4. Con dos iguales, el repetido.
+  en: Of 9, 6 and 3, 6. Of 9, 4 and 1, 4. With two equal ones, the repeated one.

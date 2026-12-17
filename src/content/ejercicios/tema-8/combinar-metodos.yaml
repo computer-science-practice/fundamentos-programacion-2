@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-como-ordenar
+enunciado:
+  es: ¿Por qué muchos programas usan la rápida y, en los trozos de 10 o 20 datos, la inserción?
+  en: Why do many programs use quicksort and, for parts of 10 or 20 items, insertion sort?
+opciones:
+- texto:
+    es: Porque la inserción es $O(n \log n)$
+    en: Because insertion sort is $O(n \log n)$
+  porque:
+    es: Es cuadrática, pero con 10 datos da igual.
+    en: It is quadratic, but with 10 items it does not matter.
+- texto:
+    es: Porque con pocos datos la simple da menos pasos
+    en: Because with few items the simple one takes fewer steps
+  correcta: true
+  porque:
+    es: El orden solo manda cuando hay muchos.
+    en: The order only decides when there are many.
+- texto:
+    es: Porque la rápida falla con trozos pequeños
+    en: Because quicksort fails with small parts
+  porque:
+    es: Funciona igual de bien.
+    en: It works just as well.
+- texto:
+    es: Para que el resultado sea estable
+    en: So that the result is stable
+  porque:
+    es: La rápida ya lo ha estropeado.
+    en: Quicksort has already spoilt it.
+pistas:
+- es: Compara $n^2$ y $100n$ con 10 datos.
+  en: Compare $n^2$ and $100n$ with 10 items.
+explicacion:
+  es: 'Además se ahorran muchas llamadas: la mayoría son de trozos pequeños.'
+  en: 'It also saves many calls: most of them are for small parts.'

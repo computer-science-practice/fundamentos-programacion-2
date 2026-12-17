@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- divide-y-venceras
+enunciado:
+  es: Un método cuesta $n^2$ pasos. Si se parten los datos en dos mitades y se usa en cada una, ¿cuánto
+    cuestan las dos juntas?
+  en: A method costs $n^2$ steps. If the items are split into two halves and it is used on each, how much
+    do both cost together?
+opciones:
+- texto:
+    es: 'El doble: $2n^2$'
+    en: 'Twice: $2n^2$'
+  porque:
+    es: Los trozos son más pequeños.
+    en: The parts are smaller.
+- texto:
+    es: 'La mitad: $n^2/2$'
+    en: 'Half: $n^2/2$'
+  correcta: true
+  porque:
+    es: Cada mitad cuesta la cuarta parte.
+    en: Each half costs a quarter.
+- texto:
+    es: 'Lo mismo: $n^2$'
+    en: 'The same: $n^2$'
+  porque:
+    es: Cada mitad cuesta menos de la mitad.
+    en: Each half costs less than half.
+- texto:
+    es: 'La cuarta parte: $n^2/4$'
+    en: 'A quarter: $n^2/4$'
+  porque:
+    es: Eso es una sola mitad.
+    en: That is a single half.
+pistas:
+- es: Prueba con $n = 10$.
+  en: Try with $n = 10$.
+explicacion:
+  es: 100 pasos contra 25 + 25. Falta añadir lo que cueste combinar.
+  en: 100 steps against 25 + 25. What combining costs has to be added.

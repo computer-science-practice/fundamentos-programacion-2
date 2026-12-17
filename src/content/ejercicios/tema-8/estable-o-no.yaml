@@ -1,0 +1,30 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- ordenacion-por-mezcla
+- elegir-como-ordenar
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\ntypedef struct {\n  int nota;\n  char quien;\n} tAlumno;\n\nvoid mezclar(const\
+    \ tAlumno a[], const tAlumno b[], int n) {\n  int i = 0, j = 0;\n  while (i < n || j < n) {\n    if\
+    \ (j == n || (i < n && a[i].nota <= b[j].nota)) {\n      printf(\"%c\", a[i].quien);\n      i++;\n\
+    \    } else {\n      printf(\"%c\", b[j].quien);\n      j++;\n    }\n  }\n  printf(\"\\n\");\n}\n\n\
+    int main(void) {\n  tAlumno a[3] = {{4, 'A'}, {6, 'B'}, {9, 'C'}};\n  tAlumno b[3] = {{4, 'D'}, {6,\
+    \ 'E'}, {7, 'F'}};\n  mezclar(a, b, 3);\n  mezclar(b, a, 3);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\ntypedef struct {\n  int mark;\n  char who;\n} tStudent;\n\nvoid merge(const\
+    \ tStudent a[], const tStudent b[], int n) {\n  int i = 0, j = 0;\n  while (i < n || j < n) {\n  \
+    \  if (j == n || (i < n && a[i].mark <= b[j].mark)) {\n      printf(\"%c\", a[i].who);\n      i++;\n\
+    \    } else {\n      printf(\"%c\", b[j].who);\n      j++;\n    }\n  }\n  printf(\"\\n\");\n}\n\n\
+    int main(void) {\n  tStudent a[3] = {{4, 'A'}, {6, 'B'}, {9, 'C'}};\n  tStudent b[3] = {{4, 'D'},\
+    \ {6, 'E'}, {7, 'F'}};\n  merge(a, b, 3);\n  merge(b, a, 3);\n  return 0;\n}\n"
+pistas:
+- es: Cuando hay empate, ¿quién pasa primero?
+  en: When there is a tie, who goes first?
+explicacion:
+  es: 'Por el `<=`, en los empates va antes el del primer trozo: A antes que D y B antes que E. Al cambiar
+    los trozos, al revés.'
+  en: 'Because of the `<=`, in ties the one from the first part goes first: A before D and B before E.
+    On swapping the parts, the other way round.'

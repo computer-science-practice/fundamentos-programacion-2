@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenacion-rapida
+- elegir-el-pivote
+enunciado:
+  es: ¿Cuándo es $O(n^2)$ la ordenación rápida con el último como pivote?
+  en: When is quicksort with the last item as pivot $O(n^2)$?
+opciones:
+- texto:
+    es: Cuando el vector ya está ordenado
+    en: When the array is already sorted
+  correcta: true
+  porque:
+    es: Un lado queda siempre vacío.
+    en: One side is always empty.
+- texto:
+    es: Cuando el número de datos es impar
+    en: When the number of items is odd
+  porque:
+    es: No influye.
+    en: It makes no difference.
+- texto:
+    es: Cuando los datos están muy desordenados
+    en: When the items are very mixed up
+  porque:
+    es: Entonces suele ir bien.
+    en: Then it usually goes well.
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Su peor caso existe.
+    en: Its worst case exists.
+pistas:
+- es: ¿Cómo quedan los lados si el pivote es el mayor?
+  en: What are the sides like if the pivot is the largest?
+explicacion:
+  es: $T(n) = T(n - 1) + n$. Se arregla eligiendo mejor el pivote.
+  en: $T(n) = T(n - 1) + n$. It is fixed by choosing the pivot better.

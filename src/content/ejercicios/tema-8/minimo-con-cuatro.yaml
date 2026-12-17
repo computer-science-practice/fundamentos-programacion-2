@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limite-de-comparar
+enunciado:
+  es: ¿Cuántas comparaciones hacen falta, como mínimo en el peor caso, para ordenar 4 datos?
+  en: How many comparisons are needed, at least in the worst case, to sort 4 items?
+opciones:
+- texto:
+    es: Veinticuatro
+    en: Twenty-four
+  porque:
+    es: Es el número de órdenes, no de preguntas.
+    en: That is the number of orders, not of questions.
+- texto:
+    es: Cinco
+    en: Five
+  correcta: true
+  porque:
+    es: Hay 24 órdenes, y con 4 comparaciones solo se distinguen 16.
+    en: There are 24 orders, and 4 comparisons only tell 16 apart.
+- texto:
+    es: Tres
+    en: Three
+  porque:
+    es: Bastan para 3 datos, no para 4.
+    en: They are enough for 3 items, not for 4.
+- texto:
+    es: Cuatro
+    en: Four
+  porque:
+    es: $2^4 = 16$, menos que 24.
+    en: $2^4 = 16$, fewer than 24.
+pistas:
+- es: ¿Cuántos órdenes hay? ¿Cuántos casos distinguen $k$ comparaciones?
+  en: How many orders are there? How many cases do $k$ comparisons tell apart?
+explicacion:
+  es: $2^5 = 32$, que ya llega a 24.
+  en: $2^5 = 32$, which does reach 24.

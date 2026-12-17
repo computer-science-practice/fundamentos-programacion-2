@@ -24,3 +24,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 
 6. [How long a program takes](tema-6/) · [exam](tema-6/examen/)
 7. [The cost of recursion](tema-7/) · [exam](tema-7/examen/)
+8. [Faster sorting](tema-8/) · [exam](tema-8/examen/)

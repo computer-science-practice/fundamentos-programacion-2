@@ -1,0 +1,48 @@
+tipo: completar
+dificultad: media
+conceptos:
+- particion
+enunciado:
+  es: Completa el programa para que ordene el vector con la ordenación rápida.
+  en: Complete the program so that it sorts the array with quicksort.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid intercambiar(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b =\
+    \ aux;\n}\n\nint partir(int v[], int ini, int fin) {\n  int pivote = v[fin];\n  int p = ini, i;\n\
+    \  for (i = ini; i < fin; i++) {\n    if (____) {\n      intercambiar(&v[i], &v[p]);\n      ____;\n\
+    \    }\n  }\n  ____;\n  return p;\n}\n\nvoid ordenar(int v[], int ini, int fin) {\n  int p;\n  if\
+    \ (ini < fin) {\n    p = partir(v, ini, fin);\n    ordenar(v, ini, p - 1);\n    ordenar(v, p + 1,\
+    \ fin);\n  }\n}\n\nvoid ver(const int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %d \", v[i]);\n  }\n  printf(\"fin\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 0, n - 1);\n\
+    \  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b = aux;\n}\n\
+    \nint partition(int v[], int start, int end) {\n  int pivot = v[end];\n  int p = start, i;\n  for\
+    \ (i = start; i < end; i++) {\n    if (____) {\n      swap(&v[i], &v[p]);\n      ____;\n    }\n  }\n\
+    \  ____;\n  return p;\n}\n\nvoid sort(int v[], int start, int end) {\n  int p;\n  if (start < end)\
+    \ {\n    p = partition(v, start, end);\n    sort(v, start, p - 1);\n    sort(v, p + 1, end);\n  }\n\
+    }\n\nvoid show(const int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \"\
+    , v[i]);\n  }\n  printf(\"end\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 0, n - 1);\n  show(v,\
+    \ n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - v[i] < pivote
+  - p++
+  - intercambiar(&v[p], &v[fin])
+  en:
+  - v[i] < pivot
+  - p++
+  - swap(&v[p], &v[end])
+casos:
+- 6 5 2 9 1 5 7
+- 1 4
+- '0'
+- 5 5 4 3 2 1
+- 4 1 2 3 4
+pistas:
+- es: '`p` marca dónde empiezan los que no son menores.'
+  en: '`p` marks where those that are not smaller start.'
+explicacion:
+  es: Cada menor se cambia con el primero de los otros, y al final el pivote ocupa la casilla `p`.
+  en: Each smaller one is swapped with the first of the others, and at the end the pivot takes box `p`.

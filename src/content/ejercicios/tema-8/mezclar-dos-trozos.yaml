@@ -1,0 +1,48 @@
+tipo: completar
+dificultad: media
+conceptos:
+- ordenacion-por-mezcla
+enunciado:
+  es: Completa el programa para que ordene el vector por mezcla.
+  en: Complete the program so that it sorts the array with merge sort.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid mezclar(int v[], int ini, int m, int fin) {\n  int aux[50];\n  int i\
+    \ = ini, j = m + 1, k;\n  for (k = 0; k <= fin - ini; k++) {\n    if (j > fin || (____)) {\n     \
+    \ aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = ____;\n      ____;\n    }\n  }\n  for (k\
+    \ = 0; k <= fin - ini; k++) {\n    v[ini + k] = aux[k];\n  }\n}\n\nvoid ordenar(int v[], int ini,\
+    \ int fin) {\n  int m;\n  if (ini < fin) {\n    m = (ini + fin) / 2;\n    ordenar(v, ini, m);\n  \
+    \  ordenar(v, m + 1, fin);\n    mezclar(v, ini, m, fin);\n  }\n}\n\nvoid ver(const int v[], int n)\
+    \ {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n\
+    }\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++)\
+    \ {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, 0, n - 1);\n  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid merge(int v[], int start, int m, int end) {\n  int aux[50];\n  int i\
+    \ = start, j = m + 1, k;\n  for (k = 0; k <= end - start; k++) {\n    if (j > end || (____)) {\n \
+    \     aux[k] = v[i];\n      i++;\n    } else {\n      aux[k] = ____;\n      ____;\n    }\n  }\n  for\
+    \ (k = 0; k <= end - start; k++) {\n    v[start + k] = aux[k];\n  }\n}\n\nvoid sort(int v[], int start,\
+    \ int end) {\n  int m;\n  if (start < end) {\n    m = (start + end) / 2;\n    sort(v, start, m);\n\
+    \    sort(v, m + 1, end);\n    merge(v, start, m, end);\n  }\n}\n\nvoid show(const int v[], int n)\
+    \ {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n\
+    }\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++)\
+    \ {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, 0, n - 1);\n  show(v, n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - i <= m && v[i] <= v[j]
+  - v[j]
+  - j++
+  en:
+  - i <= m && v[i] <= v[j]
+  - v[j]
+  - j++
+casos:
+- 6 5 2 9 1 5 7
+- 1 4
+- '0'
+- 5 5 4 3 2 1
+- 4 1 2 3 4
+pistas:
+- es: Se coge del primero si le queda alguno y su dato no es mayor.
+  en: You take from the first if it has any left and its item is not larger.
+explicacion:
+  es: Con `<=`, en los empates va antes el del primer trozo, y la ordenación es estable.
+  en: With `<=`, in ties the one from the first part goes first, and the sort is stable.

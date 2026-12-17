@@ -1,0 +1,41 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- elegir-el-pivote
+enunciado:
+  es: Completa el programa para que ordene un vector ya ordenado sin pasarse del límite de pasos.
+  en: Complete the program so that it sorts an already sorted array without going over the step limit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid intercambiar(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b =\
+    \ aux;\n}\n\nint partir(int v[], int ini, int fin) {\n  int pivote = v[fin];\n  int p = ini, i;\n\
+    \  for (i = ini; i < fin; i++) {\n    if (v[i] < pivote) {\n      intercambiar(&v[i], &v[p]);\n  \
+    \    p++;\n    }\n  }\n  intercambiar(&v[p], &v[fin]);\n  return p;\n}\n\nvoid ordenar(int v[], int\
+    \ ini, int fin) {\n  int p;\n  if (ini < fin) {\n    ____;\n    p = partir(v, ini, fin);\n    ordenar(v,\
+    \ ini, p - 1);\n    ordenar(v, p + 1, fin);\n  }\n}\n\nint main(void) {\n  int v[2000];\n  int i,\
+    \ n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    v[i] = i;\n  }\n  ordenar(v, 0, n - 1);\n\
+    \  printf(\"%d\\n\", v[n / 2]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b = aux;\n}\n\
+    \nint partition(int v[], int start, int end) {\n  int pivot = v[end];\n  int p = start, i;\n  for\
+    \ (i = start; i < end; i++) {\n    if (v[i] < pivot) {\n      swap(&v[i], &v[p]);\n      p++;\n  \
+    \  }\n  }\n  swap(&v[p], &v[end]);\n  return p;\n}\n\nvoid sort(int v[], int start, int end) {\n \
+    \ int p;\n  if (start < end) {\n    ____;\n    p = partition(v, start, end);\n    sort(v, start, p\
+    \ - 1);\n    sort(v, p + 1, end);\n  }\n}\n\nint main(void) {\n  int v[2000];\n  int i, n;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    v[i] = i;\n  }\n  sort(v, 0, n - 1);\n  printf(\"%d\\\
+    n\", v[n / 2]);\n  return 0;\n}\n"
+huecos:
+  es:
+  - intercambiar(&v[(ini + fin) / 2], &v[fin])
+  en:
+  - swap(&v[(start + end) / 2], &v[end])
+casos:
+- '600'
+- '5'
+pistas:
+- es: La partición usa el último. ¿Cómo se consigue que el último sea uno mejor?
+  en: The partition uses the last one. How can the last one be made a better one?
+explicacion:
+  es: Se lleva el del centro al final antes de partir. Con el vector ya ordenado, cada partición queda
+    por la mitad.
+  en: The middle one is taken to the end before partitioning. With the array already sorted, each partition
+    splits in half.

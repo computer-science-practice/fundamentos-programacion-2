@@ -1,0 +1,48 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- ordenacion-por-mezcla
+enunciado:
+  es: Escribe la función `mezclar`, que junta en `r`, en orden, los datos de `a` y de `b`, que ya están
+    ordenados. Cualquiera de los dos puede estar vacío.
+  en: Write the function `merge`, which joins in `r`, in order, the items of `a` and `b`, which are already
+    sorted. Either of them may be empty.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid ver(const int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n\
+    \    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n}\n\n/* Pre: a[0..n - 1], b[0..m - 1] */\n\
+    void mezclar(const int a[], int n, const int b[], int m, int r[]) {\n  /* escribe aquí */\n}\n\nint\
+    \ main(void) {\n  int a[4] = {1, 4, 6, 9};\n  int b[4] = {2, 4, 5, 20};\n  int r[8];\n  int n, m;\n\
+    \  scanf(\"%d %d\", &n, &m);\n  mezclar(a, n, b, m, r);\n  ver(r, n + m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid show(const int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n\
+    \    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n}\n\n/* Pre: a[0..n - 1], b[0..m - 1] */\n\
+    void merge(const int a[], int n, const int b[], int m, int r[]) {\n  /* write here */\n}\n\nint main(void)\
+    \ {\n  int a[4] = {1, 4, 6, 9};\n  int b[4] = {2, 4, 5, 20};\n  int r[8];\n  int n, m;\n  scanf(\"\
+    %d %d\", &n, &m);\n  merge(a, n, b, m, r);\n  show(r, n + m);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nvoid ver(const int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n\
+    \    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n}\n\n/* Pre: a[0..n - 1], b[0..m - 1] */\n\
+    void mezclar(const int a[], int n, const int b[], int m, int r[]) {\n  int i = 0, j = 0, k;\n  for\
+    \ (k = 0; k < n + m; k++) {\n    if (j == m || (i < n && a[i] <= b[j])) {\n      r[k] = a[i];\n  \
+    \    i++;\n    } else {\n      r[k] = b[j];\n      j++;\n    }\n  }\n}\n\nint main(void) {\n  int\
+    \ a[4] = {1, 4, 6, 9};\n  int b[4] = {2, 4, 5, 20};\n  int r[8];\n  int n, m;\n  scanf(\"%d %d\",\
+    \ &n, &m);\n  mezclar(a, n, b, m, r);\n  ver(r, n + m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid show(const int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n\
+    \    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n}\n\n/* Pre: a[0..n - 1], b[0..m - 1] */\n\
+    void merge(const int a[], int n, const int b[], int m, int r[]) {\n  int i = 0, j = 0, k;\n  for (k\
+    \ = 0; k < n + m; k++) {\n    if (j == m || (i < n && a[i] <= b[j])) {\n      r[k] = a[i];\n     \
+    \ i++;\n    } else {\n      r[k] = b[j];\n      j++;\n    }\n  }\n}\n\nint main(void) {\n  int a[4]\
+    \ = {1, 4, 6, 9};\n  int b[4] = {2, 4, 5, 20};\n  int r[8];\n  int n, m;\n  scanf(\"%d %d\", &n, &m);\n\
+    \  merge(a, n, b, m, r);\n  show(r, n + m);\n  return 0;\n}\n"
+casos:
+- 4 4
+- 0 3
+- 2 0
+- 1 4
+- 0 0
+pistas:
+- es: ¿Qué pasa cuando uno de los dos se acaba?
+  en: What happens when one of the two runs out?
+explicacion:
+  es: Se coge el menor de los dos primeros y, cuando uno se acaba, lo que queda del otro.
+  en: You take the smaller of the first two and, when one runs out, what is left of the other.

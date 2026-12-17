@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-ordenar
+enunciado:
+  es: Hay que ordenar 200 000 alumnos por nota, y los que empatan tienen que seguir en orden alfabético,
+    como están. ¿Qué método conviene?
+  en: 200,000 students have to be sorted by mark, and those who tie must stay in alphabetical order, as
+    they are. Which method is suitable?
+opciones:
+- texto:
+    es: La selección
+    en: Selection sort
+  porque:
+    es: Ni estable ni rápida.
+    en: Neither stable nor fast.
+- texto:
+    es: La ordenación rápida
+    en: Quicksort
+  porque:
+    es: No es estable.
+    en: It is not stable.
+- texto:
+    es: La inserción
+    en: Insertion sort
+  porque:
+    es: Es estable, pero con tantos datos tarda demasiado.
+    en: It is stable, but with so many items it takes too long.
+- texto:
+    es: La ordenación por mezcla
+    en: Merge sort
+  correcta: true
+  porque:
+    es: Es estable y rápida con muchos datos.
+    en: It is stable and fast with a lot of data.
+pistas:
+- es: ¿Qué quiere decir que un método es estable?
+  en: What does it mean for a method to be stable?
+explicacion:
+  es: 'Estable: los empates quedan en el orden en que estaban.'
+  en: 'Stable: ties stay in the order they were in.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-el-pivote
+- particion
+enunciado:
+  es: Un vector tiene 10 000 datos, todos iguales. La partición manda a la izquierda solo los menores
+    que el pivote. ¿Cómo va la rápida, eligiendo el del centro?
+  en: An array has 10,000 items, all equal. The partition sends to the left only those smaller than the
+    pivot. How does quicksort do, choosing the middle one?
+opciones:
+- texto:
+    es: 'Mal: un lado queda siempre vacío'
+    en: 'Badly: one side is always empty'
+  correcta: true
+  porque:
+    es: Ninguno es menor, así que es $O(n^2)$.
+    en: None is smaller, so it is $O(n^2)$.
+- texto:
+    es: No acaba nunca
+    en: It never ends
+  porque:
+    es: 'El pivote sale en cada llamada: acaba, pero tarde.'
+    en: 'The pivot is taken out in each call: it ends, but late.'
+- texto:
+    es: 'Muy bien: ya está ordenado y no hace nada'
+    en: 'Very well: it is already sorted and it does nothing'
+  porque:
+    es: Hace todas las particiones.
+    en: It does all the partitions.
+- texto:
+    es: 'Bien: el del centro parte siempre por la mitad'
+    en: 'Well: the middle one always splits in half'
+  porque:
+    es: Eso, si los datos son distintos.
+    en: That is if the items are different.
+pistas:
+- es: ¿Cuántos datos son menores que el pivote?
+  en: How many items are smaller than the pivot?
+explicacion:
+  es: 'Elegir bien el pivote no arregla los repetidos: hay que cambiar la partición.'
+  en: 'Choosing the pivot well does not fix repeats: the partition has to be changed.'

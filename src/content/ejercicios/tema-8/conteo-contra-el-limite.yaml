@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limite-de-comparar
+- ordenacion-por-conteo
+enunciado:
+  es: La ordenación por conteo es $O(n + k)$, menos que $n \log n$. ¿Contradice el límite?
+  en: Counting sort is $O(n + k)$, less than $n \log n$. Does it contradict the limit?
+opciones:
+- texto:
+    es: 'No: solo funciona con pocos datos'
+    en: 'No: it only works with few items'
+  porque:
+    es: Funciona con millones.
+    en: It works with millions.
+- texto:
+    es: 'No: el límite es para los que comparan'
+    en: 'No: the limit is for those that compare'
+  correcta: true
+  porque:
+    es: El conteo no compara datos entre sí.
+    en: Counting sort does not compare items with each other.
+- texto:
+    es: 'No: en realidad también es $O(n \log n)$'
+    en: 'No: it is actually $O(n \log n)$ too'
+  porque:
+    es: Con $k$ fijo es lineal.
+    en: With $k$ fixed it is linear.
+- texto:
+    es: 'Sí: por eso el límite es falso'
+    en: 'Yes: that is why the limit is false'
+  porque:
+    es: El límite está demostrado, pero habla de otra cosa.
+    en: The limit has been proved, but it is about something else.
+pistas:
+- es: ¿Hay algún `<` entre dos datos en el conteo?
+  en: Is there any `<` between two items in counting sort?
+explicacion:
+  es: 'Usa algo más: que los datos son enteros de un intervalo pequeño.'
+  en: 'It uses something more: that the items are integers from a small range.'

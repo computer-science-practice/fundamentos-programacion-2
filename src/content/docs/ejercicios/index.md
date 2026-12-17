@@ -24,3 +24,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 
 6. [Cuánto tarda un programa](tema-6/) · [examen](tema-6/examen/)
 7. [El coste de la recursividad](tema-7/) · [examen](tema-7/examen/)
+8. [Ordenar más rápido](tema-8/) · [examen](tema-8/examen/)

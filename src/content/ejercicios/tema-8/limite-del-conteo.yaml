@@ -1,0 +1,44 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- ordenacion-por-conteo
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que ordene números de 0 a 5.
+  en: This program has a mistake. Find it and fix it so that it sorts numbers from 0 to 5.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\n#define K 6\n\nvoid ordenar(int v[], int n) {\n  int veces[K] = {0};\n  int\
+    \ i, x, p = 0;\n  for (i = 0; i < n; i++) {\n    veces[v[i]]++;\n  }\n  for (x = 1; x < K; x++) {\n\
+    \    for (i = 0; i < veces[x]; i++) {\n      v[p] = x;\n      p++;\n    }\n  }\n}\n\nvoid ver(const\
+    \ int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    fin\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, n);\n  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\n#define K 6\n\nvoid sort(int v[], int n) {\n  int times[K] = {0};\n  int\
+    \ i, x, p = 0;\n  for (i = 0; i < n; i++) {\n    times[v[i]]++;\n  }\n  for (x = 1; x < K; x++) {\n\
+    \    for (i = 0; i < times[x]; i++) {\n      v[p] = x;\n      p++;\n    }\n  }\n}\n\nvoid show(const\
+    \ int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    end\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, n);\n  show(v, n);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\n#define K 6\n\nvoid ordenar(int v[], int n) {\n  int veces[K] = {0};\n  int\
+    \ i, x, p = 0;\n  for (i = 0; i < n; i++) {\n    veces[v[i]]++;\n  }\n  for (x = 0; x < K; x++) {\n\
+    \    for (i = 0; i < veces[x]; i++) {\n      v[p] = x;\n      p++;\n    }\n  }\n}\n\nvoid ver(const\
+    \ int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    fin\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, n);\n  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\n#define K 6\n\nvoid sort(int v[], int n) {\n  int times[K] = {0};\n  int\
+    \ i, x, p = 0;\n  for (i = 0; i < n; i++) {\n    times[v[i]]++;\n  }\n  for (x = 0; x < K; x++) {\n\
+    \    for (i = 0; i < times[x]; i++) {\n      v[p] = x;\n      p++;\n    }\n  }\n}\n\nvoid show(const\
+    \ int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"\
+    end\\n\");\n}\n\nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v, n);\n  show(v, n);\n  return 0;\n}\n"
+casos:
+- 4 3 0 5 2
+- 3 0 0 1
+- 2 5 4
+pistas:
+- es: Prueba con algún 0.
+  en: Try with a 0.
+explicacion:
+  es: Los ceros se cuentan, pero no se escriben, y quedan datos viejos al final.
+  en: The zeros are counted, but not written, and old items are left at the end.

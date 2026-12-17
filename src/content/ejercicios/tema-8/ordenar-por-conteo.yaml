@@ -1,0 +1,41 @@
+tipo: completar
+dificultad: media
+conceptos:
+- ordenacion-por-conteo
+enunciado:
+  es: Completa el programa para que ordene notas de 0 a 10 sin compararlas.
+  en: Complete the program so that it sorts marks from 0 to 10 without comparing them.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid ordenar(int v[], int n) {\n  int veces[____] = {0};\n  int i, x, p =\
+    \ 0;\n  for (i = 0; i < n; i++) {\n    ____++;\n  }\n  for (x = 0; x <= 10; x++) {\n    for (i = 0;\
+    \ i < ____; i++) {\n      v[p] = x;\n      p++;\n    }\n  }\n}\n\nvoid ver(const int v[], int n) {\n\
+    \  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\n\");\n}\n\
+    \nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v, n);\n  ver(v, n);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid sort(int v[], int n) {\n  int times[____] = {0};\n  int i, x, p = 0;\n\
+    \  for (i = 0; i < n; i++) {\n    ____++;\n  }\n  for (x = 0; x <= 10; x++) {\n    for (i = 0; i <\
+    \ ____; i++) {\n      v[p] = x;\n      p++;\n    }\n  }\n}\n\nvoid show(const int v[], int n) {\n\
+    \  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n}\n\
+    \nint main(void) {\n  int v[50];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n\
+    \    scanf(\"%d\", &v[i]);\n  }\n  sort(v, n);\n  show(v, n);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '11'
+  - veces[v[i]]
+  - veces[x]
+  en:
+  - '11'
+  - times[v[i]]
+  - times[x]
+casos:
+- 5 5 10 0 9 5
+- 1 10
+- '0'
+- 4 3 3 3 3
+pistas:
+- es: ¿Cuántos valores distintos hay de 0 a 10?
+  en: How many different values are there from 0 to 10?
+explicacion:
+  es: El propio dato es la casilla de su contador.
+  en: The item itself is the box of its counter.

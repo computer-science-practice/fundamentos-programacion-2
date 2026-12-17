@@ -1,0 +1,30 @@
+tipo: salida
+dificultad: media
+conceptos:
+- particion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid intercambiar(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b =\
+    \ aux;\n}\n\nint partir(int v[], int ini, int fin) {\n  int pivote = v[fin];\n  int p = ini, i;\n\
+    \  for (i = ini; i < fin; i++) {\n    if (v[i] < pivote) {\n      intercambiar(&v[i], &v[p]);\n  \
+    \    p++;\n    }\n  }\n  intercambiar(&v[p], &v[fin]);\n  return p;\n}\n\nvoid ver(const int v[],\
+    \ int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nint main(void) {\n  int v[6] = {4, 9, 2, 7, 1, 5};\n  partir(v, 0, 5);\n  ver(v, 6);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b = aux;\n}\n\
+    \nint partition(int v[], int start, int end) {\n  int pivot = v[end];\n  int p = start, i;\n  for\
+    \ (i = start; i < end; i++) {\n    if (v[i] < pivot) {\n      swap(&v[i], &v[p]);\n      p++;\n  \
+    \  }\n  }\n  swap(&v[p], &v[end]);\n  return p;\n}\n\nvoid show(const int v[], int n) {\n  int i;\n\
+    \  for (i = 0; i < n; i++) {\n    printf(\"%d \", v[i]);\n  }\n  printf(\"end\\n\");\n}\n\nint main(void)\
+    \ {\n  int v[6] = {4, 9, 2, 7, 1, 5};\n  partition(v, 0, 5);\n  show(v, 6);\n  return 0;\n}\n"
+pistas:
+- es: Sigue el vector cada vez que sale uno menor que 5.
+  en: Follow the array each time one smaller than 5 comes up.
+explicacion:
+  es: '4 no se mueve. El 2 se cambia con el 9: 4 2 9 7 1 5. El 1, con el 9: 4 2 1 7 9 5. Al final, el
+    pivote con el 7: 4 2 1 5 9 7.'
+  en: '4 does not move. 2 is swapped with 9: 4 2 9 7 1 5. 1, with 9: 4 2 1 7 9 5. At the end, the pivot
+    with 7: 4 2 1 5 9 7.'

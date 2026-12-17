@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenacion-por-mezcla
+enunciado:
+  es: ¿Qué necesita la ordenación por mezcla, además del vector?
+  en: What does merge sort need, besides the array?
+opciones:
+- texto:
+    es: Solo una variable auxiliar
+    en: Only a helper variable
+  porque:
+    es: Con una no se pueden mezclar dos trozos largos.
+    en: With one you cannot merge two long parts.
+- texto:
+    es: Que los datos no se repitan
+    en: The items not being repeated
+  porque:
+    es: Funciona igual con repetidos.
+    en: It works just the same with repeats.
+- texto:
+    es: Saber cuál es el mayor dato
+    en: To know which is the largest item
+  porque:
+    es: Eso, el conteo.
+    en: That is for counting sort.
+- texto:
+    es: Otro vector de apoyo, de tamaño parecido
+    en: Another helper array, of a similar size
+  correcta: true
+  porque:
+    es: $O(n)$ de memoria de más.
+    en: $O(n)$ extra memory.
+pistas:
+- es: ¿Dónde se van dejando los datos al mezclar?
+  en: Where are the items put while merging?
+explicacion:
+  es: A cambio, es estable y nunca tarda más de $O(n \log n)$.
+  en: In exchange, it is stable and never takes more than $O(n \log n)$.

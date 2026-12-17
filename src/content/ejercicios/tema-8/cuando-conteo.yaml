@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenacion-por-conteo
+enunciado:
+  es: ¿Cuál de estos datos se ordena bien por conteo?
+  en: Which of these data are suited to counting sort?
+opciones:
+- texto:
+    es: Mil medidas con decimales
+    en: A thousand measurements with decimals
+  porque:
+    es: Tienen que ser enteros.
+    en: They have to be integers.
+- texto:
+    es: Un millón de edades
+    en: A million ages
+  correcta: true
+  porque:
+    es: Hay poco más de cien valores posibles.
+    en: There are little more than a hundred possible values.
+- texto:
+    es: Cien números de teléfono
+    en: A hundred phone numbers
+  porque:
+    es: Harían falta cientos de millones de contadores.
+    en: Hundreds of millions of counters would be needed.
+- texto:
+    es: Mil nombres de personas
+    en: A thousand people's names
+  porque:
+    es: No sirven como casilla.
+    en: They cannot be used as a box.
+pistas:
+- es: ¿Cuántos valores distintos puede haber?
+  en: How many different values can there be?
+explicacion:
+  es: Tiene que haber pocos valores posibles comparados con los datos.
+  en: There have to be few possible values compared with the items.

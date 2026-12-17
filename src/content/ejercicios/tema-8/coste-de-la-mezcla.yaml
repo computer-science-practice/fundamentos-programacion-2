@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenacion-por-mezcla
+enunciado:
+  es: ¿Qué pasa con el coste de la mezcla si el vector ya está ordenado?
+  en: What happens to the cost of merge sort if the array is already sorted?
+opciones:
+- texto:
+    es: Baja a $O(1)$
+    en: It goes down to $O(1)$
+  porque:
+    es: Como mínimo hay que mirar los datos.
+    en: At the very least the items have to be looked at.
+- texto:
+    es: Sigue siendo $O(n \log n)$
+    en: It is still $O(n \log n)$
+  correcta: true
+  porque:
+    es: Parte y mezcla igual, sin mirar los datos.
+    en: It splits and merges just the same, without looking at the items.
+- texto:
+    es: Baja a $O(n)$
+    en: It goes down to $O(n)$
+  porque:
+    es: Eso le pasa a la inserción.
+    en: That happens to insertion sort.
+- texto:
+    es: Sube a $O(n^2)$
+    en: It goes up to $O(n^2)$
+  porque:
+    es: Eso, a la rápida con el último de pivote.
+    en: That happens to quicksort with the last one as pivot.
+pistas:
+- es: ¿Depende de los datos cómo se parte?
+  en: Does how it is split depend on the items?
+explicacion:
+  es: No tiene caso malo ni caso bueno.
+  en: It has no bad case and no good case.

@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- particion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid intercambiar(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b =\
+    \ aux;\n}\n\nint partir(int v[], int ini, int fin) {\n  int pivote = v[fin];\n  int p = ini, i;\n\
+    \  for (i = ini; i < fin; i++) {\n    if (v[i] < pivote) {\n      intercambiar(&v[i], &v[p]);\n  \
+    \    p++;\n    }\n  }\n  intercambiar(&v[p], &v[fin]);\n  return p;\n}\n\nint main(void) {\n  int\
+    \ v[6] = {8, 3, 10, 1, 7, 5};\n  int p = partir(v, 0, 5);\n  printf(\"%d %d\\n\", p, v[p]);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int aux = *a;\n  *a = *b;\n  *b = aux;\n}\n\
+    \nint partition(int v[], int start, int end) {\n  int pivot = v[end];\n  int p = start, i;\n  for\
+    \ (i = start; i < end; i++) {\n    if (v[i] < pivot) {\n      swap(&v[i], &v[p]);\n      p++;\n  \
+    \  }\n  }\n  swap(&v[p], &v[end]);\n  return p;\n}\n\nint main(void) {\n  int v[6] = {8, 3, 10, 1,\
+    \ 7, 5};\n  int p = partition(v, 0, 5);\n  printf(\"%d %d\\n\", p, v[p]);\n  return 0;\n}\n"
+pistas:
+- es: Su sitio definitivo depende solo de cuántos hay menores.
+  en: Its final place depends only on how many are smaller.
+explicacion:
+  es: El 3 y el 1 son menores que 5, así que el 5 acaba en la casilla 2.
+  en: 3 and 1 are smaller than 5, so 5 ends up in box 2.

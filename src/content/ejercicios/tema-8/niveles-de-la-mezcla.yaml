@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- ordenacion-por-mezcla
+- divide-y-venceras
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nvoid partes(int ini, int fin) {\n  int m;\n  printf(\"%d-%d \", ini, fin);\n\
+    \  if (ini < fin) {\n    m = (ini + fin) / 2;\n    partes(ini, m);\n    partes(m + 1, fin);\n  }\n\
+    }\n\nint main(void) {\n  partes(0, 3);\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nvoid parts(int start, int end) {\n  int m;\n  printf(\"%d-%d \", start, end);\n\
+    \  if (start < end) {\n    m = (start + end) / 2;\n    parts(start, m);\n    parts(m + 1, end);\n\
+    \  }\n}\n\nint main(void) {\n  parts(0, 3);\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Antes de pasar a la segunda mitad se acaba la primera entera.
+  en: Before going on to the second half the whole first one is finished.
+explicacion:
+  es: 'La mezcla parte siempre igual, sin mirar los datos: por eso no tiene un caso malo.'
+  en: 'Merge sort always splits in the same way, without looking at the items: that is why it has no bad
+    case.'
