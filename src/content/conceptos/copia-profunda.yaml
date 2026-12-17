@@ -7,7 +7,10 @@ ejemplo:
   es: "`b = a;` con dos listas es superficial: hay dos principios, pero los nodos son los mismos."
   en: "`b = a;` with two lists is shallow: there are two starts, but the nodes are the same."
 alias: { es: ["copia superficial", "copia profunda", "duplicar una lista"], en: ["shallow copy", "deep copy", "duplicate a list"] }
-relacionados: [fundamentos-programacion/estructuras-dinamicas, fundamentos-programacion/quien-libera, fundamentos-programacion/dos-punteros-un-dato]
+relacionados:
+  - { id: fundamentos-programacion/estructuras-dinamicas, nombre: { es: "Estructuras en memoria dinámica", en: "Structures in dynamic memory" } }
+  - { id: fundamentos-programacion/quien-libera, nombre: { es: "Quién libera", en: "Who frees" } }
+  - { id: fundamentos-programacion/dos-punteros-un-dato, nombre: { es: "Dos punteros al mismo dato", en: "Two pointers to the same data" } }
 errores:
   - es: "Liberar las dos copias cuando es superficial: los mismos nodos se liberan dos veces."
     en: "Freeing both copies when it is shallow: the same nodes are freed twice."

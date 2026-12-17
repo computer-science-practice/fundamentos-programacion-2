@@ -7,7 +7,9 @@ ejemplo:
   es: "En cada vuelta: `resto = p->sig; p->sig = hecho; hecho = p; p = resto;`"
   en: "On each pass: `rest = p->next; p->next = done; done = p; p = rest;`"
 alias: { es: ["invertir una lista"], en: ["reverse a list"] }
-relacionados: [fundamentos-programacion/recorrer-una-lista, fundamentos-programacion/insertar-al-principio]
+relacionados:
+  - { id: fundamentos-programacion/recorrer-una-lista, nombre: { es: "Recorrer una lista", en: "Traversing a list" } }
+  - { id: fundamentos-programacion/insertar-al-principio, nombre: { es: "Añadir al principio", en: "Inserting at the front" } }
 errores:
   - es: "Cambiar `p->sig` sin haber guardado antes a dónde apuntaba: se pierde el resto de la lista."
     en: "Changing `p->next` without first saving where it pointed: the rest of the list is lost."
