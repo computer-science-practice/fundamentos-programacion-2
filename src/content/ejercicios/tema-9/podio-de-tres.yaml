@@ -1,0 +1,40 @@
+tipo: salida
+dificultad: media
+conceptos:
+- invariante-de-la-representacion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// podio.h\n#ifndef PODIO_H\n#define PODIO_H\n\ntypedef struct {\n  int v[3];\n  int n;\n} tPodio;\n\
+    \nvoid vaciar(tPodio *p);\nvoid anotar(tPodio *p, int x);\nvoid ver(const tPodio *p);\n\n#endif\n\n\
+    //// podio.c\n#include <stdio.h>\n#include \"podio.h\"\n\n/* Inv: 0 <= n <= 3, v[0] >= v[1] >= ...\
+    \ >= v[n - 1] */\n\nvoid vaciar(tPodio *p) {\n  p->n = 0;\n}\n\nvoid anotar(tPodio *p, int x) {\n\
+    \  int i;\n  if (p->n < 3) {\n    p->v[p->n] = x;\n    p->n++;\n  } else if (x > p->v[2]) {\n    p->v[2]\
+    \ = x;\n  }\n  for (i = p->n - 1; i > 0 && p->v[i] > p->v[i - 1]; i--) {\n    int aux = p->v[i];\n\
+    \    p->v[i] = p->v[i - 1];\n    p->v[i - 1] = aux;\n  }\n}\n\nvoid ver(const tPodio *p) {\n  int\
+    \ i;\n  for (i = 0; i < p->n; i++) {\n    printf(\"%d \", p->v[i]);\n  }\n  printf(\"fin\\n\");\n\
+    }\n\n//// main.c\n#include <stdio.h>\n#include \"podio.h\"\n\nint main(void) {\n  tPodio p;\n  int\
+    \ x;\n  vaciar(&p);\n  while (scanf(\"%d\", &x) == 1) {\n    anotar(&p, x);\n  }\n  ver(&p);\n  return\
+    \ 0;\n}\n"
+  en: "//// podium.h\n#ifndef PODIUM_H\n#define PODIUM_H\n\ntypedef struct {\n  int v[3];\n  int n;\n\
+    } tPodium;\n\nvoid clear(tPodium *p);\nvoid record(tPodium *p, int x);\nvoid show(const tPodium *p);\n\
+    \n#endif\n\n//// podium.c\n#include <stdio.h>\n#include \"podium.h\"\n\n/* Inv: 0 <= n <= 3, v[0]\
+    \ >= v[1] >= ... >= v[n - 1] */\n\nvoid clear(tPodium *p) {\n  p->n = 0;\n}\n\nvoid record(tPodium\
+    \ *p, int x) {\n  int i;\n  if (p->n < 3) {\n    p->v[p->n] = x;\n    p->n++;\n  } else if (x > p->v[2])\
+    \ {\n    p->v[2] = x;\n  }\n  for (i = p->n - 1; i > 0 && p->v[i] > p->v[i - 1]; i--) {\n    int aux\
+    \ = p->v[i];\n    p->v[i] = p->v[i - 1];\n    p->v[i - 1] = aux;\n  }\n}\n\nvoid show(const tPodium\
+    \ *p) {\n  int i;\n  for (i = 0; i < p->n; i++) {\n    printf(\"%d \", p->v[i]);\n  }\n  printf(\"\
+    end\\n\");\n}\n\n//// main.c\n#include <stdio.h>\n#include \"podium.h\"\n\nint main(void) {\n  tPodium\
+    \ p;\n  int x;\n  clear(&p);\n  while (scanf(\"%d\", &x) == 1) {\n    record(&p, x);\n  }\n  show(&p);\n\
+    \  return 0;\n}\n"
+entrada: 4 7 2 9 1 6
+pistas:
+- es: Con tres ya anotados, ¿cuándo entra uno nuevo?
+  en: With three already recorded, when does a new one get in?
+explicacion:
+  es: '4; 7 4; 7 4 2; el 9 quita al 2 y sube: 9 7 4; el 1 no entra; el 6 quita al 4. Después de cada paso,
+    sigue de mayor a menor.'
+  en: '4; 7 4; 7 4 2; 9 removes 2 and goes up: 9 7 4; 1 does not get in; 6 removes 4. After each step,
+    it still goes from largest to smallest.'

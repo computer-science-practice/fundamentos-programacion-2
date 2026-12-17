@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- especificar-un-tipo
+enunciado:
+  es: 'En la cabecera, `sacar` dice "Post: x no está en c". ¿Qué hace si `x` ya no estaba?'
+  en: 'In the header, `take` says "Post: x is not in c". What does it do if `x` was not there already?'
+opciones:
+- texto:
+    es: Para el programa
+    en: It stops the program
+  porque:
+    es: Solo si el contrato pidiera que estuviera.
+    en: Only if the contract asked for it to be there.
+- texto:
+    es: 'Nada: la postcondición ya se cumple'
+    en: 'Nothing: the postcondition already holds'
+  correcta: true
+  porque:
+    es: No hay precondición que lo prohíba.
+    en: There is no precondition forbidding it.
+- texto:
+    es: Puede hacer cualquier cosa
+    en: It can do anything
+  porque:
+    es: Eso, cuando no se cumple una precondición.
+    en: That is when a precondition is not met.
+- texto:
+    es: Saca otro dato
+    en: It takes out another item
+  porque:
+    es: Nada en el contrato lo permite.
+    en: Nothing in the contract allows it.
+pistas:
+- es: ¿Pide algo la especificación antes de llamar?
+  en: Does the specification ask for anything before the call?
+explicacion:
+  es: El contrato dice también qué pasa en los casos raros.
+  en: The contract also says what happens in unusual cases.

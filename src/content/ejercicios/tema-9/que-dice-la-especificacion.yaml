@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- especificar-un-tipo
+enunciado:
+  es: ¿Qué no va en la especificación de un tipo abstracto?
+  en: What does not go in the specification of an abstract type?
+opciones:
+- texto:
+    es: Qué hace cada operación
+    en: What each operation does
+  porque:
+    es: Es lo principal.
+    en: It is the main thing.
+- texto:
+    es: Qué valores puede tener
+    en: What values it can have
+  porque:
+    es: Va en la especificación.
+    en: It goes in the specification.
+- texto:
+    es: Qué pide cada operación a quien la llama
+    en: What each operation asks of whoever calls it
+  porque:
+    es: Son las precondiciones.
+    en: Those are the preconditions.
+- texto:
+    es: Con qué campos se guardan los datos
+    en: Which fields the items are stored in
+  correcta: true
+  porque:
+    es: Eso es la representación, que puede cambiar.
+    en: That is the representation, which can change.
+pistas:
+- es: ¿Qué no le hace falta a quien solo usa el tipo?
+  en: What does someone who only uses the type not need?
+explicacion:
+  es: La especificación dice qué; la representación, cómo.
+  en: The specification says what; the representation, how.

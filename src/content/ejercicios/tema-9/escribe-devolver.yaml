@@ -1,0 +1,84 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- tipo-opaco
+- invariante-de-la-representacion
+enunciado:
+  es: 'Escribe la función `devolver`: deja el número sin vender y devuelve si estaba vendido. Si no es
+    válido o no estaba vendido, no cambia nada y devuelve falso.'
+  en: 'Write the function `giveBack`: it leaves the number unsold and returns whether it was sold. If
+    it is not valid or was not sold, it changes nothing and returns false.'
+lenguaje: c
+programa:
+  es: "//// rifa.h\n#ifndef RIFA_H\n#define RIFA_H\n\n#include <stdbool.h>\n#define MAXIMO 20\n\ntypedef\
+    \ struct rifa tRifa;\n\ntRifa *crear(void);\nvoid borrar(tRifa *r);\nbool vender(tRifa *r, int numero);\n\
+    int vendidos(const tRifa *r);\nbool devolver(tRifa *r, int numero);\n\n#endif\n\n//// rifa.c\n#include\
+    \ <stdlib.h>\n#include \"rifa.h\"\n\nstruct rifa {\n  bool vendido[MAXIMO];\n  int n;\n};\n\nstatic\
+    \ bool valido(int numero) {\n  return 0 <= numero && numero < MAXIMO;\n}\n\ntRifa *crear(void) {\n\
+    \  tRifa *r = malloc(sizeof(tRifa));\n  int i;\n  if (r != NULL) {\n    for (i = 0; i < MAXIMO; i++)\
+    \ {\n      r->vendido[i] = false;\n    }\n    r->n = 0;\n  }\n  return r;\n}\n\nvoid borrar(tRifa\
+    \ *r) {\n  free(r);\n}\n\nbool vender(tRifa *r, int numero) {\n  if (!valido(numero) || r->vendido[numero])\
+    \ {\n    return false;\n  }\n  r->vendido[numero] = true;\n  r->n++;\n  return true;\n}\n\nint vendidos(const\
+    \ tRifa *r) {\n  return r->n;\n}\n\nbool devolver(tRifa *r, int numero) {\n  /* escribe aquí */\n\
+    }\n\n//// main.c\n#include <stdio.h>\n#include \"rifa.h\"\n\nint main(void) {\n  tRifa *r = crear();\n\
+    \  int x;\n  if (r == NULL) {\n    return 1;\n  }\n  while (scanf(\"%d\", &x) == 1) {\n    if (x >\
+    \ 0) {\n      printf(\"%d \", vender(r, x));\n    } else {\n      printf(\"%d \", devolver(r, -x));\n\
+    \    }\n  }\n  printf(\"%d\\n\", vendidos(r));\n  borrar(r);\n  return 0;\n}\n"
+  en: "//// raffle.h\n#ifndef RAFFLE_H\n#define RAFFLE_H\n\n#include <stdbool.h>\n#define MAXIMUM 20\n\
+    \ntypedef struct raffle tRaffle;\n\ntRaffle *create(void);\nvoid destroy(tRaffle *r);\nbool sell(tRaffle\
+    \ *r, int number);\nint soldCount(const tRaffle *r);\nbool giveBack(tRaffle *r, int number);\n\n#endif\n\
+    \n//// raffle.c\n#include <stdlib.h>\n#include \"raffle.h\"\n\nstruct raffle {\n  bool sold[MAXIMUM];\n\
+    \  int n;\n};\n\nstatic bool valid(int number) {\n  return 0 <= number && number < MAXIMUM;\n}\n\n\
+    tRaffle *create(void) {\n  tRaffle *r = malloc(sizeof(tRaffle));\n  int i;\n  if (r != NULL) {\n \
+    \   for (i = 0; i < MAXIMUM; i++) {\n      r->sold[i] = false;\n    }\n    r->n = 0;\n  }\n  return\
+    \ r;\n}\n\nvoid destroy(tRaffle *r) {\n  free(r);\n}\n\nbool sell(tRaffle *r, int number) {\n  if\
+    \ (!valid(number) || r->sold[number]) {\n    return false;\n  }\n  r->sold[number] = true;\n  r->n++;\n\
+    \  return true;\n}\n\nint soldCount(const tRaffle *r) {\n  return r->n;\n}\n\nbool giveBack(tRaffle\
+    \ *r, int number) {\n  /* write here */\n}\n\n//// main.c\n#include <stdio.h>\n#include \"raffle.h\"\
+    \n\nint main(void) {\n  tRaffle *r = create();\n  int x;\n  if (r == NULL) {\n    return 1;\n  }\n\
+    \  while (scanf(\"%d\", &x) == 1) {\n    if (x > 0) {\n      printf(\"%d \", sell(r, x));\n    } else\
+    \ {\n      printf(\"%d \", giveBack(r, -x));\n    }\n  }\n  printf(\"%d\\n\", soldCount(r));\n  destroy(r);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "//// rifa.h\n#ifndef RIFA_H\n#define RIFA_H\n\n#include <stdbool.h>\n#define MAXIMO 20\n\ntypedef\
+    \ struct rifa tRifa;\n\ntRifa *crear(void);\nvoid borrar(tRifa *r);\nbool vender(tRifa *r, int numero);\n\
+    int vendidos(const tRifa *r);\nbool devolver(tRifa *r, int numero);\n\n#endif\n\n//// rifa.c\n#include\
+    \ <stdlib.h>\n#include \"rifa.h\"\n\nstruct rifa {\n  bool vendido[MAXIMO];\n  int n;\n};\n\nstatic\
+    \ bool valido(int numero) {\n  return 0 <= numero && numero < MAXIMO;\n}\n\ntRifa *crear(void) {\n\
+    \  tRifa *r = malloc(sizeof(tRifa));\n  int i;\n  if (r != NULL) {\n    for (i = 0; i < MAXIMO; i++)\
+    \ {\n      r->vendido[i] = false;\n    }\n    r->n = 0;\n  }\n  return r;\n}\n\nvoid borrar(tRifa\
+    \ *r) {\n  free(r);\n}\n\nbool vender(tRifa *r, int numero) {\n  if (!valido(numero) || r->vendido[numero])\
+    \ {\n    return false;\n  }\n  r->vendido[numero] = true;\n  r->n++;\n  return true;\n}\n\nint vendidos(const\
+    \ tRifa *r) {\n  return r->n;\n}\n\nbool devolver(tRifa *r, int numero) {\n  if (!valido(numero) ||\
+    \ !r->vendido[numero]) {\n    return false;\n  }\n  r->vendido[numero] = false;\n  r->n--;\n  return\
+    \ true;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"rifa.h\"\n\nint main(void) {\n  tRifa *r\
+    \ = crear();\n  int x;\n  if (r == NULL) {\n    return 1;\n  }\n  while (scanf(\"%d\", &x) == 1) {\n\
+    \    if (x > 0) {\n      printf(\"%d \", vender(r, x));\n    } else {\n      printf(\"%d \", devolver(r,\
+    \ -x));\n    }\n  }\n  printf(\"%d\\n\", vendidos(r));\n  borrar(r);\n  return 0;\n}\n"
+  en: "//// raffle.h\n#ifndef RAFFLE_H\n#define RAFFLE_H\n\n#include <stdbool.h>\n#define MAXIMUM 20\n\
+    \ntypedef struct raffle tRaffle;\n\ntRaffle *create(void);\nvoid destroy(tRaffle *r);\nbool sell(tRaffle\
+    \ *r, int number);\nint soldCount(const tRaffle *r);\nbool giveBack(tRaffle *r, int number);\n\n#endif\n\
+    \n//// raffle.c\n#include <stdlib.h>\n#include \"raffle.h\"\n\nstruct raffle {\n  bool sold[MAXIMUM];\n\
+    \  int n;\n};\n\nstatic bool valid(int number) {\n  return 0 <= number && number < MAXIMUM;\n}\n\n\
+    tRaffle *create(void) {\n  tRaffle *r = malloc(sizeof(tRaffle));\n  int i;\n  if (r != NULL) {\n \
+    \   for (i = 0; i < MAXIMUM; i++) {\n      r->sold[i] = false;\n    }\n    r->n = 0;\n  }\n  return\
+    \ r;\n}\n\nvoid destroy(tRaffle *r) {\n  free(r);\n}\n\nbool sell(tRaffle *r, int number) {\n  if\
+    \ (!valid(number) || r->sold[number]) {\n    return false;\n  }\n  r->sold[number] = true;\n  r->n++;\n\
+    \  return true;\n}\n\nint soldCount(const tRaffle *r) {\n  return r->n;\n}\n\nbool giveBack(tRaffle\
+    \ *r, int number) {\n  if (!valid(number) || !r->sold[number]) {\n    return false;\n  }\n  r->sold[number]\
+    \ = false;\n  r->n--;\n  return true;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"raffle.h\"\
+    \n\nint main(void) {\n  tRaffle *r = create();\n  int x;\n  if (r == NULL) {\n    return 1;\n  }\n\
+    \  while (scanf(\"%d\", &x) == 1) {\n    if (x > 0) {\n      printf(\"%d \", sell(r, x));\n    } else\
+    \ {\n      printf(\"%d \", giveBack(r, -x));\n    }\n  }\n  printf(\"%d\\n\", soldCount(r));\n  destroy(r);\n\
+    \  return 0;\n}\n"
+casos:
+- 3 5 -3 -3
+- '-25'
+- 4 -4 4
+- ''
+pistas:
+- es: Además de la marca, ¿qué otro campo cambia?
+  en: Besides the mark, what other field changes?
+explicacion:
+  es: 'Es lo contrario de `vender`: se cambia la marca y también la cuenta, y solo si estaba vendido.'
+  en: 'It is the opposite of `sell`: the mark is changed and the count too, and only if it was sold.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- compilar-por-partes
+enunciado:
+  es: '`main.c` llama a `vender`, que está en la cabecera, pero `rifa.c` no se da al compilador. ¿Cuándo
+    falla?'
+  en: '`main.c` calls `sell`, which is in the header, but `raffle.c` is not given to the compiler. When
+    does it fail?'
+opciones:
+- texto:
+    es: 'Al compilar `main.c`: la función no existe'
+    en: 'When compiling `main.c`: the function does not exist'
+  porque:
+    es: El prototipo está en la cabecera.
+    en: The prototype is in the header.
+- texto:
+    es: Al ejecutar, cuando llega a la llamada
+    en: When running, on reaching the call
+  porque:
+    es: Sin enlazar no hay programa que ejecutar.
+    en: Without linking there is no program to run.
+- texto:
+    es: 'Al enlazar: falta el código de la función'
+    en: 'When linking: the code of the function is missing'
+  correcta: true
+  porque:
+    es: La cabecera basta para compilar `main.c`, pero alguien tiene que tener el código.
+    en: The header is enough to compile `main.c`, but someone has to have the code.
+- texto:
+    es: No falla
+    en: It does not fail
+  porque:
+    es: El código de `vender` no está en ningún sitio.
+    en: The code of `sell` is nowhere.
+pistas:
+- es: ¿Qué necesita cada paso?
+  en: What does each step need?
+explicacion:
+  es: Compilar pide los prototipos; enlazar, el código.
+  en: Compiling needs the prototypes; linking, the code.

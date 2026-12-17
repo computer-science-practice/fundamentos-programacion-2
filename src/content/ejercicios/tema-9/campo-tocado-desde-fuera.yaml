@@ -1,0 +1,38 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- invariante-de-la-representacion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// podio.h\n#ifndef PODIO_H\n#define PODIO_H\n\ntypedef struct {\n  int v[3];\n  int n;\n} tPodio;\n\
+    \nvoid vaciar(tPodio *p);\nvoid anotar(tPodio *p, int x);\nvoid ver(const tPodio *p);\n\n#endif\n\n\
+    //// podio.c\n#include <stdio.h>\n#include \"podio.h\"\n\n/* Inv: 0 <= n <= 3, v[0] >= v[1] >= ...\
+    \ >= v[n - 1] */\n\nvoid vaciar(tPodio *p) {\n  p->n = 0;\n}\n\nvoid anotar(tPodio *p, int x) {\n\
+    \  int i;\n  if (p->n < 3) {\n    p->v[p->n] = x;\n    p->n++;\n  } else if (x > p->v[2]) {\n    p->v[2]\
+    \ = x;\n  }\n  for (i = p->n - 1; i > 0 && p->v[i] > p->v[i - 1]; i--) {\n    int aux = p->v[i];\n\
+    \    p->v[i] = p->v[i - 1];\n    p->v[i - 1] = aux;\n  }\n}\n\nvoid ver(const tPodio *p) {\n  int\
+    \ i;\n  for (i = 0; i < p->n; i++) {\n    printf(\"%d \", p->v[i]);\n  }\n  printf(\"fin\\n\");\n\
+    }\n\n//// main.c\n#include <stdio.h>\n#include \"podio.h\"\n\nint main(void) {\n  tPodio p;\n  vaciar(&p);\n\
+    \  anotar(&p, 5);\n  anotar(&p, 8);\n  p.v[0] = 1;\n  anotar(&p, 3);\n  ver(&p);\n  return 0;\n}\n"
+  en: "//// podium.h\n#ifndef PODIUM_H\n#define PODIUM_H\n\ntypedef struct {\n  int v[3];\n  int n;\n\
+    } tPodium;\n\nvoid clear(tPodium *p);\nvoid record(tPodium *p, int x);\nvoid show(const tPodium *p);\n\
+    \n#endif\n\n//// podium.c\n#include <stdio.h>\n#include \"podium.h\"\n\n/* Inv: 0 <= n <= 3, v[0]\
+    \ >= v[1] >= ... >= v[n - 1] */\n\nvoid clear(tPodium *p) {\n  p->n = 0;\n}\n\nvoid record(tPodium\
+    \ *p, int x) {\n  int i;\n  if (p->n < 3) {\n    p->v[p->n] = x;\n    p->n++;\n  } else if (x > p->v[2])\
+    \ {\n    p->v[2] = x;\n  }\n  for (i = p->n - 1; i > 0 && p->v[i] > p->v[i - 1]; i--) {\n    int aux\
+    \ = p->v[i];\n    p->v[i] = p->v[i - 1];\n    p->v[i - 1] = aux;\n  }\n}\n\nvoid show(const tPodium\
+    \ *p) {\n  int i;\n  for (i = 0; i < p->n; i++) {\n    printf(\"%d \", p->v[i]);\n  }\n  printf(\"\
+    end\\n\");\n}\n\n//// main.c\n#include <stdio.h>\n#include \"podium.h\"\n\nint main(void) {\n  tPodium\
+    \ p;\n  clear(&p);\n  record(&p, 5);\n  record(&p, 8);\n  p.v[0] = 1;\n  record(&p, 3);\n  show(&p);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Al anotar el 3 solo se compara con el que tiene delante.
+  en: When 3 is recorded it is only compared with the one in front of it.
+explicacion:
+  es: '`main` ha puesto un 1 delante del 5 y ha roto el orden. `anotar` cuenta con que los otros ya están
+    en orden, y no lo arregla.'
+  en: '`main` has put a 1 in front of the 5 and broken the order. `record` relies on the others already
+    being in order, and does not fix it.'

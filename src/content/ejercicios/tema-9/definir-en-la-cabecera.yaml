@@ -1,0 +1,40 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- archivo-de-cabecera
+- compilar-por-partes
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que se pueda enlazar.
+  en: This program has a mistake. Find it and fix it so that it can be linked.
+lenguaje: c
+programa:
+  es: "//// cubo.h\n#ifndef CUBO_H\n#define CUBO_H\n\nint cubo(int x) {\n  return x * x * x;\n}\nint volumen(int\
+    \ n, int x);\n\n#endif\n\n//// cubo.c\n#include \"cubo.h\"\n\nint volumen(int n, int x) {\n  return\
+    \ n * cubo(x);\n}\n\n//// main.c\n#include <stdio.h>\n#include \"cubo.h\"\n\nint main(void) {\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  printf(\"%d %d\\n\", cubo(x), volumen(2, x));\n  return 0;\n}\n"
+  en: "//// cube.h\n#ifndef CUBE_H\n#define CUBE_H\n\nint cube(int x) {\n  return x * x * x;\n}\nint volume(int\
+    \ n, int x);\n\n#endif\n\n//// cube.c\n#include \"cube.h\"\n\nint volume(int n, int x) {\n  return\
+    \ n * cube(x);\n}\n\n//// main.c\n#include <stdio.h>\n#include \"cube.h\"\n\nint main(void) {\n  int\
+    \ x;\n  scanf(\"%d\", &x);\n  printf(\"%d %d\\n\", cube(x), volume(2, x));\n  return 0;\n}\n"
+solucion:
+  es: "//// cubo.h\n#ifndef CUBO_H\n#define CUBO_H\n\nint cubo(int x);\nint volumen(int n, int x);\n\n\
+    #endif\n\n//// cubo.c\n#include \"cubo.h\"\n\nint cubo(int x) {\n  return x * x * x;\n}\n\nint volumen(int\
+    \ n, int x) {\n  return n * cubo(x);\n}\n\n//// main.c\n#include <stdio.h>\n#include \"cubo.h\"\n\n\
+    int main(void) {\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d %d\\n\", cubo(x), volumen(2, x));\n\
+    \  return 0;\n}\n"
+  en: "//// cube.h\n#ifndef CUBE_H\n#define CUBE_H\n\nint cube(int x);\nint volume(int n, int x);\n\n\
+    #endif\n\n//// cube.c\n#include \"cube.h\"\n\nint cube(int x) {\n  return x * x * x;\n}\n\nint volume(int\
+    \ n, int x) {\n  return n * cube(x);\n}\n\n//// main.c\n#include <stdio.h>\n#include \"cube.h\"\n\n\
+    int main(void) {\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d %d\\n\", cube(x), volume(2, x));\n\
+    \  return 0;\n}\n"
+casos:
+- '3'
+- '0'
+pistas:
+- es: La cabecera se copia en los dos `.c`. ¿Cuántas veces queda escrita la función?
+  en: The header is copied into both `.c` files. How many times does the function end up written?
+explicacion:
+  es: 'Al enlazar habría dos funciones `cubo`. En la cabecera, el prototipo; el código, una sola vez,
+    en el `.c`. La guarda no lo evita: son dos archivos distintos.'
+  en: 'When linking there would be two `cube` functions. In the header, the prototype; the code, only
+    once, in the `.c`. The guard does not prevent it: they are two different files.'

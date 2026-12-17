@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambiar-la-representacion
+- tipo-opaco
+enunciado:
+  es: Se cambia un vector por una lista en `conjunto.c`. ¿Qué tiene que pasar para no tocar `main.c`?
+  en: An array is replaced by a list in `set.c`. What has to be the case so that `main.c` is not touched?
+opciones:
+- texto:
+    es: Que las dos formas tarden lo mismo
+    en: That both ways take the same time
+  porque:
+    es: Puede tardar distinto y seguir bien.
+    en: It may take a different time and still be right.
+- texto:
+    es: Que `main.c` no incluya la cabecera
+    en: That `main.c` does not include the header
+  porque:
+    es: La necesita para las operaciones.
+    en: It needs it for the operations.
+- texto:
+    es: Que los campos se llamen igual
+    en: That the fields have the same names
+  porque:
+    es: 'Los campos cambian: son otra cosa.'
+    en: 'The fields change: they are something else.'
+- texto:
+    es: Que `main.c` solo use las operaciones
+    en: That `main.c` only uses the operations
+  correcta: true
+  porque:
+    es: Siguen llamándose igual y haciendo lo mismo.
+    en: They still have the same names and do the same.
+pistas:
+- es: ¿Qué cambia y qué no?
+  en: What changes and what does not?
+explicacion:
+  es: 'Un tipo opaco obliga a ello: el compilador no deja usar los campos.'
+  en: 'An opaque type forces it: the compiler does not let you use the fields.'

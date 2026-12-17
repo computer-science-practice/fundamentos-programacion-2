@@ -1,0 +1,46 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- archivo-de-cabecera
+enunciado:
+  es: Completa el programa para que calcule la media.
+  en: Complete the program so that it works out the average.
+lenguaje: c
+programa:
+  es: "//// medidas.h\n#ifndef MEDIDAS_H\n#define MEDIDAS_H\n\ntypedef struct {\n  int n;\n  int suma;\n\
+    \  int mayor;\n} tMedidas;\n\nvoid vaciar(tMedidas *t);\nvoid anotar(tMedidas *t, int x);\n\n/* Pre:\
+    \ t->n > 0 */\nint media(const tMedidas *t);\n\n#endif\n\n//// medidas.c\n#include ____\n\nvoid vaciar(tMedidas\
+    \ *t) {\n  t->n = 0;\n  t->suma = 0;\n  t->mayor = 0;\n}\n\nvoid anotar(tMedidas *t, int x) {\n  if\
+    \ (t->n == 0 || x > t->mayor) {\n    t->mayor = x;\n  }\n  t->suma = t->suma + x;\n  t->n++;\n}\n\n\
+    int media(const tMedidas *t) {\n  return t->suma / t->n;\n}\n\n//// main.c\n#include ____\n#include\
+    \ ____\n\nint main(void) {\n  tMedidas t;\n  int x;\n  vaciar(&t);\n  while (scanf(\"%d\", &x) ==\
+    \ 1) {\n    anotar(&t, x);\n  }\n  if (t.n > 0) {\n    printf(\"%d\\n\", media(&t));\n  }\n  return\
+    \ 0;\n}\n"
+  en: "//// readings.h\n#ifndef READINGS_H\n#define READINGS_H\n\ntypedef struct {\n  int n;\n  int sum;\n\
+    \  int largest;\n} tReadings;\n\nvoid clear(tReadings *t);\nvoid record(tReadings *t, int x);\n\n\
+    /* Pre: t->n > 0 */\nint average(const tReadings *t);\n\n#endif\n\n//// readings.c\n#include ____\n\
+    \nvoid clear(tReadings *t) {\n  t->n = 0;\n  t->sum = 0;\n  t->largest = 0;\n}\n\nvoid record(tReadings\
+    \ *t, int x) {\n  if (t->n == 0 || x > t->largest) {\n    t->largest = x;\n  }\n  t->sum = t->sum\
+    \ + x;\n  t->n++;\n}\n\nint average(const tReadings *t) {\n  return t->sum / t->n;\n}\n\n//// main.c\n\
+    #include ____\n#include ____\n\nint main(void) {\n  tReadings t;\n  int x;\n  clear(&t);\n  while\
+    \ (scanf(\"%d\", &x) == 1) {\n    record(&t, x);\n  }\n  if (t.n > 0) {\n    printf(\"%d\\n\", average(&t));\n\
+    \  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - '"medidas.h"'
+  - <stdio.h>
+  - '"medidas.h"'
+  en:
+  - '"readings.h"'
+  - <stdio.h>
+  - '"readings.h"'
+casos:
+- 4 6 8
+- '5'
+- ''
+pistas:
+- es: ¿Cuáles son de C y cuáles del programa?
+  en: Which ones belong to C and which to the program?
+explicacion:
+  es: Con `<>`, las de C; con comillas, las propias. Nunca se incluye un `.c`.
+  en: With `<>`, those of C; with quotes, your own. A `.c` is never included.

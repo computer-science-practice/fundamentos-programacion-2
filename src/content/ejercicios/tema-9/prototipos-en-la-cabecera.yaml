@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: media
+conceptos:
+- archivo-de-cabecera
+enunciado:
+  es: Completa el programa para que cuente las notas de 5 o más.
+  en: Complete the program so that it counts the marks of 5 or more.
+lenguaje: c
+programa:
+  es: "//// notas.h\n#ifndef NOTAS_H\n#define NOTAS_H\n\n#define CORTE 5\n\n____\n\n#endif\n\n//// notas.c\n\
+    ____\n\nint aprobados(const int v[], int n) {\n  int i, total = 0;\n  for (i = 0; i < n; i++) {\n\
+    \    if (v[i] >= CORTE) {\n      total++;\n    }\n  }\n  return total;\n}\n\n//// main.c\n#include\
+    \ <stdio.h>\n#include \"notas.h\"\n\nint main(void) {\n  int v[20];\n  int n = 0;\n  while (n < 20\
+    \ && scanf(\"%d\", &v[n]) == 1) {\n    n++;\n  }\n  printf(\"%d\\n\", aprobados(v, n));\n  return\
+    \ 0;\n}\n"
+  en: "//// marks.h\n#ifndef MARKS_H\n#define MARKS_H\n\n#define PASS 5\n\n____\n\n#endif\n\n//// marks.c\n\
+    ____\n\nint passed(const int v[], int n) {\n  int i, total = 0;\n  for (i = 0; i < n; i++) {\n   \
+    \ if (v[i] >= PASS) {\n      total++;\n    }\n  }\n  return total;\n}\n\n//// main.c\n#include <stdio.h>\n\
+    #include \"marks.h\"\n\nint main(void) {\n  int v[20];\n  int n = 0;\n  while (n < 20 && scanf(\"\
+    %d\", &v[n]) == 1) {\n    n++;\n  }\n  printf(\"%d\\n\", passed(v, n));\n  return 0;\n}\n"
+huecos:
+  es:
+  - int aprobados(const int v[], int n);
+  - '#include "notas.h"'
+  en:
+  - int passed(const int v[], int n);
+  - '#include "marks.h"'
+casos:
+- 5 4 9
+- ''
+- 1 2
+pistas:
+- es: En la cabecera va lo que `main.c` necesita saber de la función.
+  en: The header has what `main.c` needs to know about the function.
+explicacion:
+  es: El prototipo va en la cabecera y el código, en `notas.c`, que también la incluye para tener `CORTE`.
+  en: The prototype goes in the header and the code, in `marks.c`, which also includes it in order to
+    have `PASS`.

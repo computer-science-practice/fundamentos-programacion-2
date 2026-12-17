@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- archivo-de-cabecera
+enunciado:
+  es: ¿Dónde va el código de una función que usan varios archivos?
+  en: Where does the code of a function used by several files go?
+opciones:
+- texto:
+    es: En cada archivo que la usa
+    en: In each file that uses it
+  porque:
+    es: Al enlazar estaría repetida.
+    en: It would be repeated when linking.
+- texto:
+    es: En `main.c`, siempre
+    en: In `main.c`, always
+  porque:
+    es: Va en el `.c` de su módulo.
+    en: It goes in its module's `.c`.
+- texto:
+    es: En un `.c`, una sola vez
+    en: In a `.c`, only once
+  correcta: true
+  porque:
+    es: Los demás incluyen la cabecera con su prototipo.
+    en: The others include the header with its prototype.
+- texto:
+    es: En la cabecera
+    en: In the header
+  porque:
+    es: Quedaría copiado en todos los archivos que la incluyen.
+    en: It would be copied into all the files that include it.
+pistas:
+- es: ¿Qué copia `#include`?
+  en: What does `#include` copy?
+explicacion:
+  es: En el `.h`, lo que se puede usar; en el `.c`, cómo está hecho.
+  en: In the `.h`, what can be used; in the `.c`, how it is made.

@@ -1,0 +1,45 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- proteger-una-cabecera
+enunciado:
+  es: Completa el programa para que la cabecera se pueda incluir dos veces.
+  en: Complete the program so that it lets the header be included twice.
+lenguaje: c
+programa:
+  es: "//// reloj.h\n____ RELOJ_H\n____\n\ntypedef struct {\n  int total;\n} tReloj;\n\n/* Pre: 0 <= h\
+    \ < 24, 0 <= m < 60 */\nvoid poner(tReloj *r, int h, int m);\n\n/* Pre: k >= 0 */\nvoid avanzar(tReloj\
+    \ *r, int k);\n\nint horas(const tReloj *r);\nint minutos(const tReloj *r);\n\n____\n\n//// reloj.c\n\
+    #include \"reloj.h\"\n\n/* Inv: 0 <= total < 1440 */\n\nvoid poner(tReloj *r, int h, int m) {\n  r->total\
+    \ = h * 60 + m;\n}\n\nvoid avanzar(tReloj *r, int k) {\n  r->total = (r->total + k) % 1440;\n}\n\n\
+    int horas(const tReloj *r) {\n  return r->total / 60;\n}\n\nint minutos(const tReloj *r) {\n  return\
+    \ r->total % 60;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"reloj.h\"\n#include \"reloj.h\"\
+    \n\nint main(void) {\n  tReloj r;\n  int h, m, k;\n  scanf(\"%d %d %d\", &h, &m, &k);\n  poner(&r,\
+    \ h, m);\n  avanzar(&r, k);\n  printf(\"%d %d\\n\", horas(&r), minutos(&r));\n  return 0;\n}\n"
+  en: "//// clock.h\n____ CLOCK_H\n____\n\ntypedef struct {\n  int total;\n} tClock;\n\n/* Pre: 0 <= h\
+    \ < 24, 0 <= m < 60 */\nvoid set(tClock *r, int h, int m);\n\n/* Pre: k >= 0 */\nvoid advance(tClock\
+    \ *r, int k);\n\nint hours(const tClock *r);\nint minutes(const tClock *r);\n\n____\n\n//// clock.c\n\
+    #include \"clock.h\"\n\n/* Inv: 0 <= total < 1440 */\n\nvoid set(tClock *r, int h, int m) {\n  r->total\
+    \ = h * 60 + m;\n}\n\nvoid advance(tClock *r, int k) {\n  r->total = (r->total + k) % 1440;\n}\n\n\
+    int hours(const tClock *r) {\n  return r->total / 60;\n}\n\nint minutes(const tClock *r) {\n  return\
+    \ r->total % 60;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"clock.h\"\n#include \"clock.h\"\
+    \n\nint main(void) {\n  tClock r;\n  int h, m, k;\n  scanf(\"%d %d %d\", &h, &m, &k);\n  set(&r, h,\
+    \ m);\n  advance(&r, k);\n  printf(\"%d %d\\n\", hours(&r), minutes(&r));\n  return 0;\n}\n"
+huecos:
+  es:
+  - '#ifndef'
+  - '#define RELOJ_H'
+  - '#endif'
+  en:
+  - '#ifndef'
+  - '#define CLOCK_H'
+  - '#endif'
+casos:
+- 8 30 45
+- 0 0 0
+pistas:
+- es: Si el nombre no está definido, se define y se lee el contenido.
+  en: If the name is not defined, it is defined and the content is read.
+explicacion:
+  es: '`main.c` la incluye dos veces, y la segunda se salta.'
+  en: '`main.c` includes it twice, and the second time it is skipped.'

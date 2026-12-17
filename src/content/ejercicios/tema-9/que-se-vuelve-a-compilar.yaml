@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- compilar-por-partes
+enunciado:
+  es: Un programa tiene `main.c`, `rifa.c` y `rifa.h`, que incluyen los dos. Se cambia una línea de código
+    de `rifa.c`. ¿Qué hay que repetir?
+  en: A program has `main.c`, `raffle.c` and `raffle.h`, which both include. One line of code in `raffle.c`
+    is changed. What has to be done again?
+opciones:
+- texto:
+    es: Solo compilar `rifa.c`
+    en: Just compile `raffle.c`
+  porque:
+    es: El programa seguiría llevando el código viejo.
+    en: The program would still have the old code.
+- texto:
+    es: Solo enlazar
+    en: Just link
+  porque:
+    es: '`rifa.o` está hecho con el código viejo.'
+    en: '`raffle.o` was made with the old code.'
+- texto:
+    es: Compilar `rifa.c` y enlazar
+    en: Compile `raffle.c` and link
+  correcta: true
+  porque:
+    es: '`main.o` sigue valiendo.'
+    en: '`main.o` is still good.'
+- texto:
+    es: Compilar los dos y enlazar
+    en: Compile both and link
+  porque:
+    es: '`main.c` no ha cambiado ni depende de ese código.'
+    en: '`main.c` has not changed and does not depend on that code.'
+pistas:
+- es: ¿Qué archivo `.o` se ha quedado viejo?
+  en: Which `.o` file is out of date?
+explicacion:
+  es: Si cambiara `rifa.h`, habría que compilar los dos.
+  en: If `raffle.h` changed, both would have to be compiled.

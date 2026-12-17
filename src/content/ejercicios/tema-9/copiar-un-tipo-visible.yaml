@@ -1,0 +1,36 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- tipo-opaco
+- representacion-de-un-tipo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// medidas.h\n#ifndef MEDIDAS_H\n#define MEDIDAS_H\n\ntypedef struct {\n  int n;\n  int suma;\n\
+    \  int mayor;\n} tMedidas;\n\nvoid vaciar(tMedidas *t);\nvoid anotar(tMedidas *t, int x);\n\n/* Pre:\
+    \ t->n > 0 */\nint media(const tMedidas *t);\n\n#endif\n\n//// medidas.c\n#include \"medidas.h\"\n\
+    \nvoid vaciar(tMedidas *t) {\n  t->n = 0;\n  t->suma = 0;\n  t->mayor = 0;\n}\n\nvoid anotar(tMedidas\
+    \ *t, int x) {\n  if (t->n == 0 || x > t->mayor) {\n    t->mayor = x;\n  }\n  t->suma = t->suma +\
+    \ x;\n  t->n++;\n}\n\nint media(const tMedidas *t) {\n  return t->suma / t->n;\n}\n\n//// main.c\n\
+    #include <stdio.h>\n#include \"medidas.h\"\n\nint main(void) {\n  tMedidas a, b;\n  vaciar(&a);\n\
+    \  anotar(&a, 6);\n  b = a;\n  anotar(&b, 10);\n  printf(\"%d %d %d\\n\", a.n, b.n, media(&b));\n\
+    \  return 0;\n}\n"
+  en: "//// readings.h\n#ifndef READINGS_H\n#define READINGS_H\n\ntypedef struct {\n  int n;\n  int sum;\n\
+    \  int largest;\n} tReadings;\n\nvoid clear(tReadings *t);\nvoid record(tReadings *t, int x);\n\n\
+    /* Pre: t->n > 0 */\nint average(const tReadings *t);\n\n#endif\n\n//// readings.c\n#include \"readings.h\"\
+    \n\nvoid clear(tReadings *t) {\n  t->n = 0;\n  t->sum = 0;\n  t->largest = 0;\n}\n\nvoid record(tReadings\
+    \ *t, int x) {\n  if (t->n == 0 || x > t->largest) {\n    t->largest = x;\n  }\n  t->sum = t->sum\
+    \ + x;\n  t->n++;\n}\n\nint average(const tReadings *t) {\n  return t->sum / t->n;\n}\n\n//// main.c\n\
+    #include <stdio.h>\n#include \"readings.h\"\n\nint main(void) {\n  tReadings a, b;\n  clear(&a);\n\
+    \  record(&a, 6);\n  b = a;\n  record(&b, 10);\n  printf(\"%d %d %d\\n\", a.n, b.n, average(&b));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: ¿Hay algún puntero entre los campos?
+  en: Is there any pointer among the fields?
+explicacion:
+  es: Sin punteros, `=` copia el tipo entero. Con un tipo opaco, desde `main` solo se podría copiar el
+    puntero, y `a` y `b` serían el mismo.
+  en: Without pointers, `=` copies the whole type. With an opaque type, from `main` only the pointer could
+    be copied, and `a` and `b` would be the same one.

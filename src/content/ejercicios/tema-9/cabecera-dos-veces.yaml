@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- proteger-una-cabecera
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// base.h\n#ifndef BASE_H\n#define BASE_H\n\n#define IVA 20\n\n#endif\n\n//// caja.h\n#ifndef\
+    \ CAJA_H\n#define CAJA_H\n\n#include \"base.h\"\n\nint cobrar(int x);\n\n#endif\n\n//// caja.c\n#include\
+    \ \"caja.h\"\n\nint cobrar(int x) {\n  return x + x * IVA / 100;\n}\n\n//// main.c\n#include <stdio.h>\n\
+    #include \"base.h\"\n#include \"caja.h\"\n\nint main(void) {\n  printf(\"%d %d\\n\", IVA, cobrar(50));\n\
+    \  return 0;\n}\n"
+  en: "//// base.h\n#ifndef BASE_H\n#define BASE_H\n\n#define TAX 20\n\n#endif\n\n//// till.h\n#ifndef\
+    \ TILL_H\n#define TILL_H\n\n#include \"base.h\"\n\nint charge(int x);\n\n#endif\n\n//// till.c\n#include\
+    \ \"till.h\"\n\nint charge(int x) {\n  return x + x * TAX / 100;\n}\n\n//// main.c\n#include <stdio.h>\n\
+    #include \"base.h\"\n#include \"till.h\"\n\nint main(void) {\n  printf(\"%d %d\\n\", TAX, charge(50));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: '`base.h` llega a `main.c` por dos caminos. ¿Qué pasa la segunda vez?'
+  en: '`base.h` reaches `main.c` in two ways. What happens the second time?'
+explicacion:
+  es: La segunda vez `BASE_H` ya existe y todo el contenido se salta.
+  en: The second time `BASE_H` already exists and all the content is skipped.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compilar-por-partes
+- cambiar-la-representacion
+enunciado:
+  es: 'Un tipo no es opaco: sus campos están en `.h`. Se añade uno. `main.c` no usa los campos, pero declara
+    una variable del tipo. ¿Hay que volver a compilarlo?'
+  en: 'A type is not opaque: its fields are in the `.h`. One is added. `main.c` does not use the fields,
+    but it declares a variable of the type. Does it have to be compiled again?'
+opciones:
+- texto:
+    es: Sí, y además hay que reescribirlo
+    en: Yes, and it has to be rewritten too
+  porque:
+    es: Basta con compilarlo.
+    en: Compiling it is enough.
+- texto:
+    es: 'No: de eso se ocupa el enlazador'
+    en: 'No: the linker takes care of that'
+  porque:
+    es: El enlazador une código ya compilado.
+    en: The linker joins code that is already compiled.
+- texto:
+    es: 'Sí: la variable ocupa ahora más'
+    en: 'Yes: the variable now takes up more room'
+  correcta: true
+  porque:
+    es: El tamaño quedó fijado en `main.o`.
+    en: The size was fixed in `main.o`.
+- texto:
+    es: 'No: el texto de `main.c` no ha cambiado'
+    en: 'No: the text of `main.c` has not changed'
+  porque:
+    es: Ha cambiado lo que copia `#include`.
+    en: What `#include` copies has changed.
+pistas:
+- es: ¿Qué sabe `main.o` del tipo?
+  en: What does `main.o` know about the type?
+explicacion:
+  es: 'Con un tipo opaco no haría falta: `main.c` solo maneja punteros.'
+  en: 'With an opaque type it would not be needed: `main.c` only handles pointers.'

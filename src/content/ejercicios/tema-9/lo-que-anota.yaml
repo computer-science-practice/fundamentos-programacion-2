@@ -1,0 +1,33 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- representacion-de-un-tipo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// medidas.h\n#ifndef MEDIDAS_H\n#define MEDIDAS_H\n\ntypedef struct {\n  int n;\n  int suma;\n\
+    \  int mayor;\n} tMedidas;\n\nvoid vaciar(tMedidas *t);\nvoid anotar(tMedidas *t, int x);\n\n/* Pre:\
+    \ t->n > 0 */\nint media(const tMedidas *t);\n\n#endif\n\n//// medidas.c\n#include \"medidas.h\"\n\
+    \nvoid vaciar(tMedidas *t) {\n  t->n = 0;\n  t->suma = 0;\n  t->mayor = 0;\n}\n\nvoid anotar(tMedidas\
+    \ *t, int x) {\n  if (t->n == 0 || x > t->mayor) {\n    t->mayor = x;\n  }\n  t->suma = t->suma +\
+    \ x;\n  t->n++;\n}\n\nint media(const tMedidas *t) {\n  return t->suma / t->n;\n}\n\n//// main.c\n\
+    #include <stdio.h>\n#include \"medidas.h\"\n\nint main(void) {\n  tMedidas t;\n  vaciar(&t);\n  anotar(&t,\
+    \ -8);\n  anotar(&t, -2);\n  anotar(&t, -5);\n  printf(\"%d %d %d\\n\", t.n, t.mayor, media(&t));\n\
+    \  return 0;\n}\n"
+  en: "//// readings.h\n#ifndef READINGS_H\n#define READINGS_H\n\ntypedef struct {\n  int n;\n  int sum;\n\
+    \  int largest;\n} tReadings;\n\nvoid clear(tReadings *t);\nvoid record(tReadings *t, int x);\n\n\
+    /* Pre: t->n > 0 */\nint average(const tReadings *t);\n\n#endif\n\n//// readings.c\n#include \"readings.h\"\
+    \n\nvoid clear(tReadings *t) {\n  t->n = 0;\n  t->sum = 0;\n  t->largest = 0;\n}\n\nvoid record(tReadings\
+    \ *t, int x) {\n  if (t->n == 0 || x > t->largest) {\n    t->largest = x;\n  }\n  t->sum = t->sum\
+    \ + x;\n  t->n++;\n}\n\nint average(const tReadings *t) {\n  return t->sum / t->n;\n}\n\n//// main.c\n\
+    #include <stdio.h>\n#include \"readings.h\"\n\nint main(void) {\n  tReadings t;\n  clear(&t);\n  record(&t,\
+    \ -8);\n  record(&t, -2);\n  record(&t, -5);\n  printf(\"%d %d %d\\n\", t.n, t.largest, average(&t));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: La primera medida siempre entra en `mayor`.
+  en: The first reading always goes into `largest`.
+explicacion:
+  es: 'No se guardan las medidas, solo lo que hace falta para responder: cuántas, la suma y la mayor.'
+  en: 'The readings are not kept, only what is needed to answer: how many, the sum and the largest.'

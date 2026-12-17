@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-privada
+enunciado:
+  es: ¿Para qué se pone `static` delante de una función?
+  en: What is `static` put in front of a function for?
+opciones:
+- texto:
+    es: Para que solo se use en su archivo
+    en: So that it is only used in its file
+  correcta: true
+  porque:
+    es: Es una función privada del módulo.
+    en: It is a private function of the module.
+- texto:
+    es: Para que no cambie sus parámetros
+    en: So that it does not change its parameters
+  porque:
+    es: Eso es `const`.
+    en: That is `const`.
+- texto:
+    es: Para poder ponerla en la cabecera
+    en: So that it can be put in the header
+  porque:
+    es: 'Al revés: no se pone ahí.'
+    en: 'The other way round: it is not put there.'
+- texto:
+    es: Para que vaya más rápida
+    en: So that it is faster
+  porque:
+    es: No es su función.
+    en: That is not what it is for.
+pistas:
+- es: ¿Quién puede llamarla?
+  en: Who can call it?
+explicacion:
+  es: Lo que no se ve desde fuera se puede cambiar sin avisar a nadie.
+  en: What cannot be seen from outside can be changed without telling anyone.

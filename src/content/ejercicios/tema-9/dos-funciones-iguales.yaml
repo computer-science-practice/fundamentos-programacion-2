@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- funcion-privada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// precio.h\n#ifndef PRECIO_H\n#define PRECIO_H\n\nint precio(int n);\n\n#endif\n\n//// precio.c\n\
+    #include \"precio.h\"\n\nstatic int extra(int n) {\n  return n * 2;\n}\n\nint precio(int n) {\n  return\
+    \ 10 + extra(n);\n}\n\n//// main.c\n#include <stdio.h>\n#include \"precio.h\"\n\nstatic int extra(int\
+    \ n) {\n  return n + 1;\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", precio(4), extra(4));\n  return\
+    \ 0;\n}\n"
+  en: "//// price.h\n#ifndef PRICE_H\n#define PRICE_H\n\nint price(int n);\n\n#endif\n\n//// price.c\n\
+    #include \"price.h\"\n\nstatic int extra(int n) {\n  return n * 2;\n}\n\nint price(int n) {\n  return\
+    \ 10 + extra(n);\n}\n\n//// main.c\n#include <stdio.h>\n#include \"price.h\"\n\nstatic int extra(int\
+    \ n) {\n  return n + 1;\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", price(4), extra(4));\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: ¿A qué `extra` llama cada archivo?
+  en: Which `extra` does each file call?
+explicacion:
+  es: 'Cada archivo usa la suya: por el `static`, no se ven desde fuera y no chocan.'
+  en: 'Each file uses its own: because of `static`, they cannot be seen from outside and do not clash.'

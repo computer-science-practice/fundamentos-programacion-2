@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- invariante-de-la-representacion
+enunciado:
+  es: Un tipo guarda una lista con los campos `primero`, `ultimo` y `n`. ¿Qué se cumple siempre?
+  en: A type stores a list with the fields `first`, `last` and `n`. What always holds?
+opciones:
+- texto:
+    es: '`primero` y `ultimo` son distintos'
+    en: '`first` and `last` are different'
+  porque:
+    es: Con un solo nodo son el mismo.
+    en: With a single node they are the same.
+- texto:
+    es: '`ultimo->sig` no es `NULL`'
+    en: '`last->next` is not `NULL`'
+  porque:
+    es: 'Al revés: el último no tiene siguiente.'
+    en: 'The other way round: the last one has no next.'
+- texto:
+    es: '`n` es mayor que 0'
+    en: '`n` is greater than 0'
+  porque:
+    es: La lista puede estar vacía.
+    en: The list may be empty.
+- texto:
+    es: '`n` es 0 justo cuando `primero` es `NULL`'
+    en: '`n` is 0 exactly when `first` is `NULL`'
+  correcta: true
+  porque:
+    es: Los dos campos dicen lo mismo de la lista vacía.
+    en: Both fields say the same about the empty list.
+pistas:
+- es: Prueba con la lista vacía y con un solo nodo.
+  en: Try with the empty list and with a single node.
+explicacion:
+  es: Tiene que valer en todos los casos, también en los extremos.
+  en: It has to hold in every case, the extreme ones too.

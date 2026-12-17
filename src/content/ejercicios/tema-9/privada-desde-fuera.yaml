@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-privada
+enunciado:
+  es: '`valido` está en `rifa.c` con `static` delante. ¿Qué pasa si `main.c` la llama?'
+  en: '`valid` is in `raffle.c` with `static` in front. What happens if `main.c` calls it?'
+opciones:
+- texto:
+    es: Funciona si se incluye `rifa.h`
+    en: It works if `raffle.h` is included
+  porque:
+    es: La cabecera no la nombra.
+    en: The header does not mention it.
+- texto:
+    es: 'No se puede: solo se ve en `rifa.c`'
+    en: 'It cannot: it can only be seen in `raffle.c`'
+  correcta: true
+  porque:
+    es: Para eso sirve `static` en una función.
+    en: That is what `static` is for in a function.
+- texto:
+    es: Funciona, porque los dos se enlazan juntos
+    en: It works, because the two are linked together
+  porque:
+    es: '`static` la esconde también al enlazador.'
+    en: '`static` hides it from the linker too.'
+- texto:
+    es: Funciona, pero siempre devuelve lo mismo
+    en: It works, but it always returns the same
+  porque:
+    es: '`static` no quiere decir que el resultado no cambie.'
+    en: '`static` does not mean that the result does not change.'
+pistas:
+- es: ¿Para quién es esa función?
+  en: Who is that function for?
+explicacion:
+  es: Así se puede cambiar o quitar sin mirar los demás archivos.
+  en: That way it can be changed or removed without looking at the other files.

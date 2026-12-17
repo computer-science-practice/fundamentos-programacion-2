@@ -1,0 +1,48 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- invariante-de-la-representacion
+enunciado:
+  es: Completa el programa para que el reloj siga siempre en una hora válida.
+  en: Complete the program so that it keeps the clock at a valid time.
+lenguaje: c
+programa:
+  es: "//// reloj.h\n#ifndef RELOJ_H\n#define RELOJ_H\n\ntypedef struct {\n  int h;\n  int m;\n} tReloj;\n\
+    \n/* Pre: 0 <= h < 24, 0 <= m < 60 */\nvoid poner(tReloj *r, int h, int m);\n\n/* Pre: k >= 0 */\n\
+    void avanzar(tReloj *r, int k);\n\nint horas(const tReloj *r);\nint minutos(const tReloj *r);\n\n\
+    #endif\n\n//// reloj.c\n#include \"reloj.h\"\n\n/* Inv: 0 <= h < 24, 0 <= m < 60 */\n\nvoid poner(tReloj\
+    \ *r, int h, int m) {\n  r->h = h;\n  r->m = m;\n}\n\nvoid avanzar(tReloj *r, int k) {\n  int t =\
+    \ r->h * 60 + r->m + k;\n  r->h = ____;\n  r->m = ____;\n}\n\nint horas(const tReloj *r) {\n  return\
+    \ r->h;\n}\n\nint minutos(const tReloj *r) {\n  return r->m;\n}\n\n//// main.c\n#include <stdio.h>\n\
+    #include \"reloj.h\"\n\nint main(void) {\n  tReloj r;\n  int h, m, k;\n  scanf(\"%d %d %d\", &h, &m,\
+    \ &k);\n  poner(&r, h, m);\n  avanzar(&r, k);\n  printf(\"%d %d\\n\", horas(&r), minutos(&r));\n \
+    \ return 0;\n}\n"
+  en: "//// clock.h\n#ifndef CLOCK_H\n#define CLOCK_H\n\ntypedef struct {\n  int h;\n  int m;\n} tClock;\n\
+    \n/* Pre: 0 <= h < 24, 0 <= m < 60 */\nvoid set(tClock *r, int h, int m);\n\n/* Pre: k >= 0 */\nvoid\
+    \ advance(tClock *r, int k);\n\nint hours(const tClock *r);\nint minutes(const tClock *r);\n\n#endif\n\
+    \n//// clock.c\n#include \"clock.h\"\n\n/* Inv: 0 <= h < 24, 0 <= m < 60 */\n\nvoid set(tClock *r,\
+    \ int h, int m) {\n  r->h = h;\n  r->m = m;\n}\n\nvoid advance(tClock *r, int k) {\n  int t = r->h\
+    \ * 60 + r->m + k;\n  r->h = ____;\n  r->m = ____;\n}\n\nint hours(const tClock *r) {\n  return r->h;\n\
+    }\n\nint minutes(const tClock *r) {\n  return r->m;\n}\n\n//// main.c\n#include <stdio.h>\n#include\
+    \ \"clock.h\"\n\nint main(void) {\n  tClock r;\n  int h, m, k;\n  scanf(\"%d %d %d\", &h, &m, &k);\n\
+    \  set(&r, h, m);\n  advance(&r, k);\n  printf(\"%d %d\\n\", hours(&r), minutes(&r));\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - t / 60 % 24
+  - t % 60
+  en:
+  - t / 60 % 24
+  - t % 60
+casos:
+- 22 45 140
+- 10 0 59
+- 0 0 1440
+- 23 59 1
+- 5 30 3000
+pistas:
+- es: Al acabar, `h` tiene que estar entre 0 y 23, y `m`, entre 0 y 59.
+  en: At the end, `h` must be between 0 and 23, and `m`, between 0 and 59.
+explicacion:
+  es: Cada operación deja los campos cumpliendo la condición, también al pasar de las 24:00.
+  en: Each operation leaves the fields meeting the condition, also when going past 24:00.

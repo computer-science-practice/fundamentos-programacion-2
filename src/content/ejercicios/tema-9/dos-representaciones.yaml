@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- representacion-de-un-tipo
+- cambiar-la-representacion
+enunciado:
+  es: Se guarda qué asientos de un cine de 300 están ocupados y casi siempre se pregunta por un asiento
+    concreto. ¿Cómo conviene guardarlo?
+  en: You store which seats of a 300-seat cinema are taken and nearly always ask about a particular seat.
+    How should it be stored?
+opciones:
+- texto:
+    es: Un vector sin orden con los ocupados
+    en: An unsorted array with the taken ones
+  porque:
+    es: También hay que recorrerlo.
+    en: It also has to be gone through.
+- texto:
+    es: 300 marcas de sí o no, una por asiento
+    en: 300 yes or no marks, one per seat
+  correcta: true
+  porque:
+    es: 'Se mira una casilla: $O(1)$.'
+    en: 'One box is looked at: $O(1)$.'
+- texto:
+    es: Cuántos hay ocupados
+    en: How many are taken
+  porque:
+    es: No dice cuáles.
+    en: It does not say which ones.
+- texto:
+    es: Una lista enlazada con los ocupados
+    en: A linked list with the taken ones
+  porque:
+    es: Para cada pregunta hay que recorrerla.
+    en: It has to be gone through for each question.
+pistas:
+- es: ¿Qué pregunta se hace más?
+  en: Which question is asked most?
+explicacion:
+  es: La representación se elige por las operaciones que más se usan.
+  en: The representation is chosen according to the operations used most.

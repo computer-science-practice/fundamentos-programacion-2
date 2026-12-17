@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- compilar-por-partes
+- archivo-de-cabecera
+enunciado:
+  es: ¿Qué pasa si `main.c` pone `#include "rifa.c"` y además se compilan los dos archivos?
+  en: What happens if `main.c` has `#include "raffle.c"` and both files are compiled as well?
+opciones:
+- texto:
+    es: 'Nada: es lo mismo que incluir la cabecera'
+    en: 'Nothing: it is the same as including the header'
+  porque:
+    es: La cabecera solo tiene prototipos, que se pueden repetir.
+    en: The header only has prototypes, which can be repeated.
+- texto:
+    es: 'No se puede incluir un `.c`: es un error de escritura'
+    en: 'A `.c` cannot be included: it is a syntax error'
+  porque:
+    es: '`#include` copia cualquier archivo de texto.'
+    en: '`#include` copies any text file.'
+- texto:
+    es: El programa va más rápido
+    en: The program runs faster
+  porque:
+    es: No llega a haber programa.
+    en: There is no program at all.
+- texto:
+    es: Al enlazar, cada función está dos veces
+    en: When linking, each function is there twice
+  correcta: true
+  porque:
+    es: Una copia en cada `.o`.
+    en: One copy in each `.o`.
+pistas:
+- es: ¿Qué hace `#include` con lo que hay en el archivo?
+  en: What does `#include` do with what is in the file?
+explicacion:
+  es: Se incluyen los `.h`, y los `.c` se dan al compilador.
+  en: The `.h` files are included, and the `.c` files are given to the compiler.

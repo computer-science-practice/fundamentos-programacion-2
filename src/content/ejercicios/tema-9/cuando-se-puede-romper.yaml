@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- invariante-de-la-representacion
+enunciado:
+  es: ¿Cuándo puede dejar de cumplirse la invariante de la representación?
+  en: When may the invariant of the representation stop holding?
+opciones:
+- texto:
+    es: Cuando la precondición no se usa
+    en: When the precondition is not used
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Nunca, ni siquiera un momento
+    en: Never, not even for a moment
+  porque:
+    es: Insertar en orden, por ejemplo, pasa por un momento con un dato repetido.
+    en: Inserting in order, for example, goes through a moment with a repeated item.
+- texto:
+    es: Entre dos operaciones
+    en: Between two operations
+  porque:
+    es: Ahí es cuando tiene que cumplirse.
+    en: That is when it has to hold.
+- texto:
+    es: Durante una operación, antes de que acabe
+    en: During an operation, before it ends
+  correcta: true
+  porque:
+    es: Por ejemplo, mientras se hace hueco en un vector.
+    en: For example, while making room in an array.
+pistas:
+- es: Piensa en meter un dato en medio de un vector ordenado.
+  en: Think of adding an item in the middle of a sorted array.
+explicacion:
+  es: Se cumple al empezar y al acabar cada operación.
+  en: It holds at the start and at the end of each operation.

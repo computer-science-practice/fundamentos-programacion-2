@@ -1,0 +1,34 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- representacion-de-un-tipo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// reloj.h\n#ifndef RELOJ_H\n#define RELOJ_H\n\ntypedef struct {\n  int total;\n} tReloj;\n\n\
+    /* Pre: 0 <= h < 24, 0 <= m < 60 */\nvoid poner(tReloj *r, int h, int m);\n\n/* Pre: k >= 0 */\nvoid\
+    \ avanzar(tReloj *r, int k);\n\nint horas(const tReloj *r);\nint minutos(const tReloj *r);\n\n#endif\n\
+    \n//// reloj.c\n#include \"reloj.h\"\n\n/* Inv: 0 <= total < 1440 */\n\nvoid poner(tReloj *r, int\
+    \ h, int m) {\n  r->total = h * 60 + m;\n}\n\nvoid avanzar(tReloj *r, int k) {\n  r->total = (r->total\
+    \ + k) % 1440;\n}\n\nint horas(const tReloj *r) {\n  return r->total / 60;\n}\n\nint minutos(const\
+    \ tReloj *r) {\n  return r->total % 60;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"reloj.h\"\
+    \n\nint main(void) {\n  tReloj r;\n  int h, m, k;\n  scanf(\"%d %d %d\", &h, &m, &k);\n  poner(&r,\
+    \ h, m);\n  avanzar(&r, k);\n  printf(\"%d %d\\n\", horas(&r), minutos(&r));\n  return 0;\n}\n"
+  en: "//// clock.h\n#ifndef CLOCK_H\n#define CLOCK_H\n\ntypedef struct {\n  int total;\n} tClock;\n\n\
+    /* Pre: 0 <= h < 24, 0 <= m < 60 */\nvoid set(tClock *r, int h, int m);\n\n/* Pre: k >= 0 */\nvoid\
+    \ advance(tClock *r, int k);\n\nint hours(const tClock *r);\nint minutes(const tClock *r);\n\n#endif\n\
+    \n//// clock.c\n#include \"clock.h\"\n\n/* Inv: 0 <= total < 1440 */\n\nvoid set(tClock *r, int h,\
+    \ int m) {\n  r->total = h * 60 + m;\n}\n\nvoid advance(tClock *r, int k) {\n  r->total = (r->total\
+    \ + k) % 1440;\n}\n\nint hours(const tClock *r) {\n  return r->total / 60;\n}\n\nint minutes(const\
+    \ tClock *r) {\n  return r->total % 60;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"clock.h\"\
+    \n\nint main(void) {\n  tClock r;\n  int h, m, k;\n  scanf(\"%d %d %d\", &h, &m, &k);\n  set(&r, h,\
+    \ m);\n  advance(&r, k);\n  printf(\"%d %d\\n\", hours(&r), minutes(&r));\n  return 0;\n}\n"
+entrada: 23 50 25
+pistas:
+- es: 23:50 son 1430 minutos desde las 0:00.
+  en: 23:50 is 1430 minutes since 0:00.
+explicacion:
+  es: '1430 + 25 = 1455, y 1455 % 1440 = 15: las 0:15.'
+  en: '1430 + 25 = 1455, and 1455 % 1440 = 15: 0:15.'

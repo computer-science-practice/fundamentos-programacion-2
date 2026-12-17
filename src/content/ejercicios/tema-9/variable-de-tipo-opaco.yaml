@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-opaco
+enunciado:
+  es: La cabecera solo dice `typedef struct rifa tRifa;`. ¿Cuál de estas líneas no puede estar en `main.c`?
+  en: The header only says `typedef struct raffle tRaffle;`. Which of these lines cannot be in `main.c`?
+opciones:
+- texto:
+    es: '`tRifa *r = crear();`'
+    en: '`tRaffle *r = create();`'
+  porque:
+    es: Es la forma normal de tener una.
+    en: It is the usual way to have one.
+- texto:
+    es: '`tRifa *r;`'
+    en: '`tRaffle *r;`'
+  porque:
+    es: Un puntero ocupa lo mismo apunte a lo que apunte.
+    en: A pointer takes up the same whatever it points to.
+- texto:
+    es: '`borrar(r);`'
+    en: '`destroy(r);`'
+  porque:
+    es: Es una operación de la cabecera.
+    en: It is an operation in the header.
+- texto:
+    es: '`tRifa r;`'
+    en: '`tRaffle r;`'
+  correcta: true
+  porque:
+    es: Para reservar el sitio hay que saber cuánto ocupa, y los campos están en el `.c`.
+    en: To set aside the space you have to know how big it is, and the fields are in the `.c`.
+pistas:
+- es: ¿Qué línea necesita saber el tamaño?
+  en: Which line needs to know the size?
+explicacion:
+  es: Por eso un tipo opaco siempre trae una operación que reserva y otra que libera.
+  en: That is why an opaque type always comes with one operation that allocates and another that frees.

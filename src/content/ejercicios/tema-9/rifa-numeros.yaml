@@ -1,0 +1,42 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- tipo-opaco
+- funcion-privada
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "//// rifa.h\n#ifndef RIFA_H\n#define RIFA_H\n\n#include <stdbool.h>\n#define MAXIMO 20\n\ntypedef\
+    \ struct rifa tRifa;\n\ntRifa *crear(void);\nvoid borrar(tRifa *r);\nbool vender(tRifa *r, int numero);\n\
+    int vendidos(const tRifa *r);\n\n#endif\n\n//// rifa.c\n#include <stdlib.h>\n#include \"rifa.h\"\n\
+    \nstruct rifa {\n  bool vendido[MAXIMO];\n  int n;\n};\n\nstatic bool valido(int numero) {\n  return\
+    \ 0 <= numero && numero < MAXIMO;\n}\n\ntRifa *crear(void) {\n  tRifa *r = malloc(sizeof(tRifa));\n\
+    \  int i;\n  if (r != NULL) {\n    for (i = 0; i < MAXIMO; i++) {\n      r->vendido[i] = false;\n\
+    \    }\n    r->n = 0;\n  }\n  return r;\n}\n\nvoid borrar(tRifa *r) {\n  free(r);\n}\n\nbool vender(tRifa\
+    \ *r, int numero) {\n  if (!valido(numero) || r->vendido[numero]) {\n    return false;\n  }\n  r->vendido[numero]\
+    \ = true;\n  r->n++;\n  return true;\n}\n\nint vendidos(const tRifa *r) {\n  return r->n;\n}\n\n////\
+    \ main.c\n#include <stdio.h>\n#include \"rifa.h\"\n\nint main(void) {\n  tRifa *r = crear();\n  int\
+    \ x;\n  if (r == NULL) {\n    return 1;\n  }\n  while (scanf(\"%d\", &x) == 1) {\n    printf(\"%d\
+    \ \", vender(r, x));\n  }\n  printf(\"%d\\n\", vendidos(r));\n  borrar(r);\n  return 0;\n}\n"
+  en: "//// raffle.h\n#ifndef RAFFLE_H\n#define RAFFLE_H\n\n#include <stdbool.h>\n#define MAXIMUM 20\n\
+    \ntypedef struct raffle tRaffle;\n\ntRaffle *create(void);\nvoid destroy(tRaffle *r);\nbool sell(tRaffle\
+    \ *r, int number);\nint soldCount(const tRaffle *r);\n\n#endif\n\n//// raffle.c\n#include <stdlib.h>\n\
+    #include \"raffle.h\"\n\nstruct raffle {\n  bool sold[MAXIMUM];\n  int n;\n};\n\nstatic bool valid(int\
+    \ number) {\n  return 0 <= number && number < MAXIMUM;\n}\n\ntRaffle *create(void) {\n  tRaffle *r\
+    \ = malloc(sizeof(tRaffle));\n  int i;\n  if (r != NULL) {\n    for (i = 0; i < MAXIMUM; i++) {\n\
+    \      r->sold[i] = false;\n    }\n    r->n = 0;\n  }\n  return r;\n}\n\nvoid destroy(tRaffle *r)\
+    \ {\n  free(r);\n}\n\nbool sell(tRaffle *r, int number) {\n  if (!valid(number) || r->sold[number])\
+    \ {\n    return false;\n  }\n  r->sold[number] = true;\n  r->n++;\n  return true;\n}\n\nint soldCount(const\
+    \ tRaffle *r) {\n  return r->n;\n}\n\n//// main.c\n#include <stdio.h>\n#include \"raffle.h\"\n\nint\
+    \ main(void) {\n  tRaffle *r = create();\n  int x;\n  if (r == NULL) {\n    return 1;\n  }\n  while\
+    \ (scanf(\"%d\", &x) == 1) {\n    printf(\"%d \", sell(r, x));\n  }\n  printf(\"%d\\n\", soldCount(r));\n\
+    \  destroy(r);\n  return 0;\n}\n"
+entrada: 4 7 4 20
+pistas:
+- es: ¿Cuándo devuelve `vender` falso?
+  en: When does `sell` return false?
+explicacion:
+  es: 'El segundo 4 ya está vendido y el 20 no es válido: hay números del 0 al 19.'
+  en: 'The second 4 is already sold and 20 is not valid: there are numbers from 0 to 19.'
