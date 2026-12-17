@@ -1,0 +1,73 @@
+# Fundamentos de la Programación II
+
+Asignatura de Fundamentos de la Programación II de **Computer Science Practice**, un proyecto con
+material de refuerzo para el Grado en Ingeniería Informática. Continúa
+[Fundamentos de la Programación](https://github.com/computer-science-practice/fundamentos-programacion):
+pensar los programas antes de escribirlos, saber cuánto tardan y repartirlos en piezas. Cada algoritmo se
+ve en pseudocódigo y al lado en C. El contenido sigue los planes de estudio de las universidades
+españolas.
+
+Web: https://computer-science-practice.github.io/fundamentos-programacion-2/
+
+## Contenido
+
+| Sección | Qué incluye |
+|---|---|
+| Temario | Explicación completa de cada tema, con ejemplos propios. |
+| Conceptos | Una ficha por concepto: definiciones, técnicas, métodos… |
+| Resumen | Versión condensada de cada tema, para repasar. |
+| Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
+
+Todo está en español y en inglés. El español es la versión de referencia. Los temas se publican uno a
+uno.
+
+## Temario
+
+Once temas en cuatro bloques:
+
+**Diseñar antes de programar**
+
+1. Punteros, memoria y listas
+2. Precondiciones y postcondiciones
+3. Diseño descendente
+
+**Recursividad**
+
+4. Clases de recursividad
+5. De la recursividad al bucle
+
+**El coste de los algoritmos**
+
+6. Cuánto tarda un programa
+7. El coste de la recursividad
+8. Ordenar más rápido
+
+**Construir con tipos abstractos**
+
+9. Tipos abstractos y programas en varios archivos
+10. Listas dobles
+11. Estructuras dentro de estructuras
+
+## Estructura
+
+```
+src/content/docs/        ← páginas en español
+src/content/docs/en/     ← las mismas páginas en inglés
+src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
+astro.config.mjs         ← configuración de la asignatura
+```
+
+La configuración común, el encabezado, el pie, las fórmulas, el intérprete de
+pseudocódigo y de C y el despliegue vienen del repositorio compartido [toolkit](https://github.com/computer-science-practice/toolkit).
+
+## Despliegue
+
+Cada cambio que llega a `main` publica la web en GitHub Pages automáticamente.
+
+## Licencia
+
+- **Contenido** (todo lo que hay en `src/content/`: temario, conceptos, resúmenes, ejercicios y
+  exámenes): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)
+  ([texto legal](LICENSE-CONTENT)). Puedes compartirlo y adaptarlo citando a Computer Science
+  Practice, sin fines comerciales y con la misma licencia.
+- **Código** (el resto): [licencia MIT](LICENSE).

@@ -1,0 +1,73 @@
+# Programming Fundamentals II
+
+The Programming Fundamentals II subject of **Computer Science Practice**, a project with study material for
+the Computer Engineering degree. It continues
+[Programming Fundamentals](https://github.com/computer-science-practice/fundamentos-programacion): thinking
+programs through before writing them, knowing how long they take and dividing them into pieces. Each
+algorithm comes in pseudocode and next to it in C. The content follows the curricula of Spanish
+universities.
+
+Website: https://computer-science-practice.github.io/fundamentos-programacion-2/en/
+
+## Content
+
+| Section | What it includes |
+|---|---|
+| Lessons | A full explanation of each topic, with original examples. |
+| Concepts | One card per concept: definitions, techniques, methods… |
+| Summary | A condensed version of each topic, for revision. |
+| References | Where the material comes from, with the subject bibliography. |
+
+Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
+time.
+
+## Syllabus
+
+Eleven topics in four blocks:
+
+**Design before programming**
+
+1. Pointers, memory and lists
+2. Preconditions and postconditions
+3. Top-down design
+
+**Recursion**
+
+4. Kinds of recursion
+5. From recursion to loops
+
+**The cost of algorithms**
+
+6. How long a program takes
+7. The cost of recursion
+8. Faster sorting
+
+**Building with abstract types**
+
+9. Abstract types and programs in several files
+10. Doubly linked lists
+11. Structures inside structures
+
+## Structure
+
+```
+src/content/docs/        ← pages in Spanish
+src/content/docs/en/     ← the same pages in English
+src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+astro.config.mjs         ← subject configuration
+```
+
+The shared configuration, header, footer, formulas, pseudocode and C interpreter and deployment come from the shared
+[toolkit](https://github.com/computer-science-practice/toolkit) repository.
+
+## Deployment
+
+Every change that reaches `main` publishes the site to GitHub Pages automatically.
+
+## Licence
+
+- **Content** (everything in `src/content/`: lessons, concepts, summaries, exercises and
+  exams): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
+  ([legal code](LICENSE-CONTENT)). You may share and adapt it with credit to Computer Science
+  Practice, for non-commercial purposes and under the same licence.
+- **Code** (everything else): [MIT licence](LICENSE).
