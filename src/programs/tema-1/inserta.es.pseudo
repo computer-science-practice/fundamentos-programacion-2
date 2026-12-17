@@ -1,0 +1,32 @@
+type
+  tNodo = record
+    dato: integer;
+    sig: pointer to tNodo;
+  end record
+end type
+
+action insertarPrimero(inout primero: pointer to tNodo, x: integer)
+  var
+    n: pointer to tNodo;
+  end var
+  alloc(n);
+  n^.dato := x;
+  n^.sig := primero;
+  primero := n;
+end action
+
+algorithm dosDatos
+  var
+    lista, p: pointer to tNodo;
+  end var
+  lista := null;
+  insertarPrimero(lista, 8);
+  insertarPrimero(lista, 3);
+  while lista ≠ null do
+    p := lista;
+    writeInteger(p^.dato);
+    writeString("\n");
+    lista := p^.sig;
+    free(p);
+  end while
+end algorithm

@@ -10,7 +10,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Diseñar antes de programar
 
-1. Punteros, memoria y listas
+1. [Punteros, memoria y listas](tema-1/)
 2. Precondiciones y postcondiciones
 3. Diseño descendente
 

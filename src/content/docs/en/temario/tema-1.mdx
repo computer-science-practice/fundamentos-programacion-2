@@ -1,0 +1,171 @@
+---
+title: 'Topic 1. Pointers, memory and lists'
+description: Review of pointers, dynamic memory and linked lists, with what was missing. Pointers to pointers, shallow and deep copies, and how to reverse a list.
+sidebar:
+  label: '1. Pointers, memory and lists'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '@computer-science-practice/toolkit/programming/components/Memoria.astro';
+import Paralelo from '@computer-science-practice/toolkit/programming/components/Paralelo.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Almost everything in this subject is built from three pieces: pointers, memory that is requested and given back, and lists. You already know them from [Programming Fundamentals](https://computer-science-practice.github.io/fundamentos-programacion/en/), and they are not explained from scratch again here.
+
+This topic does two things: it checks that they are still fresh, and it adds the little that is missing to use them with ease.
+
+## Check yourself
+
+Try to answer without looking. Where you hesitate, the link on the right takes you to what is worth reviewing.
+
+| Can you say…? | Review |
+|---|---|
+| what the difference is between `p`, `*p` and `&p` | [[fundamentos-programacion/contenido-de-un-puntero\|Dereferencing]] |
+| what `q = p;` does and what `*q = *p;` does | [[fundamentos-programacion/dos-punteros-un-dato\|Two pointers to the same data]] |
+| why `scanf` has an `&` | [[fundamentos-programacion/paso-por-referencia\|Pass by reference]] |
+| when you write `t.field` and when `t->field` | [[fundamentos-programacion/puntero-a-estructura\|Pointer to a structure]] |
+| what a `const` in a header promises | [[fundamentos-programacion/puntero-constante\|Read-only pointer]] |
+| what `malloc` returns if there is no memory left | [[fundamentos-programacion/comprobar-la-reserva\|Checking the allocation]] |
+| what a memory leak is | [[fundamentos-programacion/fuga-de-memoria\|Memory leak]] |
+| how a list is traversed and how you know it has ended | [[fundamentos-programacion/recorrer-una-lista\|Traversing a list]] |
+| why removing a node needs the previous one | [[fundamentos-programacion/borrar-un-nodo\|Removing a node]] |
+
+## Three questions for each pointer
+
+When a program with pointers goes wrong, it is almost always because someone could not answer one of these three:
+
+1. **Where does it point now?** To a variable, to reserved memory, to nothing (`NULL`) or to a place that is no longer valid.
+2. **Who else points there?** If there is another one, the changes made through one are seen through the other.
+3. **Who has to free it?** Only what came out of `malloc`, and only once.
+
+Put them to the test. What does this program write?
+
+<Programa nombre="tema-1/flechas" />
+
+This is the memory just before writing:
+
+<Memoria nombre="tema-1/flechas" lenguaje="c" linea={15} pie="p and q point to the same variable. r points to a separate place, with a copy of the 4." />
+
+`p` and `q` lead to `n`, so `*q = 9` changes `n`, and also what is seen from `p`. In contrast, `*r = *p` copied the **value** there was at that moment, a 4, to another place. And the only `free` is for `r`: `n` is a normal variable and nobody reserved it.
+
+Drawing it by hand is the best way to answer the first two questions. For the third, what works is writing it in a comment next to the function that reserves the memory.
+
+## When what changes is a pointer
+
+<Explica concepto="puntero-a-puntero">
+
+In C, a function receives copies. For it to change a variable of its caller, it is given the address. The rule holds for any type, **also if the variable is a pointer**:
+
+| What has to change | What the function receives | The call |
+|---|---|---|
+| An integer, `int n` | `int *x` | `f(&n)` |
+| A structure, `tList l` | `tList *l` | `f(&l)` |
+| A pointer, `tNode *list` | `tNode **p` | `f(&list)` |
+
+The third case is a **pointer to a pointer**. It appears, for example, if the list is stored only as the address of its first node. Inserting at the front changes that address, so the function has to be able to reach it:
+
+<Paralelo nombre="tema-1/inserta" grupos="0:3 1:0 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:0 1:1 0:1 1:1 1:1 1:1 0:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+<Memoria nombre="tema-1/inserta" lenguaje="c" linea={15} vez={2} pie="The 3 is being inserted. first points to main's variable list, not to a node. The last change is missing: making list point to the new one." />
+
+In pseudocode there is nothing new: it is an `inout` parameter, like any other. It is C that forces you to add the second star.
+
+Inside the function there are three levels. Read them slowly:
+
+| You write | It is |
+|---|---|
+| `first` | The address of the variable `list` |
+| `*first` | `list` itself: the address of the first node |
+| `(*first)->item` | The item in the first node |
+
+The parentheses in the last one are needed, because the arrow is applied before the asterisk.
+
+And if you write just one star? With `void insertFirst(tNode *first, int x)`, the function changes its copy. On return, `list` still has its old value, and the new node has been lost without being freed. The compiler does not complain.
+
+</Explica>
+
+There are two other ways to get the same without two stars:
+
+- **Returning the new pointer**: `list = insertFirst(list, 8);`. It works, but you have to remember to store it in every call.
+- **Putting the pointer in a structure**: a `tList` with the field `first`, and passing `tList *`. Whoever uses the list only sees a variable of type `tList`, and if one day something else has to be stored, a field is added and the calls do not change.
+
+The structure is the one used in the rest of the subject. You will see the two stars in other people's programs and in functions that reserve something and hand it over through a parameter.
+
+## Copying what has pointers
+
+<Explica concepto="copia-profunda">
+
+With an integer, `b = a;` leaves two independent items. With a list, it does not. This program changes `b` and looks at `a`:
+
+<Programa nombre="tema-1/compartida" />
+
+It writes 100. The assignment has copied the structure, which inside only has an address:
+
+<Memoria nombre="tema-1/compartida" lenguaje="c" linea={22} pie="After b = a there are two starts, but a single node." />
+
+It is a **shallow copy**: the pointers are copied and what is at the other end is shared. It brings two problems. What is changed on one side shows up on the other, and if both are cleared, the same nodes are freed twice.
+
+To have two real lists you need a **deep copy**: a new node for each node, with the same item.
+
+<Programa nombre="tema-1/duplicar" />
+
+<Memoria nombre="tema-1/duplicar" lenguaje="c" linea={71} pie="After duplicating, each list has its own nodes." />
+
+Three details of `duplicate`:
+
+- **The pointer `last`** is there to insert at the end, so that the copy keeps the same order. Inserting at the front would leave it reversed.
+- **If memory runs out halfway**, it does not leave an incomplete list: it frees what it had and reports it with `false`.
+- **Both lists have to be cleared** at the end, because each one has its own nodes.
+
+"Deep" means all the way down. If each node held a text with its own allocation, copying the nodes would not be enough: each text would also have to be reserved and copied.
+
+</Explica>
+
+Sharing is not always wrong. Sometimes two parts of a program have to see the same data. What must not happen is sharing **without knowing it**. If you share on purpose, decide who frees it and write it down.
+
+## A complete exercise with lists
+
+<Explica concepto="invertir-una-lista">
+
+Reversing a list brings all of the above together. There is nothing to reserve or free, and not a single item to move: it is enough for each node to point to the one before.
+
+The problem is that as soon as `p->next` points backwards, the way forward is lost. That is why **three pointers** are needed:
+
+- `done`: the start of the part that is already reversed.
+- `p`: the node to deal with now.
+- `rest`: the next one, saved before changing the arrow.
+
+<Programa nombre="tema-1/invertir" />
+
+With 1, 2, 3 and 4, at the start of the third pass there are two pieces:
+
+<Memoria nombre="tema-1/invertir" lenguaje="c" linea={18} vez={3} pie="From done you see 2 and 1, already reversed. From p, 3 and 4, which have not been touched yet." />
+
+This is true at the start of **every** pass: `done` is the reversed part, `p` is what is left, and between the two they have all the nodes. At the beginning, `done` is empty. At the end, the empty one is `p`, and so the whole list is in `done`.
+
+The four lines of the loop go in that order. If `p->next` is changed before saving `rest`, the rest of the list is lost.
+
+With the empty list, the loop is not entered. With a single node there is one pass and it stays the same. No `if` is needed.
+
+</Explica>
+
+## Before you call a function finished
+
+Every time you write a function with pointers, go through this list:
+
+1. **The hard cases.** Empty list, a single node, the first and the last.
+2. **Each `->`.** Are you sure the pointer cannot be `NULL` there?
+3. **Each `malloc`.** Is it checked? Which `free` goes with it, and who does it?
+4. **Each `free`.** Is anything in that node used afterwards? Is anyone still pointing there?
+5. **Each arrow that changes.** Has what was behind it been saved first?
+
+The programs on this website stop and tell you what has happened if you follow a `NULL` pointer or use memory that has already been freed. With a normal compiler, the mistake may not show until much later, and far from where it is.
+
+## Practice
+
+1. In the program with the arrows, change `q = p;` to `q = r;`. What happens, and why?
+2. Write `bool reserve(int **v, int n)`, which requests an array of `n` integers and hands it over in `*v`. How is it called from `main`?
+3. Write a function that joins two lists: the nodes of the second go to the end of the first, and the second is left empty. Do not reserve anything. What happens if the first one is empty?
+4. Write a function that removes **all** the nodes with a given item. Test it with the list 5, 5, 2, 5.
+5. What would have to change in `duplicate` for the copy to come out reversed?

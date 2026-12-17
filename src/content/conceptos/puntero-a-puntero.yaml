@@ -1,0 +1,15 @@
+nombre: { es: "Puntero a puntero", en: "Pointer to a pointer" }
+tipo: definicion
+definicion:
+  es: "Puntero que guarda la dirección de otro puntero. En C sirve para que una función cambie a dónde apunta un puntero de quien la llama."
+  en: "Pointer that stores the address of another pointer. In C it lets a function change where a pointer of its caller points to."
+ejemplo:
+  es: "Con `void crear(tNodo **p)` y la llamada `crear(&lista);`, dentro `*p = n;` cambia `lista`."
+  en: "With `void create(tNode **p)` and the call `create(&list);`, inside `*p = n;` changes `list`."
+alias: { es: ["doble puntero"], en: ["double pointer"] }
+relacionados: [fundamentos-programacion/paso-por-referencia, fundamentos-programacion/puntero-a-estructura]
+errores:
+  - es: "Pasar el puntero solo, `tNodo *p`: la función cambia su copia y el puntero de fuera sigue igual."
+    en: "Passing the pointer alone, `tNode *p`: the function changes its copy and the pointer outside stays the same."
+  - es: "Escribir `*p->dato` en lugar de `(*p)->dato`: la flecha se aplica antes que el asterisco."
+    en: "Writing `*p->item` instead of `(*p)->item`: the arrow is applied before the asterisk."

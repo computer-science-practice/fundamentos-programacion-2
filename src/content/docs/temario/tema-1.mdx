@@ -1,0 +1,171 @@
+---
+title: 'Tema 1. Punteros, memoria y listas'
+description: Repaso de punteros, memoria dinámica y listas enlazadas, con lo que faltaba. Punteros a punteros, copia superficial y copia profunda, y cómo dar la vuelta a una lista.
+sidebar:
+  label: '1. Punteros, memoria y listas'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '@computer-science-practice/toolkit/programming/components/Memoria.astro';
+import Paralelo from '@computer-science-practice/toolkit/programming/components/Paralelo.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Casi todo lo que viene en esta asignatura se construye con tres piezas: punteros, memoria que se pide y se devuelve, y listas. Ya las conoces de [Fundamentos de la Programación](https://computer-science-practice.github.io/fundamentos-programacion/), y aquí no se vuelven a explicar desde cero.
+
+Este tema sirve para dos cosas: comprobar que las tienes frescas y añadir lo poco que falta para usarlas con soltura.
+
+## Compruébate
+
+Intenta responder sin mirar. Donde dudes, el enlace de la derecha te lleva a lo que conviene repasar.
+
+| ¿Sabes decir…? | Repaso |
+|---|---|
+| qué diferencia hay entre `p`, `*p` y `&p` | [[fundamentos-programacion/contenido-de-un-puntero\|Lo que hay en un puntero]] |
+| qué hace `q = p;` y qué hace `*q = *p;` | [[fundamentos-programacion/dos-punteros-un-dato\|Dos punteros al mismo dato]] |
+| por qué `scanf` lleva `&` | [[fundamentos-programacion/paso-por-referencia\|Paso por referencia]] |
+| cuándo se escribe `t.campo` y cuándo `t->campo` | [[fundamentos-programacion/puntero-a-estructura\|Puntero a una estructura]] |
+| qué promete un `const` en una cabecera | [[fundamentos-programacion/puntero-constante\|Puntero que solo mira]] |
+| qué devuelve `malloc` si no queda memoria | [[fundamentos-programacion/comprobar-la-reserva\|Comprobar la reserva]] |
+| qué es una fuga de memoria | [[fundamentos-programacion/fuga-de-memoria\|Fuga de memoria]] |
+| cómo se recorre una lista y cómo se sabe que se ha acabado | [[fundamentos-programacion/recorrer-una-lista\|Recorrer una lista]] |
+| por qué para quitar un nodo hace falta el anterior | [[fundamentos-programacion/borrar-un-nodo\|Quitar un nodo]] |
+
+## Tres preguntas para cada puntero
+
+Cuando un programa con punteros se tuerce, casi siempre es porque alguien no supo contestar a una de estas tres:
+
+1. **¿A dónde apunta ahora?** A una variable, a memoria reservada, a nada (`NULL`) o a un sitio que ya no vale.
+2. **¿Quién más apunta ahí?** Si hay otro, los cambios que haga uno los ve el otro.
+3. **¿Quién lo tiene que liberar?** Solo lo que salió de `malloc`, y una sola vez.
+
+Ponlas a prueba. ¿Qué escribe este programa?
+
+<Programa nombre="tema-1/flechas" />
+
+Así está la memoria justo antes de escribir:
+
+<Memoria nombre="tema-1/flechas" lenguaje="c" linea={15} pie="p y q apuntan a la misma variable. r apunta a un sitio aparte, con una copia del 4." />
+
+`p` y `q` llevan a `n`, así que `*q = 9` cambia `n`, y también lo que se ve desde `p`. En cambio, `*r = *p` copió el **valor** que había entonces, un 4, a otro sitio. Y el único `free` es para `r`: `n` es una variable normal y nadie la reservó.
+
+Hacer el dibujo a mano es la mejor forma de responder a las dos primeras preguntas. Para la tercera, lo que funciona es escribirlo en un comentario junto a la función que reserva.
+
+## Cuando lo que cambia es un puntero
+
+<Explica concepto="puntero-a-puntero">
+
+En C, una función recibe copias. Para que cambie una variable de quien la llama, se le pasa su dirección. La regla vale para cualquier tipo, **también si la variable es un puntero**:
+
+| Lo que hay que cambiar | Lo que recibe la función | La llamada |
+|---|---|---|
+| Un entero, `int n` | `int *x` | `f(&n)` |
+| Una estructura, `tLista l` | `tLista *l` | `f(&l)` |
+| Un puntero, `tNodo *lista` | `tNodo **p` | `f(&lista)` |
+
+El tercer caso es un **puntero a puntero**. Aparece, por ejemplo, si la lista se guarda solo con la dirección de su primer nodo. Añadir al principio cambia esa dirección, así que la función tiene que llegar hasta ella:
+
+<Paralelo nombre="tema-1/inserta" grupos="0:3 1:0 1:1 1:1 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:0 1:1 0:1 1:1 1:1 1:1 0:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 2:1 1:1 1:1 1:1 1:2" />
+
+<Memoria nombre="tema-1/inserta" lenguaje="c" linea={15} vez={2} pie="Se añade el 3. primero apunta a la variable lista de main, no a un nodo. Falta el último cambio: que lista apunte al nuevo." />
+
+En el pseudocódigo no hay nada nuevo: es un parámetro `inout`, como cualquier otro. Es C quien obliga a poner la segunda estrella.
+
+Dentro de la función hay tres niveles. Conviene leerlos despacio:
+
+| Se escribe | Es |
+|---|---|
+| `primero` | La dirección de la variable `lista` |
+| `*primero` | La propia `lista`: la dirección del primer nodo |
+| `(*primero)->dato` | El dato del primer nodo |
+
+Los paréntesis del último hacen falta, porque la flecha se aplica antes que el asterisco.
+
+¿Y si se pone una sola estrella? Con `void insertarPrimero(tNodo *primero, int x)`, la función cambia su copia. Al volver, `lista` sigue valiendo lo de antes, y el nodo nuevo se ha perdido sin liberar. El compilador no protesta.
+
+</Explica>
+
+Hay otras dos formas de conseguir lo mismo sin dos estrellas:
+
+- **Devolver el puntero nuevo**: `lista = insertarPrimero(lista, 8);`. Funciona, pero hay que acordarse de guardarlo en cada llamada.
+- **Meter el puntero en una estructura**: un `tLista` con el campo `primero`, y pasar `tLista *`. Quien usa la lista solo ve una variable de tipo `tLista`, y si un día hace falta guardar algo más, se añade un campo y las llamadas no cambian.
+
+La estructura es la que se usa en el resto de la asignatura. Las dos estrellas las verás en programas de otras personas y en funciones que reservan algo y lo entregan por un parámetro.
+
+## Copiar lo que tiene punteros
+
+<Explica concepto="copia-profunda">
+
+Con un entero, `b = a;` deja dos datos independientes. Con una lista, no. Este programa cambia `b` y mira `a`:
+
+<Programa nombre="tema-1/compartida" />
+
+Escribe 100. La asignación ha copiado la estructura, que por dentro solo tiene una dirección:
+
+<Memoria nombre="tema-1/compartida" lenguaje="c" linea={22} pie="Después de b = a hay dos principios, pero un solo nodo." />
+
+Es una **copia superficial**: se copian los punteros y se comparte lo que hay al otro lado. Trae dos problemas. Lo que se cambia por un lado aparece en el otro, y si se vacían las dos, los mismos nodos se liberan dos veces.
+
+Para tener dos listas de verdad hace falta una **copia profunda**: un nodo nuevo por cada nodo, con el mismo dato.
+
+<Programa nombre="tema-1/duplicar" />
+
+<Memoria nombre="tema-1/duplicar" lenguaje="c" linea={71} pie="Después de duplicar, cada lista tiene sus propios nodos." />
+
+Tres detalles de `duplicar`:
+
+- **El puntero `ultimo`** sirve para añadir por el final y que la copia quede en el mismo orden. Añadiendo por el principio saldría al revés.
+- **Si falta memoria a medias**, no deja una lista incompleta: libera lo que llevaba y avisa con `false`.
+- **Hay que vaciar las dos** listas al acabar, porque cada una tiene sus reservas.
+
+"Profunda" quiere decir hasta el final. Si cada nodo guardara un texto con su propia reserva, copiar los nodos no bastaría: habría que reservar y copiar también cada texto.
+
+</Explica>
+
+Compartir no siempre está mal. A veces dos partes de un programa tienen que ver el mismo dato. Lo que no puede pasar es que se comparta **sin saberlo**. Si se comparte a propósito, se decide quién libera y se deja escrito.
+
+## Un ejercicio completo con listas
+
+<Explica concepto="invertir-una-lista">
+
+Dar la vuelta a una lista junta todo lo anterior. No hay que reservar ni liberar nada, ni mover un solo dato: basta con que cada nodo apunte al de antes.
+
+El problema es que en cuanto `p->sig` apunta hacia atrás, se pierde el camino hacia delante. Por eso hacen falta **tres punteros**:
+
+- `hecho`: el principio de la parte que ya está girada.
+- `p`: el nodo que toca ahora.
+- `resto`: el siguiente, guardado antes de cambiar la flecha.
+
+<Programa nombre="tema-1/invertir" />
+
+Con 1, 2, 3 y 4, al empezar la tercera vuelta hay dos trozos:
+
+<Memoria nombre="tema-1/invertir" lenguaje="c" linea={18} vez={3} pie="Desde hecho se ven 2 y 1, ya girados. Desde p, 3 y 4, que aún no se han tocado." />
+
+Esto se cumple al empezar **cada** vuelta: `hecho` es la parte girada, `p` es lo que falta, y entre las dos están todos los nodos. Al principio, `hecho` está vacía. Al final, la vacía es `p`, y por eso la lista entera está en `hecho`.
+
+Las cuatro líneas del bucle van en ese orden. Si se cambia `p->sig` antes de guardar `resto`, el resto de la lista se pierde.
+
+Con la lista vacía no se entra en el bucle. Con un solo nodo se da una vuelta y queda igual. No hace falta ningún `if`.
+
+</Explica>
+
+## Antes de dar por buena una función
+
+Cada vez que escribas una función con punteros, repasa esta lista:
+
+1. **Los casos difíciles.** Lista vacía, un solo nodo, el primero y el último.
+2. **Cada `->`.** ¿Seguro que ahí el puntero no puede ser `NULL`?
+3. **Cada `malloc`.** ¿Se comprueba? ¿Qué `free` le corresponde, y quién lo hace?
+4. **Cada `free`.** ¿Se usa algo de ese nodo después? ¿Queda alguien apuntando ahí?
+5. **Cada flecha que cambia.** ¿Se ha guardado antes lo que había detrás?
+
+Los programas de esta web se paran y te dicen qué ha pasado si sigues un puntero `NULL` o usas memoria ya liberada. Con un compilador normal, el fallo puede no verse hasta mucho después, y lejos de donde está.
+
+## Para practicar
+
+1. En el programa de las flechas, cambia `q = p;` por `q = r;`. ¿Qué pasa y por qué?
+2. Escribe `bool reservar(int **v, int n)`, que pide un vector de `n` enteros y lo entrega en `*v`. ¿Cómo se llama desde `main`?
+3. Escribe una función que junte dos listas: los nodos de la segunda pasan al final de la primera y la segunda queda vacía. No reserves nada. ¿Qué pasa si la primera está vacía?
+4. Escribe una función que quite **todos** los nodos que tengan un dato. Pruébala con la lista 5, 5, 2, 5.
+5. ¿Qué tendría que cambiar en `duplicar` para que la copia quedara al revés?

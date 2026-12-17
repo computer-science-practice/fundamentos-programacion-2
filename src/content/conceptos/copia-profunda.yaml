@@ -1,0 +1,13 @@
+nombre: { es: "Copia superficial y copia profunda", en: "Shallow copy and deep copy" }
+tipo: definicion
+definicion:
+  es: "La superficial copia los punteros, y las dos copias comparten lo que hay al otro lado. La profunda reserva memoria nueva y copia también eso."
+  en: "A shallow copy copies the pointers, and both copies share what is at the other end. A deep copy reserves new memory and copies that too."
+ejemplo:
+  es: "`b = a;` con dos listas es superficial: hay dos principios, pero los nodos son los mismos."
+  en: "`b = a;` with two lists is shallow: there are two starts, but the nodes are the same."
+alias: { es: ["copia superficial", "copia profunda", "duplicar una lista"], en: ["shallow copy", "deep copy", "duplicate a list"] }
+relacionados: [fundamentos-programacion/estructuras-dinamicas, fundamentos-programacion/quien-libera, fundamentos-programacion/dos-punteros-un-dato]
+errores:
+  - es: "Liberar las dos copias cuando es superficial: los mismos nodos se liberan dos veces."
+    en: "Freeing both copies when it is shallow: the same nodes are freed twice."

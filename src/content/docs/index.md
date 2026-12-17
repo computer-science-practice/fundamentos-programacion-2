@@ -31,7 +31,7 @@ orden.
 
 ### Diseñar antes de programar
 
-1. Punteros, memoria y listas
+1. [Punteros, memoria y listas](temario/tema-1/) · [resumen](resumen/tema-1/)
 2. Precondiciones y postcondiciones
 3. Diseño descendente
 

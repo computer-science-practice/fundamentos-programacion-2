@@ -1,0 +1,13 @@
+nombre: { es: "Dar la vuelta a una lista", en: "Reversing a list" }
+tipo: metodo
+definicion:
+  es: "Se recorre una vez y cada nodo pasa a apuntar al de antes. Hacen falta tres punteros: lo que ya está girado, el nodo actual y lo que queda."
+  en: "It is traversed once and each node is made to point to the one before. Three pointers are needed: what is already reversed, the current node and what is left."
+ejemplo:
+  es: "En cada vuelta: `resto = p->sig; p->sig = hecho; hecho = p; p = resto;`"
+  en: "On each pass: `rest = p->next; p->next = done; done = p; p = rest;`"
+alias: { es: ["invertir una lista"], en: ["reverse a list"] }
+relacionados: [fundamentos-programacion/recorrer-una-lista, fundamentos-programacion/insertar-al-principio]
+errores:
+  - es: "Cambiar `p->sig` sin haber guardado antes a dónde apuntaba: se pierde el resto de la lista."
+    en: "Changing `p->next` without first saving where it pointed: the rest of the list is lost."
