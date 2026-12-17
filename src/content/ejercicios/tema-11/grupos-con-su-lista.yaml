@@ -1,0 +1,42 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- listas-dentro-de-estructuras
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntypedef struct grupo {\n  int id;\n  tNodo *primero;\n  struct grupo *sig;\n} tGrupo;\n\
+    \ntGrupo *nuevo(tGrupo *l, int id) {\n  tGrupo *g = malloc(sizeof(tGrupo));\n  if (g == NULL) {\n\
+    \    return l;\n  }\n  g->id = id;\n  g->primero = NULL;\n  g->sig = l;\n  return g;\n}\n\nvoid verGrupos(const\
+    \ tGrupo *g) {\n  for (; g != NULL; g = g->sig) {\n    printf(\"%d: \", g->id);\n    ver(g->primero);\n\
+    \  }\n}\n\nvoid vaciarGrupos(tGrupo *g) {\n  tGrupo *p;\n  while (g != NULL) {\n    p = g;\n    g\
+    \ = g->sig;\n    vaciar(p->primero);\n    free(p);\n  }\n}\n\nint main(void) {\n  tGrupo *l = NULL;\n\
+    \  l = nuevo(l, 1);\n  l->primero = meter(l->primero, 5);\n  l->primero = meter(l->primero, 8);\n\
+    \  l = nuevo(l, 2);\n  l->primero = meter(l->primero, 3);\n  verGrupos(l);\n  vaciarGrupos(l);\n \
+    \ return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntypedef struct group {\n  int id;\n  tNode *first;\n  struct group *next;\n} tGroup;\n\n\
+    tGroup *newGroup(tGroup *l, int id) {\n  tGroup *g = malloc(sizeof(tGroup));\n  if (g == NULL) {\n\
+    \    return l;\n  }\n  g->id = id;\n  g->first = NULL;\n  g->next = l;\n  return g;\n}\n\nvoid showGroups(const\
+    \ tGroup *g) {\n  for (; g != NULL; g = g->next) {\n    printf(\"%d: \", g->id);\n    show(g->first);\n\
+    \  }\n}\n\nvoid clearGroups(tGroup *g) {\n  tGroup *p;\n  while (g != NULL) {\n    p = g;\n    g =\
+    \ g->next;\n    clear(p->first);\n    free(p);\n  }\n}\n\nint main(void) {\n  tGroup *l = NULL;\n\
+    \  l = newGroup(l, 1);\n  l->first = add(l->first, 5);\n  l->first = add(l->first, 8);\n  l = newGroup(l,\
+    \ 2);\n  l->first = add(l->first, 3);\n  showGroups(l);\n  clearGroups(l);\n  return 0;\n}\n"
+pistas:
+- es: Tanto los grupos como los datos se ponen al principio.
+  en: Both the groups and the items are put at the start.
+explicacion:
+  es: El grupo 2 es el último en llegar y el primero de la lista. Cada grupo tiene sus datos.
+  en: Group 2 is the last to arrive and the first in the list. Each group has its own items.

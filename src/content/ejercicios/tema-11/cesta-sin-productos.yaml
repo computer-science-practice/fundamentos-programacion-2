@@ -1,0 +1,47 @@
+tipo: completar
+dificultad: media
+conceptos:
+- dueno-de-los-datos
+enunciado:
+  es: Completa el programa para que cada cosa se libere una vez.
+  en: Complete the program so that it frees each thing once.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int codigo;\n  int precio;\n} tProducto;\n\
+    \ntypedef struct cesta {\n  tProducto *producto;\n  struct cesta *sig;\n} tCesta;\n\ntCesta *apuntar(tCesta\
+    \ *c, tProducto *p) {\n  tCesta *n = malloc(sizeof(tCesta));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->producto = p;\n  n->sig = c;\n  return n;\n}\n\nint total(const tCesta *c) {\n  int s =\
+    \ 0;\n  for (; c != NULL; c = c->sig) {\n    s = s + c->producto->precio;\n  }\n  return s;\n}\n\n\
+    void quitarCesta(tCesta *c) {\n  tCesta *p;\n  while (c != NULL) {\n    p = c;\n    c = c->sig;\n\
+    \    ____;\n  }\n}\n\nint main(void) {\n  tProducto *pan = malloc(sizeof(tProducto));\n  tCesta *ana\
+    \ = NULL, *luis = NULL;\n  if (pan == NULL) {\n    return 1;\n  }\n  pan->codigo = 1;\n  scanf(\"\
+    %d\", &pan->precio);\n  ana = apuntar(ana, pan);\n  luis = apuntar(luis, pan);\n  printf(\"%d \",\
+    \ total(ana));\n  quitarCesta(ana);\n  printf(\"%d\\n\", total(luis));\n  quitarCesta(luis);\n  ____;\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int code;\n  int price;\n} tProduct;\n\
+    \ntypedef struct basket {\n  tProduct *product;\n  struct basket *next;\n} tBasket;\n\ntBasket *link(tBasket\
+    \ *c, tProduct *p) {\n  tBasket *n = malloc(sizeof(tBasket));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->product = p;\n  n->next = c;\n  return n;\n}\n\nint total(const tBasket *c) {\n  int s\
+    \ = 0;\n  for (; c != NULL; c = c->next) {\n    s = s + c->product->price;\n  }\n  return s;\n}\n\n\
+    void clearBasket(tBasket *c) {\n  tBasket *p;\n  while (c != NULL) {\n    p = c;\n    c = c->next;\n\
+    \    ____;\n  }\n}\n\nint main(void) {\n  tProduct *bread = malloc(sizeof(tProduct));\n  tBasket *ann\
+    \ = NULL, *leo = NULL;\n  if (bread == NULL) {\n    return 1;\n  }\n  bread->code = 1;\n  scanf(\"\
+    %d\", &bread->price);\n  ann = link(ann, bread);\n  leo = link(leo, bread);\n  printf(\"%d \", total(ann));\n\
+    \  clearBasket(ann);\n  printf(\"%d\\n\", total(leo));\n  clearBasket(leo);\n  ____;\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - free(p)
+  - free(pan)
+  en:
+  - free(p)
+  - free(bread)
+casos:
+- '3'
+- '10'
+pistas:
+- es: El producto está en dos cestas. ¿Cuántas veces hay que liberarlo?
+  en: The product is in two baskets. How many times must it be freed?
+explicacion:
+  es: Las cestas liberan solo sus nodos. Del producto se ocupa `main`, que es quien lo reservó.
+  en: The baskets only free their nodes. `main`, which allocated the product, takes care of it.

@@ -1,0 +1,35 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- compartir-o-copiar
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int codigo;\n  int precio;\n} tProducto;\n\
+    \ntypedef struct cesta {\n  tProducto *producto;\n  struct cesta *sig;\n} tCesta;\n\ntCesta *apuntar(tCesta\
+    \ *c, tProducto *p) {\n  tCesta *n = malloc(sizeof(tCesta));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->producto = p;\n  n->sig = c;\n  return n;\n}\n\nint total(const tCesta *c) {\n  int s =\
+    \ 0;\n  for (; c != NULL; c = c->sig) {\n    s = s + c->producto->precio;\n  }\n  return s;\n}\n\n\
+    void quitarCesta(tCesta *c) {\n  tCesta *p;\n  while (c != NULL) {\n    p = c;\n    c = c->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tProducto pan = {1, 2};\n  tProducto te = {2, 5};\n \
+    \ tCesta *ana = NULL, *luis = NULL;\n  ana = apuntar(ana, &pan);\n  ana = apuntar(ana, &te);\n  luis\
+    \ = apuntar(luis, &pan);\n  pan.precio = 3;\n  printf(\"%d %d\\n\", total(ana), total(luis));\n  quitarCesta(ana);\n\
+    \  quitarCesta(luis);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int code;\n  int price;\n} tProduct;\n\
+    \ntypedef struct basket {\n  tProduct *product;\n  struct basket *next;\n} tBasket;\n\ntBasket *link(tBasket\
+    \ *c, tProduct *p) {\n  tBasket *n = malloc(sizeof(tBasket));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->product = p;\n  n->next = c;\n  return n;\n}\n\nint total(const tBasket *c) {\n  int s\
+    \ = 0;\n  for (; c != NULL; c = c->next) {\n    s = s + c->product->price;\n  }\n  return s;\n}\n\n\
+    void clearBasket(tBasket *c) {\n  tBasket *p;\n  while (c != NULL) {\n    p = c;\n    c = c->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tProduct bread = {1, 2};\n  tProduct tea = {2, 5};\n\
+    \  tBasket *ann = NULL, *leo = NULL;\n  ann = link(ann, &bread);\n  ann = link(ann, &tea);\n  leo\
+    \ = link(leo, &bread);\n  bread.price = 3;\n  printf(\"%d %d\\n\", total(ann), total(leo));\n  clearBasket(ann);\n\
+    \  clearBasket(leo);\n  return 0;\n}\n"
+pistas:
+- es: ¿Cuántos productos `pan` hay en la memoria?
+  en: How many `bread` products are there in memory?
+explicacion:
+  es: 'Las dos cestas apuntan al mismo pan, y el precio nuevo se ve en las dos: 3 + 5 y 3.'
+  en: 'Both baskets point to the same bread, and the new price can be seen in both: 3 + 5 and 3.'

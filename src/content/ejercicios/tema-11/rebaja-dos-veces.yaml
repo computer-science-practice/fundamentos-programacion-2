@@ -1,0 +1,39 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- compartir-o-copiar
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int codigo;\n  int precio;\n} tProducto;\n\
+    \ntypedef struct cesta {\n  tProducto *producto;\n  struct cesta *sig;\n} tCesta;\n\ntCesta *apuntar(tCesta\
+    \ *c, tProducto *p) {\n  tCesta *n = malloc(sizeof(tCesta));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->producto = p;\n  n->sig = c;\n  return n;\n}\n\nint total(const tCesta *c) {\n  int s =\
+    \ 0;\n  for (; c != NULL; c = c->sig) {\n    s = s + c->producto->precio;\n  }\n  return s;\n}\n\n\
+    void quitarCesta(tCesta *c) {\n  tCesta *p;\n  while (c != NULL) {\n    p = c;\n    c = c->sig;\n\
+    \    free(p);\n  }\n}\n\nvoid rebajar(tCesta *c) {\n  for (; c != NULL; c = c->sig) {\n    c->producto->precio\
+    \ = c->producto->precio / 2;\n  }\n}\n\nint main(void) {\n  tProducto mesa = {1, 40};\n  tProducto\
+    \ vela = {2, 6};\n  tCesta *c = NULL;\n  c = apuntar(c, &mesa);\n  c = apuntar(c, &vela);\n  c = apuntar(c,\
+    \ &mesa);\n  rebajar(c);\n  printf(\"%d %d %d\\n\", mesa.precio, vela.precio, total(c));\n  quitarCesta(c);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int code;\n  int price;\n} tProduct;\n\
+    \ntypedef struct basket {\n  tProduct *product;\n  struct basket *next;\n} tBasket;\n\ntBasket *link(tBasket\
+    \ *c, tProduct *p) {\n  tBasket *n = malloc(sizeof(tBasket));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->product = p;\n  n->next = c;\n  return n;\n}\n\nint total(const tBasket *c) {\n  int s\
+    \ = 0;\n  for (; c != NULL; c = c->next) {\n    s = s + c->product->price;\n  }\n  return s;\n}\n\n\
+    void clearBasket(tBasket *c) {\n  tBasket *p;\n  while (c != NULL) {\n    p = c;\n    c = c->next;\n\
+    \    free(p);\n  }\n}\n\nvoid discount(tBasket *c) {\n  for (; c != NULL; c = c->next) {\n    c->product->price\
+    \ = c->product->price / 2;\n  }\n}\n\nint main(void) {\n  tProduct table = {1, 40};\n  tProduct candle\
+    \ = {2, 6};\n  tBasket *c = NULL;\n  c = link(c, &table);\n  c = link(c, &candle);\n  c = link(c,\
+    \ &table);\n  discount(c);\n  printf(\"%d %d %d\\n\", table.price, candle.price, total(c));\n  clearBasket(c);\n\
+    \  return 0;\n}\n"
+pistas:
+- es: La mesa sale dos veces en la cesta.
+  en: The table is in the basket twice.
+explicacion:
+  es: 'Se rebaja una vez por cada nodo, y los dos apuntan a la misma mesa: 40, 20, 10. El total es 10
+    + 3 + 10.'
+  en: 'It is discounted once for each node, and both point to the same table: 40, 20, 10. The total is
+    10 + 3 + 10.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- operaciones-por-niveles
+enunciado:
+  es: Para escribir una liga con sus equipos y los jugadores de cada equipo, ¿cómo conviene repartir el
+    trabajo?
+  en: To write a league with its teams and the players of each team, how should the work be divided?
+opciones:
+- texto:
+    es: Una función por cada jugador
+    en: One function for each player
+  porque:
+    es: Todos se escriben igual.
+    en: They are all written the same way.
+- texto:
+    es: Una función por cada nivel
+    en: One function for each level
+  correcta: true
+  porque:
+    es: La de la liga llama a la del equipo.
+    en: The one for the league calls the one for the team.
+- texto:
+    es: Una función con todos los bucles dentro
+    en: One function with all the loops inside
+  porque:
+    es: Mezcla niveles y no se puede usar una parte.
+    en: It mixes levels and no part of it can be used alone.
+- texto:
+    es: Una función para los nombres y otra para los números
+    en: One function for the names and another for the numbers
+  porque:
+    es: No sigue la estructura de los datos.
+    en: It does not follow the structure of the data.
+pistas:
+- es: ¿Qué tipos hay?
+  en: What types are there?
+explicacion:
+  es: Cada función se ocupa de un tipo y se puede probar sola.
+  en: Each function deals with one type and can be tested on its own.

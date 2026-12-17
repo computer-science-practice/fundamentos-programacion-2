@@ -1,0 +1,37 @@
+tipo: salida
+dificultad: media
+conceptos:
+- compartir-o-copiar
+- dueno-de-los-datos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int codigo;\n  int precio;\n} tProducto;\n\
+    \ntypedef struct cesta {\n  tProducto *producto;\n  struct cesta *sig;\n} tCesta;\n\ntCesta *apuntar(tCesta\
+    \ *c, tProducto *p) {\n  tCesta *n = malloc(sizeof(tCesta));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->producto = p;\n  n->sig = c;\n  return n;\n}\n\nint total(const tCesta *c) {\n  int s =\
+    \ 0;\n  for (; c != NULL; c = c->sig) {\n    s = s + c->producto->precio;\n  }\n  return s;\n}\n\n\
+    void quitarCesta(tCesta *c) {\n  tCesta *p;\n  while (c != NULL) {\n    p = c;\n    c = c->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tProducto t[3] = {{10, 4}, {11, 9}, {12, 1}};\n  tCesta\
+    \ *c = NULL;\n  int i;\n  for (i = 0; i < 3; i = i + 2) {\n    c = apuntar(c, &t[i]);\n  }\n  printf(\"\
+    %d %d \", total(c), c->producto->codigo);\n  quitarCesta(c);\n  printf(\"%d\\n\", t[0].precio);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int code;\n  int price;\n} tProduct;\n\
+    \ntypedef struct basket {\n  tProduct *product;\n  struct basket *next;\n} tBasket;\n\ntBasket *link(tBasket\
+    \ *c, tProduct *p) {\n  tBasket *n = malloc(sizeof(tBasket));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->product = p;\n  n->next = c;\n  return n;\n}\n\nint total(const tBasket *c) {\n  int s\
+    \ = 0;\n  for (; c != NULL; c = c->next) {\n    s = s + c->product->price;\n  }\n  return s;\n}\n\n\
+    void clearBasket(tBasket *c) {\n  tBasket *p;\n  while (c != NULL) {\n    p = c;\n    c = c->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tProduct t[3] = {{10, 4}, {11, 9}, {12, 1}};\n  tBasket\
+    \ *c = NULL;\n  int i;\n  for (i = 0; i < 3; i = i + 2) {\n    c = link(c, &t[i]);\n  }\n  printf(\"\
+    %d %d \", total(c), c->product->code);\n  clearBasket(c);\n  printf(\"%d\\n\", t[0].price);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: La cesta no es dueña de los productos.
+  en: The basket does not own the products.
+explicacion:
+  es: Se apuntan el 10 y el 12. Al quitar la cesta solo se liberan sus nodos, y la tabla sigue igual.
+  en: 10 and 12 are linked. When the basket is cleared only its nodes are freed, and the table stays the
+    same.

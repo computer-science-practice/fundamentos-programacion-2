@@ -1,0 +1,62 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- dueno-de-los-datos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que la segunda cesta se pueda usar después
+    de quitar la primera.
+  en: This program has a mistake. Find it and fix it so that it lets the second basket be used after clearing
+    the first.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int codigo;\n  int precio;\n} tProducto;\n\
+    \ntypedef struct cesta {\n  tProducto *producto;\n  struct cesta *sig;\n} tCesta;\n\ntCesta *apuntar(tCesta\
+    \ *c, tProducto *p) {\n  tCesta *n = malloc(sizeof(tCesta));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->producto = p;\n  n->sig = c;\n  return n;\n}\n\nint total(const tCesta *c) {\n  int s =\
+    \ 0;\n  for (; c != NULL; c = c->sig) {\n    s = s + c->producto->precio;\n  }\n  return s;\n}\n\n\
+    void quitarCesta(tCesta *c) {\n  tCesta *p;\n  while (c != NULL) {\n    p = c;\n    c = c->sig;\n\
+    \    free(p->producto);\n    free(p);\n  }\n}\n\nint main(void) {\n  tProducto *mesa = malloc(sizeof(tProducto));\n\
+    \  tCesta *ana = NULL, *luis = NULL;\n  if (mesa == NULL) {\n    return 1;\n  }\n  mesa->codigo =\
+    \ 7;\n  scanf(\"%d\", &mesa->precio);\n  ana = apuntar(ana, mesa);\n  luis = apuntar(luis, mesa);\n\
+    \  quitarCesta(ana);\n  printf(\"%d\\n\", total(luis));\n  quitarCesta(luis);\n  free(mesa);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int code;\n  int price;\n} tProduct;\n\
+    \ntypedef struct basket {\n  tProduct *product;\n  struct basket *next;\n} tBasket;\n\ntBasket *link(tBasket\
+    \ *c, tProduct *p) {\n  tBasket *n = malloc(sizeof(tBasket));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->product = p;\n  n->next = c;\n  return n;\n}\n\nint total(const tBasket *c) {\n  int s\
+    \ = 0;\n  for (; c != NULL; c = c->next) {\n    s = s + c->product->price;\n  }\n  return s;\n}\n\n\
+    void clearBasket(tBasket *c) {\n  tBasket *p;\n  while (c != NULL) {\n    p = c;\n    c = c->next;\n\
+    \    free(p->product);\n    free(p);\n  }\n}\n\nint main(void) {\n  tProduct *table = malloc(sizeof(tProduct));\n\
+    \  tBasket *ann = NULL, *leo = NULL;\n  if (table == NULL) {\n    return 1;\n  }\n  table->code =\
+    \ 7;\n  scanf(\"%d\", &table->price);\n  ann = link(ann, table);\n  leo = link(leo, table);\n  clearBasket(ann);\n\
+    \  printf(\"%d\\n\", total(leo));\n  clearBasket(leo);\n  free(table);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int codigo;\n  int precio;\n} tProducto;\n\
+    \ntypedef struct cesta {\n  tProducto *producto;\n  struct cesta *sig;\n} tCesta;\n\ntCesta *apuntar(tCesta\
+    \ *c, tProducto *p) {\n  tCesta *n = malloc(sizeof(tCesta));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->producto = p;\n  n->sig = c;\n  return n;\n}\n\nint total(const tCesta *c) {\n  int s =\
+    \ 0;\n  for (; c != NULL; c = c->sig) {\n    s = s + c->producto->precio;\n  }\n  return s;\n}\n\n\
+    void quitarCesta(tCesta *c) {\n  tCesta *p;\n  while (c != NULL) {\n    p = c;\n    c = c->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tProducto *mesa = malloc(sizeof(tProducto));\n  tCesta\
+    \ *ana = NULL, *luis = NULL;\n  if (mesa == NULL) {\n    return 1;\n  }\n  mesa->codigo = 7;\n  scanf(\"\
+    %d\", &mesa->precio);\n  ana = apuntar(ana, mesa);\n  luis = apuntar(luis, mesa);\n  quitarCesta(ana);\n\
+    \  printf(\"%d\\n\", total(luis));\n  quitarCesta(luis);\n  free(mesa);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int code;\n  int price;\n} tProduct;\n\
+    \ntypedef struct basket {\n  tProduct *product;\n  struct basket *next;\n} tBasket;\n\ntBasket *link(tBasket\
+    \ *c, tProduct *p) {\n  tBasket *n = malloc(sizeof(tBasket));\n  if (n == NULL) {\n    return c;\n\
+    \  }\n  n->product = p;\n  n->next = c;\n  return n;\n}\n\nint total(const tBasket *c) {\n  int s\
+    \ = 0;\n  for (; c != NULL; c = c->next) {\n    s = s + c->product->price;\n  }\n  return s;\n}\n\n\
+    void clearBasket(tBasket *c) {\n  tBasket *p;\n  while (c != NULL) {\n    p = c;\n    c = c->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tProduct *table = malloc(sizeof(tProduct));\n  tBasket\
+    \ *ann = NULL, *leo = NULL;\n  if (table == NULL) {\n    return 1;\n  }\n  table->code = 7;\n  scanf(\"\
+    %d\", &table->price);\n  ann = link(ann, table);\n  leo = link(leo, table);\n  clearBasket(ann);\n\
+    \  printf(\"%d\\n\", total(leo));\n  clearBasket(leo);\n  free(table);\n  return 0;\n}\n"
+casos:
+- '25'
+- '4'
+pistas:
+- es: Al quitar la primera cesta, ¿quién más estaba usando el producto?
+  en: When the first basket is cleared, who else was using the product?
+explicacion:
+  es: 'La cesta no es la dueña: solo libera sus nodos.'
+  en: 'The basket is not the owner: it only frees its nodes.'

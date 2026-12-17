@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-estructura
+- vector-de-listas
+enunciado:
+  es: 'Hay 1000 clientes y 5000 compras en total, muy mal repartidas: uno tiene 2000. ¿Por qué un vector
+    de listas es mejor que una tabla de 1000 filas?'
+  en: 'There are 1000 customers and 5000 purchases in all, very unevenly spread: one has 2000. Why is
+    an array of lists better than a table of 1000 rows?'
+opciones:
+- texto:
+    es: Las listas no gastan memoria en punteros
+    en: The lists use no memory on pointers
+  porque:
+    es: 'Sí gastan: uno por nodo.'
+    en: 'They do: one per node.'
+- texto:
+    es: La tabla no permite ir directo a un cliente
+    en: The table does not let you go straight to a customer
+  porque:
+    es: Las dos formas lo permiten.
+    en: Both ways let you do it.
+- texto:
+    es: La tabla necesitaría 2000 columnas para todos
+    en: The table would need 2000 columns for everyone
+  correcta: true
+  porque:
+    es: Dos millones de casillas para 5000 compras.
+    en: Two million boxes for 5000 purchases.
+- texto:
+    es: En las listas se llega antes a la compra 1500
+    en: In the lists purchase 1500 is reached sooner
+  porque:
+    es: Ahí gana la tabla.
+    en: The table wins there.
+pistas:
+- es: ¿Cuánto tiene que medir cada fila?
+  en: How long does each row have to be?
+explicacion:
+  es: Con listas, cada cliente gasta según lo que tiene.
+  en: With lists, each customer uses memory according to what they have.

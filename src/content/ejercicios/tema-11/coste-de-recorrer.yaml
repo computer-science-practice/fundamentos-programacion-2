@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- listas-dentro-de-estructuras
+enunciado:
+  es: Hay $g$ grupos y, entre todos, $n$ datos. ¿Cuánto cuesta sumar todos los datos?
+  en: There are $g$ groups and, among them all, $n$ items. How much does it cost to add up all the items?
+opciones:
+- texto:
+    es: Es $O(n^2)$
+    en: It is $O(n^2)$
+  porque:
+    es: Dos bucles anidados no siempre son cuadráticos.
+    en: Two nested loops are not always quadratic.
+- texto:
+    es: Es $O(g)$
+    en: It is $O(g)$
+  porque:
+    es: También hay que pasar por los datos.
+    en: The items have to be gone through too.
+- texto:
+    es: Es $O(g \cdot n)$
+    en: It is $O(g \cdot n)$
+  porque:
+    es: Eso sería si cada grupo tuviera los $n$ datos.
+    en: That would be if each group had the $n$ items.
+- texto:
+    es: Es $O(g + n)$
+    en: It is $O(g + n)$
+  correcta: true
+  porque:
+    es: Cada grupo y cada dato se visitan una vez.
+    en: Each group and each item are visited once.
+pistas:
+- es: ¿Cuántas veces se visita cada dato?
+  en: How many times is each item visited?
+explicacion:
+  es: 'Se suman las vueltas de dentro: entre todos los grupos son $n$.'
+  en: 'You add up the inner iterations: for all the groups together they are $n$.'

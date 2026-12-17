@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dueno-de-los-datos
+enunciado:
+  es: Tres listas apuntan al mismo alumno, reservado con `malloc`. ¿Cuántas veces hay que liberarlo?
+  en: Three lists point to the same student, allocated with `malloc`. How many times must it be freed?
+opciones:
+- texto:
+    es: Una
+    en: Once
+  correcta: true
+  porque:
+    es: Lo hace su dueño, cuando nadie más lo usa.
+    en: Its owner does it, when nobody else is using it.
+- texto:
+    es: 'Cuatro: las listas y quien lo reservó'
+    en: 'Four: the lists and whoever allocated it'
+  porque:
+    es: Solo se reservó una vez.
+    en: It was only allocated once.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Todo lo reservado se libera.
+    en: Everything allocated is freed.
+- texto:
+    es: 'Tres: una por lista'
+    en: 'Three: once per list'
+  porque:
+    es: La segunda vez ya está libre.
+    en: The second time it is already free.
+pistas:
+- es: ¿Cuántas veces se ha llamado a `malloc` para él?
+  en: How many times has `malloc` been called for it?
+explicacion:
+  es: Un `free` por cada `malloc`.
+  en: One `free` for each `malloc`.

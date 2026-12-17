@@ -1,0 +1,46 @@
+tipo: completar
+dificultad: media
+conceptos:
+- vector-de-listas
+enunciado:
+  es: Completa el programa para que ponga cada dato en la lista de su estante.
+  en: Complete the program so that it puts each item in the list of its shelf.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\n#define ESTANTES 4\n\ntypedef struct nodo {\n  int dato;\n\
+    \  struct nodo *sig;\n} tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n\
+    \  if (n != NULL) {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *v[ESTANTES];\n  int i, x;\n  for (i = 0; i < ESTANTES;\
+    \ i++) {\n    v[i] = ____;\n  }\n  while (scanf(\"%d %d\", &i, &x) == 2) {\n    if (____) {\n    \
+    \  v[i] = ____;\n    }\n  }\n  for (i = 0; i < ESTANTES; i++) {\n    ver(v[i]);\n  }\n  for (i = 0;\
+    \ i < ESTANTES; i++) {\n    vaciar(v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\n#define SHELVES 4\n\ntypedef struct node {\n  int item;\n\
+    \  struct node *next;\n} tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n\
+    \  if (n != NULL) {\n    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"\
+    end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNode *v[SHELVES];\n  int i, x;\n  for (i = 0; i < SHELVES;\
+    \ i++) {\n    v[i] = ____;\n  }\n  while (scanf(\"%d %d\", &i, &x) == 2) {\n    if (____) {\n    \
+    \  v[i] = ____;\n    }\n  }\n  for (i = 0; i < SHELVES; i++) {\n    show(v[i]);\n  }\n  for (i = 0;\
+    \ i < SHELVES; i++) {\n    clear(v[i]);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - 'NULL'
+  - i >= 0 && i < ESTANTES
+  - meter(v[i], x)
+  en:
+  - 'NULL'
+  - i >= 0 && i < SHELVES
+  - add(v[i], x)
+casos:
+- 2 3 0 5 2 8 4 1
+- ''
+- -1 4 3 3
+pistas:
+- es: Antes de usar una casilla hay que saber que existe y que tiene una lista.
+  en: Before using a box you have to know that it exists and that it has a list.
+explicacion:
+  es: Las listas empiezan vacías, y un estante que no existe se deja pasar.
+  en: The lists start empty, and a shelf that does not exist is skipped.

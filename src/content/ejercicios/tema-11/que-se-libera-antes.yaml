@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- liberar-de-dentro-a-fuera
+enunciado:
+  es: Una biblioteca tiene una lista de estanterías; cada estantería, una lista de libros. ¿Qué se libera
+    primero al borrar una estantería?
+  en: A library has a list of bookcases; each bookcase, a list of books. What is freed first when deleting
+    a bookcase?
+opciones:
+- texto:
+    es: La biblioteca entera
+    en: The whole library
+  porque:
+    es: Las demás estanterías siguen.
+    en: The other bookcases remain.
+- texto:
+    es: Sus libros
+    en: Its books
+  correcta: true
+  porque:
+    es: Solo la estantería sabe dónde están.
+    en: Only the bookcase knows where they are.
+- texto:
+    es: La estantería
+    en: The bookcase
+  porque:
+    es: Se perdería el camino a los libros.
+    en: The way to the books would be lost.
+- texto:
+    es: Da igual el orden
+    en: The order does not matter
+  porque:
+    es: Después de liberar no se pueden leer sus campos.
+    en: After freeing it, its fields cannot be read.
+pistas:
+- es: ¿Quién tiene el puntero a los libros?
+  en: Who has the pointer to the books?
+explicacion:
+  es: De dentro afuera, y antes se guarda cuál es la siguiente estantería.
+  en: From the inside out, and before that the next bookcase is stored.

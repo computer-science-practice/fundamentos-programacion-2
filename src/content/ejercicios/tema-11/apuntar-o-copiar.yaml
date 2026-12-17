@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compartir-o-copiar
+enunciado:
+  es: Una factura tiene que enseñar siempre el precio del día de la compra, aunque el producto suba después.
+    ¿Qué guarda?
+  en: An invoice must always show the price on the day of purchase, even if the product goes up later.
+    What does it store?
+opciones:
+- texto:
+    es: 'Nada: el precio se pregunta'
+    en: 'Nothing: the price is asked for'
+  porque:
+    es: Se respondería el de ahora.
+    en: You would get the current one.
+- texto:
+    es: Un puntero al producto
+    en: A pointer to the product
+  porque:
+    es: Enseñaría el precio nuevo.
+    en: It would show the new price.
+- texto:
+    es: Un puntero al precio
+    en: A pointer to the price
+  porque:
+    es: También vería el cambio.
+    en: It would also see the change.
+- texto:
+    es: Una copia del precio
+    en: A copy of the price
+  correcta: true
+  porque:
+    es: No cambia cuando cambia el producto.
+    en: It does not change when the product changes.
+pistas:
+- es: ¿Tiene que cambiar la factura cuando cambia el producto?
+  en: Must the invoice change when the product changes?
+explicacion:
+  es: Se apunta cuando el cambio se tiene que ver en todas partes; aquí, no.
+  en: You point when the change has to be seen everywhere; here, it does not.

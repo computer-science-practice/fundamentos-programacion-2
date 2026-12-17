@@ -30,3 +30,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 
 9. [Tipos abstractos y programas en varios archivos](tema-9/) · [examen](tema-9/examen/)
 10. [Listas dobles](tema-10/) · [examen](tema-10/examen/)
+11. [Estructuras dentro de estructuras](tema-11/) · [examen](tema-11/examen/)

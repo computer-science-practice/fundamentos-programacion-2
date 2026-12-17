@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dueno-de-los-datos
+- compartir-o-copiar
+enunciado:
+  es: Un club guarda sus socios en una lista, y cada actividad apunta a los suyos. Se da de baja un socio.
+    ¿Qué hay que hacer antes de liberarlo?
+  en: A club stores its members in a list, and each activity points to its own. A member leaves. What
+    has to be done before freeing them?
+opciones:
+- texto:
+    es: Liberarlo también en cada actividad
+    en: Free them in each activity too
+  porque:
+    es: Se liberaría varias veces.
+    en: They would be freed several times.
+- texto:
+    es: 'Nada: las actividades se enteran solas'
+    en: 'Nothing: the activities find out by themselves'
+  porque:
+    es: Un puntero no sabe si lo suyo se ha liberado.
+    en: A pointer does not know whether what it points to has been freed.
+- texto:
+    es: Copiarlo en cada actividad
+    en: Copy them into each activity
+  porque:
+    es: Seguiría apuntado después de la baja.
+    en: They would still be signed up after leaving.
+- texto:
+    es: Quitarlo de todas las actividades
+    en: Remove them from all the activities
+  correcta: true
+  porque:
+    es: Si no, quedan punteros a memoria libre.
+    en: Otherwise, pointers to freed memory are left.
+pistas:
+- es: ¿Quién más tiene un puntero a ese socio?
+  en: Who else has a pointer to that member?
+explicacion:
+  es: Compartir obliga a saber quién apunta a cada dato.
+  en: Sharing forces you to know who points to each item.

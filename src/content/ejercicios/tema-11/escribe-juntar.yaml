@@ -1,0 +1,65 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- vector-de-listas
+enunciado:
+  es: Escribe la función `juntar`, que une todas las listas en una, en el orden de las casillas, sin reservar
+    nodos nuevos, y deja las casillas vacías.
+  en: Write the function `joinAll`, which joins all the lists into one, in the order of the boxes, without
+    allocating new nodes, and leaves the boxes empty.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\n#define ESTANTES 4\n\ntypedef struct nodo {\n  int dato;\n\
+    \  struct nodo *sig;\n} tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n\
+    \  if (n != NULL) {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n\
+    \    free(p);\n  }\n}\n\ntNodo *juntar(tNodo *v[], int n) {\n  /* escribe aquí */\n}\n\nint main(void)\
+    \ {\n  tNodo *v[ESTANTES] = {NULL};\n  int i, x;\n  while (scanf(\"%d %d\", &i, &x) == 2) {\n    v[i]\
+    \ = meter(v[i], x);\n  }\n  tNodo *l = juntar(v, ESTANTES);\n  ver(l);\n  ver(v[2]);\n  vaciar(l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\n#define SHELVES 4\n\ntypedef struct node {\n  int item;\n\
+    \  struct node *next;\n} tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n\
+    \  if (n != NULL) {\n    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"\
+    end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n\
+    \    free(p);\n  }\n}\n\ntNode *joinAll(tNode *v[], int n) {\n  /* write here */\n}\n\nint main(void)\
+    \ {\n  tNode *v[SHELVES] = {NULL};\n  int i, x;\n  while (scanf(\"%d %d\", &i, &x) == 2) {\n    v[i]\
+    \ = add(v[i], x);\n  }\n  tNode *l = joinAll(v, SHELVES);\n  show(l);\n  show(v[2]);\n  clear(l);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\n#define ESTANTES 4\n\ntypedef struct nodo {\n  int dato;\n\
+    \  struct nodo *sig;\n} tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n\
+    \  if (n != NULL) {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n\
+    \    free(p);\n  }\n}\n\ntNodo *juntar(tNodo *v[], int n) {\n  tNodo *l = NULL, *p;\n  int i;\n  for\
+    \ (i = n - 1; i >= 0; i--) {\n    if (v[i] != NULL) {\n      p = v[i];\n      while (p->sig != NULL)\
+    \ {\n        p = p->sig;\n      }\n      p->sig = l;\n      l = v[i];\n      v[i] = NULL;\n    }\n\
+    \  }\n  return l;\n}\n\nint main(void) {\n  tNodo *v[ESTANTES] = {NULL};\n  int i, x;\n  while (scanf(\"\
+    %d %d\", &i, &x) == 2) {\n    v[i] = meter(v[i], x);\n  }\n  tNodo *l = juntar(v, ESTANTES);\n  ver(l);\n\
+    \  ver(v[2]);\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\n#define SHELVES 4\n\ntypedef struct node {\n  int item;\n\
+    \  struct node *next;\n} tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n\
+    \  if (n != NULL) {\n    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"\
+    end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n\
+    \    free(p);\n  }\n}\n\ntNode *joinAll(tNode *v[], int n) {\n  tNode *l = NULL, *p;\n  int i;\n \
+    \ for (i = n - 1; i >= 0; i--) {\n    if (v[i] != NULL) {\n      p = v[i];\n      while (p->next !=\
+    \ NULL) {\n        p = p->next;\n      }\n      p->next = l;\n      l = v[i];\n      v[i] = NULL;\n\
+    \    }\n  }\n  return l;\n}\n\nint main(void) {\n  tNode *v[SHELVES] = {NULL};\n  int i, x;\n  while\
+    \ (scanf(\"%d %d\", &i, &x) == 2) {\n    v[i] = add(v[i], x);\n  }\n  tNode *l = joinAll(v, SHELVES);\n\
+    \  show(l);\n  show(v[2]);\n  clear(l);\n  return 0;\n}\n"
+casos:
+- 2 3 0 5 2 8 3 1
+- ''
+- 1 4
+- 3 1 0 2
+pistas:
+- es: Si se empieza por la última lista, cada una se pone delante de lo que ya está junto.
+  en: If you start with the last list, each one is put before what is already joined.
+explicacion:
+  es: Solo cambian los enlaces de los extremos. Las casillas se quedan en `NULL` para que los nodos tengan
+    un solo dueño.
+  en: Only the links at the ends change. The boxes are left as `NULL` so that the nodes have a single
+    owner.

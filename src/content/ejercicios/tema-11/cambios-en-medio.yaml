@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-estructura
+enunciado:
+  es: 'Una lista de reproducción larga: se avanza, se retrocede y se añaden o quitan canciones junto a
+    la que suena. ¿Qué conviene?'
+  en: 'A long playlist: you go forward, go back, and add or remove songs next to the one playing. What
+    is suitable?'
+opciones:
+- texto:
+    es: Una lista doble con un cursor
+    en: A doubly linked list with a cursor
+  correcta: true
+  porque:
+    es: Todas esas operaciones son $O(1)$.
+    en: All those operations are $O(1)$.
+- texto:
+    es: Una lista simple con un cursor
+    en: A singly linked list with a cursor
+  porque:
+    es: Para retroceder hay que empezar desde el principio.
+    en: To go back you have to start from the beginning.
+- texto:
+    es: Un vector con la posición de la que suena
+    en: An array with the position of the one playing
+  porque:
+    es: Añadir en medio obliga a mover las demás.
+    en: Adding in the middle forces you to move the others.
+- texto:
+    es: Un vector ordenado por título
+    en: An array sorted by title
+  porque:
+    es: El orden lo pone quien escucha.
+    en: The listener decides the order.
+pistas:
+- es: 'Apunta las operaciones: ¿cuáles son vecinas y cuáles van a una posición?'
+  en: 'Note the operations: which are between neighbours and which go to a position?'
+explicacion:
+  es: Primero las operaciones; después, la estructura.
+  en: First the operations; then, the structure.

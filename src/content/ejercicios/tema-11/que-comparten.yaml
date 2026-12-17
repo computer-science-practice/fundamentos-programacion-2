@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- copia-por-niveles
+enunciado:
+  es: De una lista de grupos se copian los grupos uno a uno, pero con `n->primero = g->primero;`. ¿Qué
+    comparten las dos?
+  en: The groups of a list are copied one by one, but with `n->first = g->first;`. What do the two share?
+opciones:
+- texto:
+    es: Todo
+    en: Everything
+  porque:
+    es: Los grupos de la copia son otros.
+    en: The groups in the copy are different ones.
+- texto:
+    es: Los grupos
+    en: The groups
+  porque:
+    es: Esos se han reservado de nuevo.
+    en: Those have been allocated again.
+- texto:
+    es: Las listas de datos
+    en: The lists of items
+  correcta: true
+  porque:
+    es: Los grupos son nuevos, pero apuntan a los mismos nodos.
+    en: The groups are new, but they point to the same nodes.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: El puntero copiado va al mismo sitio.
+    en: The copied pointer goes to the same place.
+pistas:
+- es: ¿En qué nivel se ha dejado de copiar?
+  en: At which level did the copying stop?
+explicacion:
+  es: 'Es una copia a medias: al liberar las dos, los nodos se liberarían dos veces.'
+  en: 'It is a half copy: on freeing both, the nodes would be freed twice.'

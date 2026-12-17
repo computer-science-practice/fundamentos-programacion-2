@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-estructura
+enunciado:
+  es: Un diccionario de 50 000 palabras se carga una vez y después solo se consulta. ¿Qué conviene?
+  en: A dictionary of 50,000 words is loaded once and after that only looked up. What is suitable?
+opciones:
+- texto:
+    es: Un vector ordenado
+    en: A sorted array
+  correcta: true
+  porque:
+    es: 'Búsqueda binaria: unas 16 comparaciones.'
+    en: 'Binary search: about 16 comparisons.'
+- texto:
+    es: Una lista ordenada
+    en: A sorted list
+  porque:
+    es: No se puede ir al medio en un paso.
+    en: You cannot go to the middle in one step.
+- texto:
+    es: Una lista doble con un cursor
+    en: A doubly linked list with a cursor
+  porque:
+    es: Las consultas saltan de un sitio a otro.
+    en: The lookups jump from one place to another.
+- texto:
+    es: Un vector sin ordenar
+    en: An unsorted array
+  porque:
+    es: Miles de comparaciones por consulta.
+    en: Thousands of comparisons per lookup.
+pistas:
+- es: ¿Qué operación se hace miles de veces?
+  en: Which operation is done thousands of times?
+explicacion:
+  es: Ordenar cuesta, pero se hace una vez.
+  en: Sorting is costly, but it is done once.

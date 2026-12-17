@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-de-listas
+- elegir-la-estructura
+enunciado:
+  es: Se guardan las reservas de cada una de las 24 horas del día. De cada hora no se sabe cuántas habrá.
+    ¿Qué conviene?
+  en: You store the bookings for each of the 24 hours of the day. It is not known how many there will
+    be for each hour. What is suitable?
+opciones:
+- texto:
+    es: Una sola lista con todas
+    en: A single list with all of them
+  porque:
+    es: Para ver una hora hay que recorrer todas.
+    en: To see one hour you have to go through them all.
+- texto:
+    es: Un vector de 24 listas
+    en: An array of 24 lists
+  correcta: true
+  porque:
+    es: Se va directo a la hora, y cada lista crece lo que haga falta.
+    en: You go straight to the hour, and each list grows as much as needed.
+- texto:
+    es: Una tabla de 24 por 1000
+    en: A 24 by 1000 table
+  porque:
+    es: Gasta de más y puede quedarse corta.
+    en: It uses too much and may fall short.
+- texto:
+    es: Una lista de 24 vectores
+    en: A list of 24 arrays
+  porque:
+    es: Para llegar a una hora hay que recorrer la lista.
+    en: To reach an hour you have to go through the list.
+pistas:
+- es: ¿Qué cantidad se conoce y cuál no?
+  en: Which amount is known and which is not?
+explicacion:
+  es: Lo fijo, en el vector; lo que crece, en las listas.
+  en: What is fixed, in the array; what grows, in the lists.

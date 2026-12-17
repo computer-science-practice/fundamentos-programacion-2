@@ -1,0 +1,34 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- vector-de-listas
+- dueno-de-los-datos
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\n#define ESTANTES 4\n\ntypedef struct nodo {\n  int dato;\n\
+    \  struct nodo *sig;\n} tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n\
+    \  if (n != NULL) {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *v[ESTANTES] = {NULL};\n  int i;\n  for (i = 0;\
+    \ i < 6; i++) {\n    v[i % 3] = meter(v[i % 3], i);\n  }\n  v[3] = v[0];\n  v[0] = NULL;\n  v[3] =\
+    \ meter(v[3], 7);\n  for (i = 0; i < ESTANTES; i++) {\n    ver(v[i]);\n  }\n  for (i = 0; i < ESTANTES;\
+    \ i++) {\n    vaciar(v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\n#define SHELVES 4\n\ntypedef struct node {\n  int item;\n\
+    \  struct node *next;\n} tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n\
+    \  if (n != NULL) {\n    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"\
+    end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNode *v[SHELVES] = {NULL};\n  int i;\n  for (i = 0;\
+    \ i < 6; i++) {\n    v[i % 3] = add(v[i % 3], i);\n  }\n  v[3] = v[0];\n  v[0] = NULL;\n  v[3] = add(v[3],\
+    \ 7);\n  for (i = 0; i < SHELVES; i++) {\n    show(v[i]);\n  }\n  for (i = 0; i < SHELVES; i++) {\n\
+    \    clear(v[i]);\n  }\n  return 0;\n}\n"
+pistas:
+- es: Pasar la lista es pasar un puntero.
+  en: Moving the list is moving a pointer.
+explicacion:
+  es: La lista del 0 pasa entera al 3 sin copiar nada. Con `v[0] = NULL` deja de tener dos dueños.
+  en: The list in 0 goes whole to 3 without copying anything. With `v[0] = NULL` it stops having two owners.

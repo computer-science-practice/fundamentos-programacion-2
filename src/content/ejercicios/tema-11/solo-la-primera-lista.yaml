@@ -1,0 +1,53 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- vector-de-listas
+- liberar-de-dentro-a-fuera
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que no deje memoria sin liberar.
+  en: This program has a mistake. Find it and fix it so that it leaves no memory unfreed.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\n#define ESTANTES 4\n\ntypedef struct nodo {\n  int dato;\n\
+    \  struct nodo *sig;\n} tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n\
+    \  if (n != NULL) {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *v[ESTANTES] = {NULL};\n  int i, x;\n  while (scanf(\"\
+    %d %d\", &i, &x) == 2) {\n    v[i] = meter(v[i], x);\n  }\n  for (i = 0; i < ESTANTES; i++) {\n  \
+    \  ver(v[i]);\n  }\n  vaciar(v[0]);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\n#define SHELVES 4\n\ntypedef struct node {\n  int item;\n\
+    \  struct node *next;\n} tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n\
+    \  if (n != NULL) {\n    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"\
+    end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNode *v[SHELVES] = {NULL};\n  int i, x;\n  while (scanf(\"\
+    %d %d\", &i, &x) == 2) {\n    v[i] = add(v[i], x);\n  }\n  for (i = 0; i < SHELVES; i++) {\n    show(v[i]);\n\
+    \  }\n  clear(v[0]);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\n#define ESTANTES 4\n\ntypedef struct nodo {\n  int dato;\n\
+    \  struct nodo *sig;\n} tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n\
+    \  if (n != NULL) {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nvoid vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNodo *v[ESTANTES] = {NULL};\n  int i, x;\n  while (scanf(\"\
+    %d %d\", &i, &x) == 2) {\n    v[i] = meter(v[i], x);\n  }\n  for (i = 0; i < ESTANTES; i++) {\n  \
+    \  ver(v[i]);\n  }\n  for (i = 0; i < ESTANTES; i++) {\n    vaciar(v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\n#define SHELVES 4\n\ntypedef struct node {\n  int item;\n\
+    \  struct node *next;\n} tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n\
+    \  if (n != NULL) {\n    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode\
+    \ *l) {\n  while (l != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"\
+    end\\n\");\n}\n\nvoid clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n\
+    \    free(p);\n  }\n}\n\nint main(void) {\n  tNode *v[SHELVES] = {NULL};\n  int i, x;\n  while (scanf(\"\
+    %d %d\", &i, &x) == 2) {\n    v[i] = add(v[i], x);\n  }\n  for (i = 0; i < SHELVES; i++) {\n    show(v[i]);\n\
+    \  }\n  for (i = 0; i < SHELVES; i++) {\n    clear(v[i]);\n  }\n  return 0;\n}\n"
+casos:
+- 2 3 0 5 2 8
+- 3 1
+- 1 1 2 2
+pistas:
+- es: ¿Cuántas listas hay?
+  en: How many lists are there?
+explicacion:
+  es: El vector no hay que liberarlo, pero cada casilla tiene su lista.
+  en: The array does not have to be freed, but each box has its list.
