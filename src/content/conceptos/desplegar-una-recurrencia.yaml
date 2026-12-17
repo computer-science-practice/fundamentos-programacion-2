@@ -1,0 +1,14 @@
+nombre: { es: "Desplegar una recurrencia", en: "Unfolding a recurrence" }
+tipo: metodo
+definicion:
+  es: "Se sustituye $T$ por su propia fórmula unas cuantas veces, se mira qué sale tras $k$ pasos y se elige la $k$ que lleva al caso base."
+  en: "You replace $T$ with its own formula a few times, see what comes out after $k$ steps and choose the $k$ that leads to the base case."
+ejemplo:
+  es: "$T(n) = T(n - 1) + 2 = T(n - 2) + 4 = \\dots = T(n - k) + 2k$. Con $k = n$: $T(0) + 2n = 2n + 2$."
+  en: "$T(n) = T(n - 1) + 2 = T(n - 2) + 4 = \\dots = T(n - k) + 2k$. With $k = n$: $T(0) + 2n = 2n + 2$."
+relacionados:
+  - recurrencia
+  - sumar-por-niveles
+errores:
+  - es: "Quitar los números que multiplican a $T$ a mitad de las cuentas: $2T(n - 1)$ no es lo mismo que $T(n - 1)$."
+    en: "Dropping the numbers that multiply $T$ halfway through: $2T(n - 1)$ is not the same as $T(n - 1)$."

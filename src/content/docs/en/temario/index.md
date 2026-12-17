@@ -22,7 +22,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 ## The cost of algorithms
 
 6. [How long a program takes](tema-6/)
-7. The cost of recursion
+7. [The cost of recursion](tema-7/)
 8. Faster sorting
 
 ## Building with abstract types

@@ -1,0 +1,241 @@
+---
+title: 'Topic 7. The cost of recursion'
+description: How to calculate what a recursive function costs. Recurrences, unfolding them, adding up by levels, the general rules, fast powers and the memory of the calls.
+sidebar:
+  label: '7. The cost of recursion'
+  order: 7
+---
+
+import Crecimiento from '@computer-science-practice/toolkit/programming/components/Crecimiento.astro';
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Pasos from '@computer-science-practice/toolkit/programming/components/Pasos.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+You want to know how much a Russian doll weighs. You weigh the outer one empty, but inside there is another one, and inside that one, another. The total weight is that of the outer one **plus the weight of what it has inside**.
+
+The same happens with recursive functions. In topic 6, loops were counted by their passes. Here there are no passes: the cost of a call includes the cost of the calls it makes.
+
+## Writing the cost
+
+<Explica concepto="recurrencia">
+
+For the factorial there are two cases to look at, the same ones the function has:
+
+<Programa nombre="tema-7/factorial" />
+
+- **Base case**, $n = 0$: the condition is checked and a value is returned. That is 2 steps.
+- **Recursive case**: the condition is checked and a value is returned, another 2, **plus whatever** `factorial(n - 1)` **costs**.
+
+Written with $T$:
+
+$$
+T(0) = 2, \qquad T(n) = T(n - 1) + 2.
+$$
+
+This is a **recurrence**: a formula that uses itself, like the function. It is correct, but not very practical. To know $T(100)$ you first have to know $T(99)$. We still need a direct formula.
+
+</Explica>
+
+<Explica concepto="desplegar-una-recurrencia">
+
+**Unfolding** is replacing $T$ with its formula, over and over, until you see what is going on:
+
+$$
+\begin{aligned}
+T(n) &= T(n - 1) + 2 \\
+&= T(n - 2) + 2 + 2 \\
+&= T(n - 3) + 2 + 2 + 2 = \dots \\
+&= T(n - k) + 2k
+\end{aligned}
+$$
+
+The last line says what is left after $k$ replacements. When does it end? On reaching the base case, $n - k = 0$, that is, $k = n$:
+
+$$
+T(n) = T(0) + 2n = 2n + 2.
+$$
+
+It can be checked by counting:
+
+<Pasos nombre="tema-7/factorial" lenguaje="c" funcion="factorial" tamanos={[1, 4, 10]} formula="2n + 2" />
+
+The factorial is $O(n)$, the same as doing it with a loop.
+
+</Explica>
+
+## With a single call
+
+<Explica concepto="coste-al-restar">
+
+If there is one call and it only removes one item, $n$ calls are made. The total cost depends on how much work each one does **by itself**.
+
+In the factorial that work is fixed. In this function, it is not: it finds the largest, takes it to the end and sorts the rest.
+
+<Programa nombre="tema-7/ordenar" />
+
+Finding the largest of $n$ items is $O(n)$, so the recurrence is $T(n) = T(n - 1) + n$. When unfolded:
+
+$$
+T(n) = n + (n - 1) + \dots + 1 = \frac{n(n + 1)}{2}.
+$$
+
+It is $O(n^2)$, like the two nested loops of [[bucles-anidados-y-coste|topic 6]]. In fact it is [[fundamentos-programacion/ordenacion-por-seleccion|selection sort]], with the outer loop replaced by a call.
+
+Here $n$ has been written instead of counting the exact steps of finding the largest. This can always be done: a number that multiplies does not change the final order.
+
+</Explica>
+
+<Explica concepto="coste-al-dividir">
+
+If the call leaves **half** of the data and the work is fixed:
+
+$$
+\begin{aligned}
+T(n) &= T(n/2) + c \\
+&= T(n/4) + 2c \\
+&= T(n/8) + 3c = \dots \\
+&= T(n/2^k) + kc.
+\end{aligned}
+$$
+
+It ends when $n/2^k$ reaches 1, that is, when $2^k = n$. That $k$ is $\log_2 n$, and the cost is $O(\log n)$.
+
+This is the case of recursive binary search. In its code there are two calls written, one for each half, but **only one is executed**, and that is what counts.
+
+</Explica>
+
+<Explica concepto="potencia-rapida">
+
+How do you calculate $2^{13}$? By multiplying 13 times, or with a shortcut: $2^{13} = 2^6 \cdot 2^6 \cdot 2$. The $2^6$ is calculated **only once**.
+
+<Programa nombre="tema-7/potencia" />
+
+<Llamadas nombre="tema-7/potencia" lenguaje="c" funcion={{ es: 'potencia', en: 'power' }} entrada="2 13" pie="Each call leaves half: 13, 6, 3, 1 and 0." />
+
+| Exponent | Calls of `slowPower` | Calls of `power` |
+|---|---|---|
+| 13 | 14 | 5 |
+| 100 | 101 | 8 |
+| 1000 | 1001 | 11 |
+
+The variable `half` is the key. With `return power(x, n / 2) * power(x, n / 2);` the result would be the same, but there would be two calls. You will soon see that this ruins everything: it is $O(n)$ again.
+
+</Explica>
+
+## With several calls
+
+<Explica concepto="sumar-por-niveles">
+
+With two calls, unfolding gets complicated. It is easier to **draw the tree and add up by levels**. This function finds the largest item of an array by splitting it in two:
+
+<Programa nombre="tema-7/mayor" />
+
+<Llamadas nombre="tema-7/mayor" lenguaje="c" funcion={{ es: 'mayor', en: 'largest' }} entrada="4" resultados={false} />
+
+Each call does a fixed amount of work, $T(n) = 2T(n/2) + c$. On each level there are twice as many calls as on the previous one: $1, 2, 4, \dots, n$. They all add up to $2n - 1$, so the cost is $O(n)$. And it makes sense: to know which is the largest you have to look at them all.
+
+<Pasos nombre="tema-7/mayor" lenguaje="c" funcion={{ es: 'mayor', en: 'largest' }} tamanos={[4, 9, 100]} formula="8n - 6" />
+
+And what if each call also had to **go through its data**? It would be $T(n) = 2T(n/2) + n$. With $n = 8$:
+
+| Level | Calls | Items in each one | Work of the level |
+|---|---|---|---|
+| 0 | 1 | 8 | 8 |
+| 1 | 2 | 4 | 8 |
+| 2 | 4 | 2 | 8 |
+| 3 | 8 | 1 | 8 |
+
+There are more calls, but smaller ones, and **all the levels cost the same**: $n$. As there are about $\log_2 n$ levels, the total is $O(n \log n)$. It is the cost of the sorting methods in topic 8.
+
+</Explica>
+
+<Explica concepto="coste-exponencial">
+
+Two calls that **divide** are fine. Two calls that only **subtract** are another matter. These are the [[fundamentos-programacion/recursion-multiple|towers of Hanoi]]:
+
+<Programa nombre="tema-7/hanoi" />
+
+The moves satisfy $M(0) = 0$ and $M(n) = 2M(n - 1) + 1$. The tree has $n$ levels with some move, and on each one there are twice as many as on the previous one:
+
+$$
+1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1.
+$$
+
+It is $O(2^n)$, **exponential**. With 10 discs there are 1023 moves. With 64, at one per second, more than 500 billion years would be needed.
+
+In Hanoi there is no way round it, because every move is necessary. But the cost is often exponential **needlessly**. The ways of climbing a staircase satisfy $T(n) = T(n - 1) + T(n - 2) + 2$. That is less than with two calls of $n - 1$, but it is still exponential: each extra step of the staircase multiplies the cost by about 1.6. By [[guardar-resultados|storing the results]], each case is calculated once and it is $O(n)$:
+
+<Crecimiento desde={1} hasta={12} programas={[
+  { nombre: 'tema-4/formas', lenguaje: 'c', funcion: { es: 'formas', en: 'ways' }, etiqueta: { es: 'Sin guardar', en: 'Without storing' } },
+  { nombre: 'tema-5/memoria', lenguaje: 'c', funcion: { es: 'formas', en: 'ways' }, etiqueta: { es: 'Guardando', en: 'Storing' } },
+]} pie="The ways of climbing a staircase of n steps." />
+
+</Explica>
+
+## Rules so as not to unfold every time
+
+<Explica concepto="reglas-de-las-recurrencias">
+
+Almost all recurrences look like one of two, and the result can be looked up in a table. In both, $a$ is how many calls **are executed** and $n^k$ is the order of the work of its own, not counting the calls: $k = 0$ if it is fixed, $k = 1$ if it goes through the data.
+
+**If the calls subtract**, $T(n) = a\,T(n - b) + n^k$:
+
+| Calls | Order |
+|---|---|
+| $a = 1$ | $n^{k+1}$ |
+| $a > 1$ | $a^{n/b}$ |
+
+**If the calls divide**, $T(n) = a\,T(n/b) + n^k$:
+
+| Comparison | Order | Where the work is |
+|---|---|---|
+| $a < b^k$ | $n^k$ | In the first call |
+| $a = b^k$ | $n^k \log n$ | Shared equally among the levels |
+| $a > b^k$ | $n^{\log_b a}$ | In the base cases |
+
+The number $\log_b a$ is what $b$ has to be raised to in order to reach $a$. For example, $\log_2 2 = 1$ and $\log_2 4 = 2$.
+
+With the functions in this topic:
+
+| Function | Recurrence | Order |
+|---|---|---|
+| `factorial` | $T(n - 1) + c$ | $n$ |
+| `sort` | $T(n - 1) + n$ | $n^2$ |
+| `move`, from Hanoi | $2T(n - 1) + c$ | $2^n$ |
+| `power` | $T(n/2) + c$ | $\log n$ |
+| `largest` | $2T(n/2) + c$ | $n$ |
+| Two halves and going through | $2T(n/2) + n$ | $n \log n$ |
+
+The fifth row explains why calling `power` twice ruins it: it would go from the fourth to the fifth.
+
+</Explica>
+
+## The memory of the calls
+
+<Explica concepto="profundidad-y-memoria">
+
+Each open call takes up a place on the [[fundamentos-programacion/pila-de-llamadas|call stack]]. How many are needed? Not as many as the calls made, because when one finishes, its place is used for the next. What counts is **how many are open at the same time**: the depth, the levels of the tree.
+
+| Function | Calls in total | Open at the same time |
+|---|---|---|
+| `factorial` | $n + 1$ | $O(n)$ |
+| `power` | $O(\log n)$ | $O(\log n)$ |
+| `largest` | $2n - 1$ | $O(\log n)$ |
+| `move`, from Hanoi | $2^{n+1} - 1$ | $O(n)$ |
+
+Hanoi takes extremely long, but it hardly uses any memory.
+
+This explains when you have to worry about the stack. Dividing by 2 is safe: with a million items there are about 20 open calls. Subtracting 1 is not: with a million there would be a million. In that case it is better to [[de-final-a-bucle|switch to a loop]].
+
+And be careful with what is declared inside. An array of 1000 boxes in a recursive function is reserved **in each open call**.
+
+</Explica>
+
+## Practice
+
+1. Write and unfold the recurrence of a function that adds up the items of a linked list.
+2. `T(n) = T(n - 2) + 1`, with `T(0) = T(1) = 1`. What is `T(10)`? What is its order?
+3. A function calls itself 4 times, each one with half of the data, and it also goes through the data once. What is its order?
+4. Fast power with `n / 3`: $x^n = (x^{n/3})^3$, and what is left over is fixed up. Does the order change?
+5. How many calls are open, at most, when calculating the ways of climbing 30 steps without storing anything?

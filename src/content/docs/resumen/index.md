@@ -22,7 +22,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## El coste de los algoritmos
 
 6. [Cuánto tarda un programa](tema-6/)
-7. El coste de la recursividad
+7. [El coste de la recursividad](tema-7/)
 8. Ordenar más rápido
 
 ## Construir con tipos abstractos

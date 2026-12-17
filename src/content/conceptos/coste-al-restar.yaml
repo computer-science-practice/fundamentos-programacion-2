@@ -1,0 +1,12 @@
+nombre: { es: "Una llamada que resta", en: "One call that subtracts" }
+tipo: regla
+definicion:
+  es: "Con una sola llamada que quita un dato, se suma el trabajo de $n$ llamadas. Si en cada una es fijo, $O(n)$; si es de orden $n$, $O(n^2)$."
+  en: "With a single call that removes one item, you add up the work of $n$ calls. If it is fixed in each one, $O(n)$; if it is of order $n$, $O(n^2)$."
+ejemplo:
+  es: "Ordenar buscando el mayor, llevándolo al final y repitiendo con los demás: $n + (n - 1) + \\dots + 1$, que es $O(n^2)$."
+  en: "Sorting by finding the largest, taking it to the end and repeating with the rest: $n + (n - 1) + \\dots + 1$, which is $O(n^2)$."
+relacionados:
+  - recurrencia
+  - reglas-de-las-recurrencias
+  - bucles-anidados-y-coste

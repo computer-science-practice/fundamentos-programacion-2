@@ -1,0 +1,15 @@
+nombre: { es: "Dos llamadas que restan", en: "Two calls that subtract" }
+tipo: regla
+definicion:
+  es: "Si una función se llama dos veces y cada llamada solo quita un dato, las llamadas se doblan en cada nivel: $O(2^n)$."
+  en: "If a function calls itself twice and each call only removes one item, the calls double on each level: $O(2^n)$."
+ejemplo:
+  es: "Las torres de Hanói con $n$ discos: $2^n - 1$ movimientos. Con 10 discos, 1023; con 20, más de un millón."
+  en: "The towers of Hanoi with $n$ discs: $2^n - 1$ moves. With 10 discs, 1023; with 20, over a million."
+relacionados:
+  - reglas-de-las-recurrencias
+  - guardar-resultados
+  - ordenes-habituales
+errores:
+  - es: "Creer que el problema es llamarse dos veces. Si las llamadas dividen los datos, dos llamadas pueden ser muy rápidas."
+    en: "Believing that the problem is calling itself twice. If the calls divide the data, two calls can be very fast."

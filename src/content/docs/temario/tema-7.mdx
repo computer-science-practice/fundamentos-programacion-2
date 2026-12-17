@@ -1,0 +1,241 @@
+---
+title: 'Tema 7. El coste de la recursividad'
+description: Cómo calcular lo que cuesta una función recursiva. Recurrencias, desplegarlas, sumar por niveles, las reglas generales, la potencia rápida y la memoria de las llamadas.
+sidebar:
+  label: '7. El coste de la recursividad'
+  order: 7
+---
+
+import Crecimiento from '@computer-science-practice/toolkit/programming/components/Crecimiento.astro';
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Pasos from '@computer-science-practice/toolkit/programming/components/Pasos.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Quieres saber cuánto pesa una muñeca rusa. Pesas la de fuera vacía, pero dentro hay otra, y dentro de esa, otra. El peso total es el de la de fuera **más el peso de lo que lleva dentro**.
+
+Con las funciones recursivas pasa lo mismo. En el tema 6, los bucles se contaban por sus vueltas. Aquí no hay vueltas: el coste de una llamada incluye el coste de las llamadas que hace.
+
+## Escribir el coste
+
+<Explica concepto="recurrencia">
+
+Para el factorial hay que mirar dos casos, los mismos que tiene la función:
+
+<Programa nombre="tema-7/factorial" />
+
+- **Caso base**, $n = 0$: se comprueba la condición y se devuelve. Son 2 pasos.
+- **Caso recursivo**: se comprueba la condición y se devuelve, otros 2, **más lo que cueste** `factorial(n - 1)`.
+
+Escrito con $T$:
+
+$$
+T(0) = 2, \qquad T(n) = T(n - 1) + 2.
+$$
+
+Esto es una **recurrencia**: una fórmula que se usa a sí misma, como la función. Es correcta, pero poco práctica. Para saber $T(100)$ hay que saber antes $T(99)$. Falta encontrar una fórmula directa.
+
+</Explica>
+
+<Explica concepto="desplegar-una-recurrencia">
+
+**Desplegar** es sustituir $T$ por su fórmula, una y otra vez, hasta ver qué está pasando:
+
+$$
+\begin{aligned}
+T(n) &= T(n - 1) + 2 \\
+&= T(n - 2) + 2 + 2 \\
+&= T(n - 3) + 2 + 2 + 2 = \dots \\
+&= T(n - k) + 2k
+\end{aligned}
+$$
+
+La última línea dice qué queda tras $k$ sustituciones. ¿Cuándo se acaba? Al llegar al caso base, $n - k = 0$, o sea, $k = n$:
+
+$$
+T(n) = T(0) + 2n = 2n + 2.
+$$
+
+Se puede comprobar contando:
+
+<Pasos nombre="tema-7/factorial" lenguaje="c" funcion="factorial" tamanos={[1, 4, 10]} formula="2n + 2" />
+
+El factorial es $O(n)$, igual que hacerlo con un bucle.
+
+</Explica>
+
+## Con una sola llamada
+
+<Explica concepto="coste-al-restar">
+
+Si hay una llamada y solo quita un dato, se hacen $n$ llamadas. El coste total depende de lo que trabaje cada una **por su cuenta**.
+
+En el factorial ese trabajo es fijo. En esta función, no: busca el mayor, lo lleva al final y ordena los demás.
+
+<Programa nombre="tema-7/ordenar" />
+
+Buscar el mayor de $n$ datos es $O(n)$, así que la recurrencia es $T(n) = T(n - 1) + n$. Al desplegarla:
+
+$$
+T(n) = n + (n - 1) + \dots + 1 = \frac{n(n + 1)}{2}.
+$$
+
+Es $O(n^2)$, como los dos bucles anidados del [[bucles-anidados-y-coste|tema 6]]. De hecho es la [[fundamentos-programacion/ordenacion-por-seleccion|ordenación por selección]], con el bucle de fuera cambiado por una llamada.
+
+Aquí se ha escrito $n$ en lugar de contar los pasos exactos de buscar el mayor. Se puede hacer siempre: un número que multiplica no cambia el orden final.
+
+</Explica>
+
+<Explica concepto="coste-al-dividir">
+
+Si la llamada deja **la mitad** de los datos y el trabajo es fijo:
+
+$$
+\begin{aligned}
+T(n) &= T(n/2) + c \\
+&= T(n/4) + 2c \\
+&= T(n/8) + 3c = \dots \\
+&= T(n/2^k) + kc.
+\end{aligned}
+$$
+
+Se acaba cuando $n/2^k$ llega a 1, es decir, cuando $2^k = n$. Esa $k$ es $\log_2 n$, y el coste es $O(\log n)$.
+
+Es el caso de la búsqueda binaria recursiva. En su código hay dos llamadas escritas, una para cada mitad, pero **solo se ejecuta una**, y eso es lo que cuenta.
+
+</Explica>
+
+<Explica concepto="potencia-rapida">
+
+¿Cómo se calcula $2^{13}$? Multiplicando 13 veces, o con un atajo: $2^{13} = 2^6 \cdot 2^6 \cdot 2$. El $2^6$ se calcula **una sola vez**.
+
+<Programa nombre="tema-7/potencia" />
+
+<Llamadas nombre="tema-7/potencia" lenguaje="c" funcion={{ es: 'potencia', en: 'power' }} entrada="2 13" pie="Cada llamada deja la mitad: 13, 6, 3, 1 y 0." />
+
+| Exponente | Llamadas de `potenciaLenta` | Llamadas de `potencia` |
+|---|---|---|
+| 13 | 14 | 5 |
+| 100 | 101 | 8 |
+| 1000 | 1001 | 11 |
+
+La variable `mitad` es la clave. Con `return potencia(x, n / 2) * potencia(x, n / 2);` el resultado sería el mismo, pero habría dos llamadas. Enseguida verás que eso lo estropea todo: vuelve a ser $O(n)$.
+
+</Explica>
+
+## Con varias llamadas
+
+<Explica concepto="sumar-por-niveles">
+
+Con dos llamadas, el despliegue se complica. Es más fácil **dibujar el árbol y sumar por niveles**. Esta función busca el mayor de un vector partiéndolo en dos:
+
+<Programa nombre="tema-7/mayor" />
+
+<Llamadas nombre="tema-7/mayor" lenguaje="c" funcion={{ es: 'mayor', en: 'largest' }} entrada="4" resultados={false} />
+
+Cada llamada hace un trabajo fijo, $T(n) = 2T(n/2) + c$. En cada nivel hay el doble de llamadas que en el anterior: $1, 2, 4, \dots, n$. La suma de todas es $2n - 1$, así que el coste es $O(n)$. Y tiene sentido: para saber cuál es el mayor hay que mirar todos.
+
+<Pasos nombre="tema-7/mayor" lenguaje="c" funcion={{ es: 'mayor', en: 'largest' }} tamanos={[4, 9, 100]} formula="8n - 6" />
+
+¿Y si además cada llamada tuviera que **recorrer sus datos**? Sería $T(n) = 2T(n/2) + n$. Con $n = 8$:
+
+| Nivel | Llamadas | Datos de cada una | Trabajo del nivel |
+|---|---|---|---|
+| 0 | 1 | 8 | 8 |
+| 1 | 2 | 4 | 8 |
+| 2 | 4 | 2 | 8 |
+| 3 | 8 | 1 | 8 |
+
+Hay más llamadas, pero más pequeñas, y **todos los niveles cuestan lo mismo**: $n$. Como hay unos $\log_2 n$ niveles, el total es $O(n \log n)$. Es el coste de los métodos de ordenar del tema 8.
+
+</Explica>
+
+<Explica concepto="coste-exponencial">
+
+Dos llamadas que **dividen** van bien. Dos llamadas que solo **restan** son otra cosa. Estas son las [[fundamentos-programacion/recursion-multiple|torres de Hanói]]:
+
+<Programa nombre="tema-7/hanoi" />
+
+Los movimientos cumplen $M(0) = 0$ y $M(n) = 2M(n - 1) + 1$. El árbol tiene $n$ niveles con algún movimiento, y en cada uno hay el doble que en el anterior:
+
+$$
+1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1.
+$$
+
+Es $O(2^n)$, **exponencial**. Con 10 discos son 1023 movimientos. Con 64, a uno por segundo, harían falta más de 500 000 millones de años.
+
+En Hanói no hay remedio, porque cada movimiento es necesario. Pero muchas veces el coste es exponencial **sin necesidad**. Las formas de subir una escalera cumplen $T(n) = T(n - 1) + T(n - 2) + 2$. Eso es menos que con dos llamadas de $n - 1$, pero sigue siendo exponencial: cada escalón más multiplica los pasos por 1,6, más o menos. [[guardar-resultados|Guardando los resultados]], cada caso se calcula una vez y es $O(n)$:
+
+<Crecimiento desde={1} hasta={12} programas={[
+  { nombre: 'tema-4/formas', lenguaje: 'c', funcion: { es: 'formas', en: 'ways' }, etiqueta: { es: 'Sin guardar', en: 'Without storing' } },
+  { nombre: 'tema-5/memoria', lenguaje: 'c', funcion: { es: 'formas', en: 'ways' }, etiqueta: { es: 'Guardando', en: 'Storing' } },
+]} pie="Las formas de subir n escalones." />
+
+</Explica>
+
+## Reglas para no desplegar siempre
+
+<Explica concepto="reglas-de-las-recurrencias">
+
+Casi todas las recurrencias se parecen a una de dos, y se puede mirar el resultado en una tabla. En las dos, $a$ es cuántas llamadas **se ejecutan** y $n^k$ es el orden del trabajo propio, sin contar las llamadas: $k = 0$ si es fijo, $k = 1$ si recorre los datos.
+
+**Si las llamadas restan**, $T(n) = a\,T(n - b) + n^k$:
+
+| Llamadas | Orden |
+|---|---|
+| $a = 1$ | $n^{k+1}$ |
+| $a > 1$ | $a^{n/b}$ |
+
+**Si las llamadas dividen**, $T(n) = a\,T(n/b) + n^k$:
+
+| Comparación | Orden | Dónde está el trabajo |
+|---|---|---|
+| $a < b^k$ | $n^k$ | En la primera llamada |
+| $a = b^k$ | $n^k \log n$ | Repartido por igual entre los niveles |
+| $a > b^k$ | $n^{\log_b a}$ | En los casos base |
+
+El número $\log_b a$ es al que hay que elevar $b$ para llegar a $a$. Por ejemplo, $\log_2 2 = 1$ y $\log_2 4 = 2$.
+
+Con las funciones del tema:
+
+| Función | Recurrencia | Orden |
+|---|---|---|
+| `factorial` | $T(n - 1) + c$ | $n$ |
+| `ordenar` | $T(n - 1) + n$ | $n^2$ |
+| `mover`, de Hanói | $2T(n - 1) + c$ | $2^n$ |
+| `potencia` | $T(n/2) + c$ | $\log n$ |
+| `mayor` | $2T(n/2) + c$ | $n$ |
+| Dos mitades y recorrer | $2T(n/2) + n$ | $n \log n$ |
+
+La quinta fila explica por qué llamar dos veces a `potencia` la estropea: pasaría de la cuarta a la quinta.
+
+</Explica>
+
+## La memoria de las llamadas
+
+<Explica concepto="profundidad-y-memoria">
+
+Cada llamada abierta ocupa un sitio en la [[fundamentos-programacion/pila-de-llamadas|pila de llamadas]]. ¿Cuántos hacen falta? No tantos como llamadas se hacen, porque al terminar una, su sitio se aprovecha para la siguiente. Cuentan **las que están abiertas a la vez**: la profundidad, los niveles del árbol.
+
+| Función | Llamadas en total | Abiertas a la vez |
+|---|---|---|
+| `factorial` | $n + 1$ | $O(n)$ |
+| `potencia` | $O(\log n)$ | $O(\log n)$ |
+| `mayor` | $2n - 1$ | $O(\log n)$ |
+| `mover`, de Hanói | $2^{n+1} - 1$ | $O(n)$ |
+
+Hanói tarda muchísimo, pero apenas gasta memoria.
+
+Esto explica cuándo hay que preocuparse por la pila. Dividir por 2 es seguro: con un millón de datos hay unas 20 llamadas abiertas. Restar 1 no lo es: con un millón habría un millón. En ese caso conviene [[de-final-a-bucle|pasar a un bucle]].
+
+Y cuidado con lo que se declara dentro. Un vector de 1000 casillas en una función recursiva se reserva **en cada llamada abierta**.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe y despliega la recurrencia de una función que suma los datos de una lista enlazada.
+2. `T(n) = T(n - 2) + 1`, con `T(0) = T(1) = 1`. ¿Cuánto vale `T(10)`? ¿Qué orden tiene?
+3. Una función se llama a sí misma 4 veces, cada una con la mitad de los datos, y además recorre los datos una vez. ¿Qué orden tiene?
+4. La potencia rápida con `n / 3`: $x^n = (x^{n/3})^3$, y se arregla lo que sobra. ¿Cambia el orden?
+5. ¿Cuántas llamadas abiertas hay, como mucho, al calcular las formas de subir 30 escalones sin guardar nada?

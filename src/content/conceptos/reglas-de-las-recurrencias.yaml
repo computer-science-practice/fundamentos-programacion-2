@@ -1,0 +1,19 @@
+nombre: { es: "Reglas de las recurrencias", en: "Rules for recurrences" }
+tipo: regla
+definicion:
+  es: "Con $a$ llamadas y un trabajo propio de orden $n^k$. Si restan $b$: $n^{k+1}$ con una llamada y $a^{n/b}$ con más. Si dividen por $b$: $n^k$ si $a < b^k$, $n^k \\log n$ si son iguales y $n^{\\log_b a}$ si $a > b^k$."
+  en: "With $a$ calls and work of its own of order $n^k$. If they subtract $b$: $n^{k+1}$ with one call and $a^{n/b}$ with more. If they divide by $b$: $n^k$ if $a < b^k$, $n^k \\log n$ if they are equal and $n^{\\log_b a}$ if $a > b^k$."
+ejemplo:
+  es: "$T(n) = 2T(n/2) + n$: $a = 2$, $b = 2$, $k = 1$. Como $2 = 2^1$, es $O(n \\log n)$."
+  en: "$T(n) = 2T(n/2) + n$: $a = 2$, $b = 2$, $k = 1$. As $2 = 2^1$, it is $O(n \\log n)$."
+alias: { es: ["teorema maestro"], en: ["master theorem"] }
+relacionados:
+  - coste-al-restar
+  - coste-al-dividir
+  - coste-exponencial
+  - sumar-por-niveles
+errores:
+  - es: "Usar la regla de dividir cuando la función resta, o al revés."
+    en: "Using the dividing rule when the function subtracts, or the other way round."
+  - es: "Contar las llamadas escritas en el código en lugar de las que se ejecutan: en la búsqueda binaria hay dos escritas, pero solo se hace una."
+    en: "Counting the calls written in the code instead of the ones that are executed: in binary search there are two written, but only one is made."

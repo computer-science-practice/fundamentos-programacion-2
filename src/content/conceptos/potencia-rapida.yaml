@@ -1,0 +1,15 @@
+nombre: { es: "Potencia rápida", en: "Fast power" }
+tipo: metodo
+definicion:
+  es: "Para calcular $x^n$ se calcula una vez $x^{n/2}$ y se multiplica por sí mismo. Si $n$ es impar, se multiplica además por $x$."
+  en: "To calculate $x^n$ you calculate $x^{n/2}$ once and multiply it by itself. If $n$ is odd, you also multiply by $x$."
+ejemplo:
+  es: "$2^{13} = 2^6 \\cdot 2^6 \\cdot 2$. Con $n = 1000$ bastan 11 llamadas; multiplicando de uno en uno, 1001."
+  en: "$2^{13} = 2^6 \\cdot 2^6 \\cdot 2$. With $n = 1000$, 11 calls are enough; multiplying one at a time, 1001."
+alias: { es: ["exponenciación rápida"], en: ["fast exponentiation"] }
+relacionados:
+  - coste-al-dividir
+  - { id: fundamentos-programacion/division-entera-y-resto, nombre: { es: "División entera y resto", en: "Integer division and remainder" } }
+errores:
+  - es: "Escribir `potencia(x, n / 2) * potencia(x, n / 2)`: calcula lo mismo dos veces y vuelve a ser $O(n)$."
+    en: "Writing `power(x, n / 2) * power(x, n / 2)`: it calculates the same thing twice and is $O(n)$ again."

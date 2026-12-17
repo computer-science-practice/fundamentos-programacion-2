@@ -1,0 +1,18 @@
+nombre: { es: "Recurrencia", en: "Recurrence" }
+tipo: definicion
+definicion:
+  es: "La función de coste de una función recursiva, escrita a partir de ella misma: lo que cuesta el caso base y lo que cuesta el caso recursivo, con el coste de sus llamadas."
+  en: "The cost function of a recursive function, written in terms of itself: what the base case costs and what the recursive case costs, with the cost of its calls."
+ejemplo:
+  es: "Para el factorial: $T(0) = 2$ y $T(n) = T(n - 1) + 2$."
+  en: "For the factorial: $T(0) = 2$ and $T(n) = T(n - 1) + 2$."
+alias: { es: ["ecuación de recurrencia"], en: ["recurrence relation"] }
+relacionados:
+  - desplegar-una-recurrencia
+  - funcion-de-coste
+  - { id: fundamentos-programacion/caso-recursivo, nombre: { es: "Caso recursivo", en: "Recursive case" } }
+errores:
+  - es: "Contar solo los pasos de una llamada y olvidar los de las llamadas que hace."
+    en: "Counting only the steps of one call and forgetting those of the calls it makes."
+  - es: "Escribir la recurrencia del resultado en lugar de la del coste: el factorial multiplica por $n$, pero su coste no."
+    en: "Writing the recurrence of the result instead of that of the cost: the factorial multiplies by $n$, but its cost does not."

@@ -1,0 +1,15 @@
+nombre: { es: "Profundidad y memoria", en: "Depth and memory" }
+tipo: regla
+definicion:
+  es: "La memoria de una función recursiva depende de las llamadas que están abiertas a la vez, que es la profundidad, y no de las que se hacen en total."
+  en: "The memory of a recursive function depends on the calls that are open at the same time, which is the depth, and not on how many are made in total."
+ejemplo:
+  es: "Hanói con 20 discos hace más de dos millones de llamadas, pero nunca hay más de 21 abiertas."
+  en: "Hanoi with 20 discs makes over two million calls, but there are never more than 21 open."
+relacionados:
+  - coste-en-memoria
+  - { id: fundamentos-programacion/pila-de-llamadas, nombre: { es: "Pila de llamadas", en: "Call stack" } }
+  - sumar-por-niveles
+errores:
+  - es: "Declarar un vector grande dentro de una función recursiva: hay una copia por cada llamada abierta."
+    en: "Declaring a large array inside a recursive function: there is one copy for each open call."

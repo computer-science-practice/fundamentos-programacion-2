@@ -22,7 +22,7 @@ A condensed version of each topic, for revision.
 ## The cost of algorithms
 
 6. [How long a program takes](tema-6/)
-7. The cost of recursion
+7. [The cost of recursion](tema-7/)
 8. Faster sorting
 
 ## Building with abstract types

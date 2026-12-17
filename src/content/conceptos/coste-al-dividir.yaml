@@ -1,0 +1,12 @@
+nombre: { es: "Una llamada que divide", en: "One call that divides" }
+tipo: regla
+definicion:
+  es: "Con una sola llamada que deja la mitad de los datos y un trabajo fijo, el coste es $O(\\log n)$."
+  en: "With a single call that leaves half of the data and a fixed amount of work, the cost is $O(\\log n)$."
+ejemplo:
+  es: "La búsqueda binaria recursiva y la potencia rápida: $T(n) = T(n/2) + c$."
+  en: "Recursive binary search and fast powers: $T(n) = T(n/2) + c$."
+relacionados:
+  - dividir-por-dos
+  - potencia-rapida
+  - reglas-de-las-recurrencias

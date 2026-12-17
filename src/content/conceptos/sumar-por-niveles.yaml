@@ -1,0 +1,12 @@
+nombre: { es: "Sumar por niveles", en: "Adding up by levels" }
+tipo: metodo
+definicion:
+  es: "Con varias llamadas, se dibuja el árbol de llamadas y se suma el trabajo de cada nivel. Después se suman los niveles."
+  en: "With several calls, you draw the call tree and add up the work on each level. Then you add up the levels."
+ejemplo:
+  es: "$T(n) = 2T(n/2) + n$: cada nivel suma $n$ y hay unos $\\log_2 n$ niveles, así que es $O(n \\log n)$."
+  en: "$T(n) = 2T(n/2) + n$: each level adds up to $n$ and there are about $\\log_2 n$ levels, so it is $O(n \\log n)$."
+relacionados:
+  - desplegar-una-recurrencia
+  - reglas-de-las-recurrencias
+  - { id: fundamentos-programacion/recursion-multiple, nombre: { es: "Varias llamadas recursivas", en: "Multiple recursive calls" } }
