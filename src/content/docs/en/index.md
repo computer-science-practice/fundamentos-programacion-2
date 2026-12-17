@@ -44,7 +44,7 @@ order.
 
 6. [How long a program takes](temario/tema-6/) · [summary](resumen/tema-6/)
 7. [The cost of recursion](temario/tema-7/) · [summary](resumen/tema-7/)
-8. Faster sorting
+8. [Faster sorting](temario/tema-8/) · [summary](resumen/tema-8/)
 
 ### Building with abstract types
 

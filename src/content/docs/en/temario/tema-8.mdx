@@ -1,0 +1,200 @@
+---
+title: 'Topic 8. Faster sorting'
+description: Divide and conquer, merge sort, partition, quicksort, how to choose the pivot, the limit of sorting by comparing, counting sort and which method to use.
+sidebar:
+  label: '8. Faster sorting'
+  order: 8
+---
+
+import Crecimiento from '@computer-science-practice/toolkit/programming/components/Crecimiento.astro';
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+You have to sort five hundred exams by surname. One by one, putting each exam in its place, it takes a whole afternoon. But if you share them between two people, each one sorts their half and then you put the two piles together, it is much quicker. And each of those people can do the same with their half.
+
+In the first part of the subject you saw [[fundamentos-programacion/ordenacion-por-seleccion|selection]], [[fundamentos-programacion/ordenacion-por-burbuja|bubble]] and [[fundamentos-programacion/ordenacion-por-insercion|insertion]] sort. All three have two nested loops and are $O(n^2)$. With a million items, that is many minutes. The methods in this topic take less than a second.
+
+## Splitting the problem
+
+<Explica concepto="divide-y-venceras">
+
+The idea is called **divide and conquer** and it has three parts:
+
+1. **Divide** the problem into smaller pieces of the same kind.
+2. **Solve** each piece with the same function. If it is very small, the answer is immediate.
+3. **Combine** the solutions.
+
+Why does it save work? A method that costs $n^2$ costs **a quarter** with half of the data. Two halves are, then, half of the work. And splitting again saves again.
+
+The two main sorting methods differ in where they do the work: merge sort, when combining; quicksort, when dividing.
+
+</Explica>
+
+## Merge sort
+
+<Explica concepto="ordenacion-por-mezcla">
+
+Dividing is easy: in half. Each half is sorted with the same function, and at the end [[fundamentos-programacion/mezclar-vectores-ordenados|two sorted pieces have to be merged]], taking each time the smaller of the two first items.
+
+First it is split until there are pieces of one item, which are already sorted. Then they are merged two by two:
+
+| Step | Array |
+|---|---|
+| Pieces of 1 | 6 · 3 · 8 · 1 · 7 · 2 · 5 · 4 |
+| Pieces of 2 | 3 6 · 1 8 · 2 7 · 4 5 |
+| Pieces of 4 | 1 3 6 8 · 2 4 5 7 |
+| One of 8 | 1 2 3 4 5 6 7 8 |
+
+<Programa nombre="tema-8/mezcla" />
+
+The condition of the `if` in `merge` reads like this: take from the first piece if the second one has run out, or if the first one has not run out and its item is less than or equal.
+
+**Cost.** There are two calls with half of the data and one merge, which goes through the data: $T(n) = 2T(n/2) + n$. As you saw in topic 7, it is $O(n \log n)$. And it **always** is: it splits in half without looking at the data, so there is no bad case.
+
+**Memory.** It needs a helper array as long as the data, $O(n)$.
+
+**Stable.** If two items are tied, the `<=` makes the one from the first piece go first, which is the one that was ahead. That is why it is [[fundamentos-programacion/ordenacion-estable|stable]].
+
+</Explica>
+
+## Quicksort
+
+<Explica concepto="particion">
+
+The other way is to do the work when dividing. An item, the **pivot**, is chosen, and the others are separated: those smaller than it, to the left; the rest, to the right.
+
+Here the pivot is the last one, 4. The others are gone through and each item smaller than 4 is swapped with the first of those that are not. `p` marks where those start:
+
+| Item | Smaller than 4? | Array | `p` |
+|---|---|---|---|
+| 6 | No | 6 3 8 1 7 2 5 4 | 0 |
+| 3 | Yes | 3 6 8 1 7 2 5 4 | 1 |
+| 8 | No | 3 6 8 1 7 2 5 4 | 1 |
+| 1 | Yes | 3 1 8 6 7 2 5 4 | 2 |
+| 7 | No | 3 1 8 6 7 2 5 4 | 2 |
+| 2 | Yes | 3 1 2 6 7 8 5 4 | 3 |
+| 5 | No | 3 1 2 6 7 8 5 4 | 3 |
+| At the end | The pivot is swapped with `v[p]` | 3 1 2 **4** 7 8 5 6 | 3 |
+
+The [[invariante-de-bucle|invariant]] of the loop is that `v[low..p - 1]` are all smaller than the pivot and `v[p..i - 1]` are not.
+
+The sides do not end up sorted, but the 4 **is already in its final place**: it only has smaller items before it and none after it. It has cost one pass through the data, $O(n)$.
+
+</Explica>
+
+<Explica concepto="ordenacion-rapida">
+
+Now just do the same with each side. The pivot goes into neither of the two calls:
+
+<Programa nombre="tema-8/rapida" />
+
+There is nothing to combine: when both sides are sorted, so is the whole array.
+
+<Llamadas nombre="tema-8/rapida" lenguaje="c" funcion={{ es: 'ordenar', en: 'sort' }} entrada="8 6 3 8 1 7 2 5 4" resultados={false} pie="The sides come out whatever size they happen to be, not always equal." />
+
+**Cost.** If the pivot leaves two similar sides, it is $T(n) = 2T(n/2) + n$, again $O(n \log n)$. In the **average case** too, even though the sides are not equal.
+
+In practice it is usually the fastest, because it does less for each item than merge sort: it does not copy to another array and back.
+
+**Memory.** Only that of the calls: $O(\log n)$ if the sides are similar.
+
+**It is not stable**: the swaps carry some items over others that are equal.
+
+</Explica>
+
+<Crecimiento desde={4} hasta={100} paso={4} programas={[
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarInsercion', en: 'insertionSort' }, entrada: '{n} 0', etiqueta: { es: 'Inserción', en: 'Insertion' } },
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarMezcla', en: 'mergeSort' }, entrada: '{n} 0', etiqueta: { es: 'Mezcla', en: 'Merge' } },
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarRapida', en: 'quickSort' }, entrada: '{n} 0', etiqueta: { es: 'Rápida', en: 'Quick' } },
+]} pie="Unsorted data. With few items, insertion sort beats merge sort; as they grow, it falls behind." />
+
+<Explica concepto="elegir-el-pivote">
+
+And what if the pivot is the **largest** of all? Then one side is left with $n - 1$ items and the other, empty. If it always happens, $T(n) = T(n - 1) + n$, which is $O(n^2)$.
+
+It is not that unusual. With the last one as the pivot it happens precisely when the array **is already sorted**:
+
+<Crecimiento desde={4} hasta={40} paso={4} programas={[
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarRapida', en: 'quickSort' }, entrada: '{n} 1', etiqueta: { es: 'Ya ordenado', en: 'Already sorted' } },
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarRapida', en: 'quickSort' }, entrada: '{n} 0', etiqueta: { es: 'Desordenado', en: 'Unsorted' } },
+]} pie="The same function with the same size. The worst case is the array that was already right." />
+
+Besides, there would be $n$ open calls, and with a lot of data the stack overflows.
+
+It is fixed by choosing better:
+
+- **The middle one.** With a sorted array, it is perfect.
+- **The median of three**: the first, the middle one and the last. Of the three, the one that is neither the largest nor the smallest.
+- **A random one.** No array is always bad.
+
+The rest does not have to change: before partitioning, the chosen one is taken to the end.
+
+```c
+swap(&v[(low + high) / 2], &v[high]);
+```
+
+The worst case still exists, but it is very unlikely to come up by chance. There is one left that you should know about: with **many equal items**, this partition sends them all to the same side and it is slow again.
+
+</Explica>
+
+## Can it be even faster?
+
+<Explica concepto="limite-de-comparar">
+
+By comparing, no. Sorting is finding out which of the possible orders the data were in. A comparison has two answers, so it tells 2 cases apart; two comparisons, 4; and $k$ comparisons, $2^k$.
+
+With 3 items there are $3 \cdot 2 \cdot 1 = 6$ orders. Two comparisons are not enough, because $4 < 6$. You need 3. With $n$ items there are $n!$ orders, and you need $2^k \ge n!$:
+
+| Items | Possible orders | Comparisons, at least |
+|---|---|---|
+| 3 | 6 | 3 |
+| 10 | 3,628,800 | 22 |
+| 1000 | A number with 2568 digits | 8530 |
+
+That minimum grows like $n \log_2 n$. So merge sort is, except for a number that multiplies, the best that can be done.
+
+</Explica>
+
+<Explica concepto="ordenacion-por-conteo">
+
+The limit is for methods that **compare**. If you know something else about the data, you can cheat. With marks from 0 to 10 there is no need to compare: you [[fundamentos-programacion/vector-de-contadores|count how many there are of each]] and write them in order.
+
+<Programa nombre="tema-8/conteo" />
+
+Although there are two nested loops, the inner one makes $n$ passes in total, one per mark. With $k$ possible values, the cost is $O(n + k)$.
+
+It is only worth it if $k$ is not much larger than $n$. And this version rewrites the numbers, so it cannot be used as it is to sort people by their mark: the names would be lost.
+
+</Explica>
+
+## Which one to choose
+
+<Explica concepto="elegir-como-ordenar">
+
+| Method | Best | Average | Worst | Extra memory | Stable |
+|---|---|---|---|---|---|
+| Selection | $n^2$ | $n^2$ | $n^2$ | $1$ | No |
+| Insertion | $n$ | $n^2$ | $n^2$ | $1$ | Yes |
+| Merge | $n \log n$ | $n \log n$ | $n \log n$ | $n$ | Yes |
+| Quick | $n \log n$ | $n \log n$ | $n^2$ | From $\log n$ to $n$ | No |
+| Counting | $n + k$ | $n + k$ | $n + k$ | $k$ | Does not apply |
+
+In practice:
+
+- **Few data or almost sorted**: insertion.
+- **A lot of data, in general**: quicksort, with a good pivot.
+- **It has to be stable, or it can never let you down**: merge.
+- **Integers in a small range**: counting.
+
+Real programs **combine** them: they divide while the piece is large and, when ten or twenty items are left, they sort that piece by insertion. That is what the graph shows: with few data, simple works well.
+
+</Explica>
+
+## Practice
+
+1. Write by hand the steps of merge sort with 9 4 7 1 8 2.
+2. Do the partition of 5 9 2 6 1 4, with the last one as the pivot.
+3. What does the call tree of quicksort look like with 1 2 3 4 5? And if the pivot is the middle one?
+4. How much does merge sort cost with a linked list? Is the helper array needed?
+5. To know which is the third smallest item of an array, do you have to sort it all? Think about what the partition tells you.

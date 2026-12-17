@@ -1,0 +1,15 @@
+nombre: { es: "Ordenación por conteo", en: "Counting sort" }
+tipo: metodo
+definicion:
+  es: "Se cuenta cuántas veces está cada valor y se escriben en orden. Con $n$ datos y $k$ valores posibles es $O(n + k)$. Solo sirve con enteros de un intervalo pequeño."
+  en: "You count how many times each value appears and write them in order. With $n$ items and $k$ possible values it is $O(n + k)$. It only works with integers in a small range."
+ejemplo:
+  es: "Notas de 0 a 10: con 11 contadores se ordena un millón de notas en un par de pasadas."
+  en: "Marks from 0 to 10: with 11 counters a million marks are sorted in a couple of passes."
+alias: { es: ["counting sort"], en: ["count sort"] }
+relacionados:
+  - limite-de-comparar
+  - { id: fundamentos-programacion/vector-de-contadores, nombre: { es: "Vector de contadores", en: "Array of counters" } }
+errores:
+  - es: "Usarla con valores muy repartidos, como números de teléfono: harían falta miles de millones de contadores."
+    en: "Using it with widely spread values, such as phone numbers: billions of counters would be needed."

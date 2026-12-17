@@ -23,7 +23,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 6. [Cuánto tarda un programa](tema-6/)
 7. [El coste de la recursividad](tema-7/)
-8. Ordenar más rápido
+8. [Ordenar más rápido](tema-8/)
 
 ## Construir con tipos abstractos
 

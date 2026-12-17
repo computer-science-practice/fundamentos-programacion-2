@@ -1,0 +1,14 @@
+nombre: { es: "Elegir cómo ordenar", en: "Choosing how to sort" }
+tipo: regla
+definicion:
+  es: "Pocos datos o casi ordenados: inserción. Muchos: rápida. Si hace falta que sea estable o que nunca tarde de más: mezcla. Enteros pequeños: conteo."
+  en: "Few data or almost sorted: insertion. Many: quicksort. If it has to be stable or never take too long: merge. Small integers: counting."
+relacionados:
+  - ordenacion-por-mezcla
+  - ordenacion-rapida
+  - ordenacion-por-conteo
+  - { id: fundamentos-programacion/ordenacion-por-insercion, nombre: { es: "Ordenación por inserción", en: "Insertion sort" } }
+  - { id: fundamentos-programacion/ordenacion-estable, nombre: { es: "Ordenación estable", en: "Stable sort" } }
+errores:
+  - es: "Escribir un método rápido para ordenar diez datos: uno simple es igual de bueno y más fácil de leer."
+    en: "Writing a fast method to sort ten items: a simple one is just as good and easier to read."

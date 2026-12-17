@@ -1,0 +1,15 @@
+nombre: { es: "Elegir el pivote", en: "Choosing the pivot" }
+tipo: metodo
+definicion:
+  es: "Un buen pivote deja dos lados parecidos. El último es malo si el vector ya está ordenado. Es mejor el del centro o el mediano de tres: el primero, el del centro y el último."
+  en: "A good pivot leaves two similar sides. The last one is bad if the array is already sorted. The middle one is better, or the median of three: the first, the middle one and the last."
+ejemplo:
+  es: "`intercambiar(&v[(ini + fin) / 2], &v[fin]);` antes de partir, y el resto no cambia."
+  en: "`swap(&v[(low + high) / 2], &v[high]);` before partitioning, and the rest does not change."
+relacionados:
+  - particion
+  - ordenacion-rapida
+  - mejor-y-peor-caso
+errores:
+  - es: "Creer que con un buen pivote ya no hay peor caso. Es mucho más raro, pero sigue existiendo."
+    en: "Believing that with a good pivot there is no longer a worst case. It is much rarer, but it still exists."

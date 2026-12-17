@@ -23,7 +23,7 @@ A condensed version of each topic, for revision.
 
 6. [How long a program takes](tema-6/)
 7. [The cost of recursion](tema-7/)
-8. Faster sorting
+8. [Faster sorting](tema-8/)
 
 ## Building with abstract types
 

@@ -44,7 +44,7 @@ orden.
 
 6. [Cuánto tarda un programa](temario/tema-6/) · [resumen](resumen/tema-6/)
 7. [El coste de la recursividad](temario/tema-7/) · [resumen](resumen/tema-7/)
-8. Ordenar más rápido
+8. [Ordenar más rápido](temario/tema-8/) · [resumen](resumen/tema-8/)
 
 ### Construir con tipos abstractos
 

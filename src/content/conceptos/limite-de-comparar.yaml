@@ -1,0 +1,12 @@
+nombre: { es: "El límite de ordenar comparando", en: "The limit of sorting by comparing" }
+tipo: regla
+definicion:
+  es: "Ningún método que solo compare datos puede ordenar $n$ datos con menos de unas $n \\log_2 n$ comparaciones en el peor caso."
+  en: "No method that only compares items can sort $n$ items with fewer than about $n \\log_2 n$ comparisons in the worst case."
+ejemplo:
+  es: "Con 3 datos hay 6 órdenes posibles. Dos comparaciones solo distinguen 4, así que hacen falta 3."
+  en: "With 3 items there are 6 possible orders. Two comparisons only tell 4 apart, so 3 are needed."
+relacionados:
+  - ordenacion-por-mezcla
+  - ordenacion-por-conteo
+  - ordenes-habituales

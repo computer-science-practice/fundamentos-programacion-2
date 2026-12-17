@@ -1,0 +1,200 @@
+---
+title: 'Tema 8. Ordenar más rápido'
+description: Divide y vencerás, ordenación por mezcla, partición, ordenación rápida, cómo elegir el pivote, el límite de ordenar comparando, la ordenación por conteo y qué método usar.
+sidebar:
+  label: '8. Ordenar más rápido'
+  order: 8
+---
+
+import Crecimiento from '@computer-science-practice/toolkit/programming/components/Crecimiento.astro';
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Tienes que ordenar quinientos exámenes por apellido. Uno a uno, colocando cada examen en su sitio, es una tarde entera. Pero si los repartes entre dos personas, cada una ordena su mitad y después juntáis los dos montones, vas mucho más deprisa. Y cada una de esas personas puede hacer lo mismo con su mitad.
+
+En la primera parte de la asignatura viste la [[fundamentos-programacion/ordenacion-por-seleccion|selección]], la [[fundamentos-programacion/ordenacion-por-burbuja|burbuja]] y la [[fundamentos-programacion/ordenacion-por-insercion|inserción]]. Las tres tienen dos bucles anidados y son $O(n^2)$. Con un millón de datos, eso son muchos minutos. Los métodos de este tema tardan menos de un segundo.
+
+## Partir el problema
+
+<Explica concepto="divide-y-venceras">
+
+La idea se llama **divide y vencerás** y tiene tres partes:
+
+1. **Dividir** el problema en trozos más pequeños del mismo tipo.
+2. **Resolver** cada trozo con la misma función. Si es muy pequeño, la respuesta es inmediata.
+3. **Combinar** las soluciones.
+
+¿Por qué ahorra? Un método que cuesta $n^2$, con la mitad de datos cuesta **la cuarta parte**. Dos mitades son, entonces, la mitad del trabajo. Y partiendo otra vez se vuelve a ahorrar.
+
+Los dos métodos principales de ordenar se diferencian en dónde trabajan: la mezcla, al combinar; la rápida, al dividir.
+
+</Explica>
+
+## Ordenación por mezcla
+
+<Explica concepto="ordenacion-por-mezcla">
+
+Dividir es fácil: por la mitad. Cada mitad se ordena con la misma función, y al final hay que [[fundamentos-programacion/mezclar-vectores-ordenados|mezclar dos trozos ordenados]], cogiendo cada vez el menor de los dos primeros.
+
+Primero se parte hasta llegar a trozos de un dato, que ya están ordenados. Después se mezclan de dos en dos:
+
+| Paso | Vector |
+|---|---|
+| Trozos de 1 | 6 · 3 · 8 · 1 · 7 · 2 · 5 · 4 |
+| Trozos de 2 | 3 6 · 1 8 · 2 7 · 4 5 |
+| Trozos de 4 | 1 3 6 8 · 2 4 5 7 |
+| Uno de 8 | 1 2 3 4 5 6 7 8 |
+
+<Programa nombre="tema-8/mezcla" />
+
+La condición del `if` de `mezclar` se lee así: se coge del primer trozo si el segundo se ha acabado, o si el primero no se ha acabado y su dato es menor o igual.
+
+**Coste.** Son dos llamadas con la mitad y una mezcla, que recorre los datos: $T(n) = 2T(n/2) + n$. Como viste en el tema 7, es $O(n \log n)$. Y lo es **siempre**: parte por la mitad sin mirar los datos, así que no hay caso malo.
+
+**Memoria.** Necesita un vector de apoyo tan largo como los datos, $O(n)$.
+
+**Estable.** Si dos datos empatan, el `<=` hace que pase antes el del primer trozo, que es el que iba delante. Por eso es [[fundamentos-programacion/ordenacion-estable|estable]].
+
+</Explica>
+
+## Ordenación rápida
+
+<Explica concepto="particion">
+
+La otra forma es trabajar al dividir. Se elige un dato, el **pivote**, y se separan los demás: los menores que él, a la izquierda; los otros, a la derecha.
+
+Aquí el pivote es el último, el 4. Se recorren los demás y cada dato menor que 4 se cambia con el primero de los que no lo son. `p` marca dónde empiezan esos:
+
+| Se mira | ¿Menor que 4? | Vector | `p` |
+|---|---|---|---|
+| 6 | No | 6 3 8 1 7 2 5 4 | 0 |
+| 3 | Sí | 3 6 8 1 7 2 5 4 | 1 |
+| 8 | No | 3 6 8 1 7 2 5 4 | 1 |
+| 1 | Sí | 3 1 8 6 7 2 5 4 | 2 |
+| 7 | No | 3 1 8 6 7 2 5 4 | 2 |
+| 2 | Sí | 3 1 2 6 7 8 5 4 | 3 |
+| 5 | No | 3 1 2 6 7 8 5 4 | 3 |
+| Al final | Se cambia el pivote con `v[p]` | 3 1 2 **4** 7 8 5 6 | 3 |
+
+El [[invariante-de-bucle|invariante]] del bucle es que `v[ini..p - 1]` son todos menores que el pivote y `v[p..i - 1]` no lo son.
+
+Los lados no quedan ordenados, pero el 4 **ya está en su sitio definitivo**: delante solo tiene menores y detrás, ninguno. Ha costado un recorrido, $O(n)$.
+
+</Explica>
+
+<Explica concepto="ordenacion-rapida">
+
+Ahora basta con hacer lo mismo con cada lado. El pivote no entra en ninguna de las dos llamadas:
+
+<Programa nombre="tema-8/rapida" />
+
+No hay que combinar nada: cuando los dos lados están ordenados, el vector entero lo está.
+
+<Llamadas nombre="tema-8/rapida" lenguaje="c" funcion={{ es: 'ordenar', en: 'sort' }} entrada="8 6 3 8 1 7 2 5 4" resultados={false} pie="Los lados salen del tamaño que toque, no siempre iguales." />
+
+**Coste.** Si el pivote deja dos lados parecidos, es $T(n) = 2T(n/2) + n$, otra vez $O(n \log n)$. En el **caso medio** también, aunque los lados no sean iguales.
+
+En la práctica suele ser el más rápido, porque hace menos por cada dato que la mezcla: no copia a otro vector y vuelve.
+
+**Memoria.** Solo la de las llamadas: $O(\log n)$ si los lados se parecen.
+
+**No es estable**: los intercambios pasan unos datos por encima de otros iguales.
+
+</Explica>
+
+<Crecimiento desde={4} hasta={100} paso={4} programas={[
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarInsercion', en: 'insertionSort' }, entrada: '{n} 0', etiqueta: { es: 'Inserción', en: 'Insertion' } },
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarMezcla', en: 'mergeSort' }, entrada: '{n} 0', etiqueta: { es: 'Mezcla', en: 'Merge' } },
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarRapida', en: 'quickSort' }, entrada: '{n} 0', etiqueta: { es: 'Rápida', en: 'Quick' } },
+]} pie="Datos desordenados. Con pocos, la inserción gana a la mezcla; al crecer, se queda atrás." />
+
+<Explica concepto="elegir-el-pivote">
+
+¿Y si el pivote es el **mayor** de todos? Entonces un lado se queda con $n - 1$ datos y el otro, vacío. Si pasa siempre, $T(n) = T(n - 1) + n$, que es $O(n^2)$.
+
+No es tan raro. Con el último como pivote pasa justo cuando el vector **ya está ordenado**:
+
+<Crecimiento desde={4} hasta={40} paso={4} programas={[
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarRapida', en: 'quickSort' }, entrada: '{n} 1', etiqueta: { es: 'Ya ordenado', en: 'Already sorted' } },
+  { nombre: 'tema-8/comparar', lenguaje: 'c', funcion: { es: 'ordenarRapida', en: 'quickSort' }, entrada: '{n} 0', etiqueta: { es: 'Desordenado', en: 'Unsorted' } },
+]} pie="La misma función con el mismo tamaño. El peor caso es el vector que ya estaba bien." />
+
+Además habría $n$ llamadas abiertas, y con muchos datos se desborda la pila.
+
+Se arregla eligiendo mejor:
+
+- **El del centro.** Con un vector ordenado, es perfecto.
+- **El mediano de tres**: el primero, el del centro y el último. De los tres, el que no es ni el mayor ni el menor.
+- **Uno al azar.** Ningún vector es malo siempre.
+
+No hay que cambiar el resto: antes de partir, se lleva el elegido al final.
+
+```c
+intercambiar(&v[(ini + fin) / 2], &v[fin]);
+```
+
+El peor caso sigue existiendo, pero es muy difícil que salga por casualidad. Queda uno que hay que conocer: con **muchos datos iguales**, esta partición los manda todos al mismo lado y vuelve a ser lenta.
+
+</Explica>
+
+## ¿Se puede ir aún más rápido?
+
+<Explica concepto="limite-de-comparar">
+
+Comparando, no. Ordenar es averiguar en cuál de los órdenes posibles estaban los datos. Una comparación tiene dos respuestas, así que distingue 2 casos; dos comparaciones, 4; y $k$ comparaciones, $2^k$.
+
+Con 3 datos hay $3 \cdot 2 \cdot 1 = 6$ órdenes. Dos comparaciones no bastan, porque $4 < 6$. Hacen falta 3. Con $n$ datos hay $n!$ órdenes, y se necesita que $2^k \ge n!$:
+
+| Datos | Órdenes posibles | Comparaciones, como mínimo |
+|---|---|---|
+| 3 | 6 | 3 |
+| 10 | 3 628 800 | 22 |
+| 1000 | Un número de 2568 cifras | 8530 |
+
+Ese mínimo crece como $n \log_2 n$. Por tanto, la mezcla es, salvo un número que multiplica, lo mejor que se puede hacer.
+
+</Explica>
+
+<Explica concepto="ordenacion-por-conteo">
+
+El límite es para los métodos que **comparan**. Si se sabe algo más de los datos, se puede hacer trampa. Con notas de 0 a 10 no hace falta comparar: se [[fundamentos-programacion/vector-de-contadores|cuenta cuántas hay de cada una]] y se escriben en orden.
+
+<Programa nombre="tema-8/conteo" />
+
+Aunque hay dos bucles anidados, el de dentro da en total $n$ vueltas, una por nota. Con $k$ valores posibles, el coste es $O(n + k)$.
+
+Solo merece la pena si $k$ no es mucho mayor que $n$. Y esta versión reescribe los números, así que no sirve tal cual para ordenar personas por su nota: se perderían los nombres.
+
+</Explica>
+
+## Cuál elegir
+
+<Explica concepto="elegir-como-ordenar">
+
+| Método | Mejor | Medio | Peor | Memoria de más | Estable |
+|---|---|---|---|---|---|
+| Selección | $n^2$ | $n^2$ | $n^2$ | $1$ | No |
+| Inserción | $n$ | $n^2$ | $n^2$ | $1$ | Sí |
+| Mezcla | $n \log n$ | $n \log n$ | $n \log n$ | $n$ | Sí |
+| Rápida | $n \log n$ | $n \log n$ | $n^2$ | De $\log n$ a $n$ | No |
+| Conteo | $n + k$ | $n + k$ | $n + k$ | $k$ | No se aplica |
+
+En la práctica:
+
+- **Pocos datos o casi ordenados**: inserción.
+- **Muchos datos, en general**: rápida, con un buen pivote.
+- **Tiene que ser estable, o no puede fallar nunca**: mezcla.
+- **Enteros de un intervalo pequeño**: conteo.
+
+Los programas de verdad los **combinan**: dividen mientras el trozo es grande y, cuando quedan diez o veinte datos, ordenan ese trozo por inserción. Es lo que enseña la gráfica: con pocos datos, lo simple va bien.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe a mano los pasos de la mezcla con 9 4 7 1 8 2.
+2. Haz la partición de 5 9 2 6 1 4, con el último como pivote.
+3. ¿Cómo queda el árbol de llamadas de la rápida con 1 2 3 4 5? ¿Y si el pivote es el del centro?
+4. ¿Cuánto cuesta la mezcla con una lista enlazada? ¿Hace falta el vector de apoyo?
+5. Para saber cuál es el tercero más pequeño de un vector, ¿hay que ordenarlo entero? Piensa en lo que dice la partición.

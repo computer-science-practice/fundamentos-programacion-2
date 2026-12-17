@@ -23,7 +23,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 6. [How long a program takes](tema-6/)
 7. [The cost of recursion](tema-7/)
-8. Faster sorting
+8. [Faster sorting](tema-8/)
 
 ## Building with abstract types
 

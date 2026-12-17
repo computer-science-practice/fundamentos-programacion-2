@@ -1,0 +1,19 @@
+nombre: { es: "Ordenación por mezcla", en: "Merge sort" }
+tipo: metodo
+definicion:
+  es: "Se parte el vector por la mitad, se ordena cada mitad con la misma función y se mezclan las dos. Es $O(n \\log n)$ siempre y necesita un vector de apoyo."
+  en: "The array is split in half, each half is sorted with the same function and the two are merged. It is always $O(n \\log n)$ and it needs a helper array."
+ejemplo:
+  es: "6 3 8 1 y 7 2 5 4 se ordenan en 1 3 6 8 y 2 4 5 7. Al mezclar: 1 2 3 4 5 6 7 8."
+  en: "6 3 8 1 and 7 2 5 4 are sorted into 1 3 6 8 and 2 4 5 7. When merged: 1 2 3 4 5 6 7 8."
+alias: { es: ["mergesort"], en: ["mergesort"] }
+relacionados:
+  - divide-y-venceras
+  - { id: fundamentos-programacion/mezclar-vectores-ordenados, nombre: { es: "Mezclar vectores ordenados", en: "Merging sorted arrays" } }
+  - { id: fundamentos-programacion/ordenacion-estable, nombre: { es: "Ordenación estable", en: "Stable sort" } }
+  - ordenacion-rapida
+errores:
+  - es: "Comparar con `<` en lugar de `<=` al mezclar: ordena, pero deja de ser estable."
+    en: "Comparing with `<` instead of `<=` when merging: it sorts, but it is no longer stable."
+  - es: "Olvidar copiar el vector de apoyo en el original."
+    en: "Forgetting to copy the helper array back into the original."

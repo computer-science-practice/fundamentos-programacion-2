@@ -1,0 +1,14 @@
+nombre: { es: "Ordenación rápida", en: "Quicksort" }
+tipo: metodo
+definicion:
+  es: "Se hace una partición y se ordena cada lado con la misma función. Es $O(n \\log n)$ en el caso medio y $O(n^2)$ en el peor. No necesita vector de apoyo y no es estable."
+  en: "A partition is made and each side is sorted with the same function. It is $O(n \\log n)$ in the average case and $O(n^2)$ in the worst. It needs no helper array and it is not stable."
+alias: { es: ["quicksort"], en: ["quick sort"] }
+relacionados:
+  - particion
+  - elegir-el-pivote
+  - divide-y-venceras
+  - ordenacion-por-mezcla
+errores:
+  - es: "Incluir el pivote en una de las dos llamadas: puede no acabar nunca."
+    en: "Including the pivot in one of the two calls: it may never end."

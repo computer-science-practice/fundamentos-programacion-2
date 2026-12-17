@@ -23,7 +23,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 6. [Cuánto tarda un programa](tema-6/)
 7. [El coste de la recursividad](tema-7/)
-8. Ordenar más rápido
+8. [Ordenar más rápido](tema-8/)
 
 ## Construir con tipos abstractos
 

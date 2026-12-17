@@ -1,0 +1,16 @@
+nombre: { es: "Divide y vencerás", en: "Divide and conquer" }
+tipo: metodo
+definicion:
+  es: "Partir un problema en trozos más pequeños del mismo tipo, resolver cada uno con la misma función y juntar los resultados."
+  en: "Splitting a problem into smaller pieces of the same kind, solving each one with the same function and putting the results together."
+ejemplo:
+  es: "Ordenar un vector: se ordena cada mitad y después se mezclan."
+  en: "Sorting an array: each half is sorted and then they are merged."
+relacionados:
+  - ordenacion-por-mezcla
+  - ordenacion-rapida
+  - sumar-por-niveles
+  - diseno-descendente
+errores:
+  - es: "Partir en un trozo de un dato y otro con todos los demás: hay tantos niveles como datos y se pierde la ventaja."
+    en: "Splitting into one piece with a single item and another with all the rest: there are as many levels as items and the advantage is lost."
