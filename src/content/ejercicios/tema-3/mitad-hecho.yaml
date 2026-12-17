@@ -1,0 +1,28 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- funcion-provisional
+- diseno-descendente
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint quitarMenor(int v[], int n) {\n  /* TODO */\n  return v[n - 1];\n}\n\n\
+    int mediaSinMenor(int v[], int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++) {\n    s = s + v[i];\n\
+    \  }\n  s = s - quitarMenor(v, n);\n  return s / (n - 1);\n}\n\nint main(void) {\n  int a[3] = {6,\
+    \ 8, 4};\n  int b[3] = {4, 6, 8};\n  printf(\"%d %d\\n\", mediaSinMenor(a, 3), mediaSinMenor(b, 3));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint takeSmallest(int v[], int n) {\n  /* TODO */\n  return v[n - 1];\n}\n\n\
+    int averageWithoutSmallest(int v[], int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++) {\n    s\
+    \ = s + v[i];\n  }\n  s = s - takeSmallest(v, n);\n  return s / (n - 1);\n}\n\nint main(void) {\n\
+    \  int a[3] = {6, 8, 4};\n  int b[3] = {4, 6, 8};\n  printf(\"%d %d\\n\", averageWithoutSmallest(a,\
+    \ 3), averageWithoutSmallest(b, 3));\n  return 0;\n}\n"
+pistas:
+- es: La función provisional da siempre el último. ¿Cuándo acierta?
+  en: The stub always gives the last one. When is it right?
+explicacion:
+  es: 'Con 6 8 4 sale bien por casualidad, porque el menor es el último. Con 4 6 8 resta 8: 10 / 2 = 5,
+    y lo correcto sería 7.'
+  en: 'With 6 8 4 it comes out right by chance, because the smallest is the last. With 4 6 8 it subtracts
+    8: 10 / 2 = 5, and the right answer would be 7.'

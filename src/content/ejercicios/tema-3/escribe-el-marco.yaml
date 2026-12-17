@@ -1,0 +1,38 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- diseno-descendente
+- nivel-de-detalle
+enunciado:
+  es: Escribe la función `marco(alto, ancho)`, que dibuja un rectángulo con el borde de `#` y el interior
+    de `.`. El alto y el ancho son de 2 o más. Puedes escribir otras funciones de ayuda.
+  en: Write the function `frame(height, width)`, which draws a rectangle with a border of `#` and the
+    inside of `.`. The height and the width are 2 or more. You can write other helper functions.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n  /* escribe aquí */\n\nint main(void) {\n  int alto, ancho;\n  scanf(\"%d\
+    \ %d\", &alto, &ancho);\n  marco(alto, ancho);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n  /* write here */\n\nint main(void) {\n  int height, width;\n  scanf(\"%d\
+    \ %d\", &height, &width);\n  frame(height, width);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid repetir(char c, int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %c\", c);\n  }\n}\n\nvoid marco(int alto, int ancho) {\n  int i;\n  repetir('#', ancho);\n  printf(\"\
+    \\n\");\n  for (i = 0; i < alto - 2; i++) {\n    printf(\"#\");\n    repetir('.', ancho - 2);\n  \
+    \  printf(\"#\\n\");\n  }\n  repetir('#', ancho);\n  printf(\"\\n\");\n}\n\nint main(void) {\n  int\
+    \ alto, ancho;\n  scanf(\"%d %d\", &alto, &ancho);\n  marco(alto, ancho);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid repeat(char c, int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %c\", c);\n  }\n}\n\nvoid frame(int height, int width) {\n  int i;\n  repeat('#', width);\n  printf(\"\
+    \\n\");\n  for (i = 0; i < height - 2; i++) {\n    printf(\"#\");\n    repeat('.', width - 2);\n \
+    \   printf(\"#\\n\");\n  }\n  repeat('#', width);\n  printf(\"\\n\");\n}\n\nint main(void) {\n  int\
+    \ height, width;\n  scanf(\"%d %d\", &height, &width);\n  frame(height, width);\n  return 0;\n}\n"
+casos:
+- 4 5
+- 2 2
+- 3 6
+pistas:
+- es: Una función que repita un carácter `n` veces te ahorra casi todo.
+  en: A function that repeats a character `n` times saves you almost everything.
+explicacion:
+  es: El marco es una línea entera, varias con borde y otra entera. El detalle de repetir va aparte.
+  en: The frame is a full line, several with a border and another full one. The detail of repeating goes
+    separately.

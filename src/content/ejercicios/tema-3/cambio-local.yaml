@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acoplamiento
+- diseno-descendente
+enunciado:
+  es: Un programa bien dividido lee temperaturas, calcula la máxima y la escribe. Ahora hay que leerlas
+    en otro formato. ¿Qué cambia?
+  en: A well-divided program reads temperatures, works out the highest and writes it. Now they have to
+    be read in another format. What changes?
+opciones:
+- texto:
+    es: Solo `main`
+    en: Only `main`
+  porque:
+    es: '`main` sigue con los mismos pasos.'
+    en: '`main` keeps the same steps.'
+- texto:
+    es: Las tres funciones
+    en: All three functions
+  porque:
+    es: Las otras no saben de dónde vienen los datos.
+    en: The others do not know where the data comes from.
+- texto:
+    es: Solo el cuerpo de la función que lee
+    en: Only the body of the function that reads
+  correcta: true
+  porque:
+    es: Las demás reciben el mismo vector.
+    en: The others receive the same array.
+- texto:
+    es: La cabecera de las tres
+    en: The header of all three
+  porque:
+    es: Lo que reciben y dan es lo mismo.
+    en: What they receive and give is the same.
+pistas:
+- es: ¿Quién sabe cómo llegan los datos?
+  en: Who knows how the data arrives?
+explicacion:
+  es: Si un cambio pequeño obliga a tocar todo, el programa está mal repartido.
+  en: If a small change forces you to touch everything, the program is badly divided.

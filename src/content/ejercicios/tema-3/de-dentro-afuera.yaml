@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- diseno-ascendente
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool par(int n) {\n  return n % 2 == 0;\n}\n\nint cuantosPares(int\
+    \ a, int b) {\n  int i, c = 0;\n  for (i = a; i <= b; i++) {\n    if (par(i)) {\n      c++;\n    }\n\
+    \  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d %d \", par(0), par(7));\n  printf(\"%d %d\\\
+    n\", cuantosPares(1, 10), cuantosPares(4, 4));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isEven(int n) {\n  return n % 2 == 0;\n}\n\nint\
+    \ howManyEven(int a, int b) {\n  int i, c = 0;\n  for (i = a; i <= b; i++) {\n    if (isEven(i)) {\n\
+    \      c++;\n    }\n  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d %d \", isEven(0), isEven(7));\n\
+    \  printf(\"%d %d\\n\", howManyEven(1, 10), howManyEven(4, 4));\n  return 0;\n}\n"
+pistas:
+- es: Primero la pequeña y después la que la usa.
+  en: First the small one and then the one that uses it.
+explicacion:
+  es: El 0 es par. De 1 a 10 hay cinco pares y de 4 a 4, uno.
+  en: 0 is even. From 1 to 10 there are five even numbers and from 4 to 4, one.

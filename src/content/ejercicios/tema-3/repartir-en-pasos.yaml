@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diseno-descendente
+- nivel-de-detalle
+enunciado:
+  es: Hay que escribir la palabra más larga de una frase. ¿Qué reparto de `main` está todo al mismo nivel?
+  en: The longest word of a sentence has to be written. Which division of `main` is all at the same level?
+opciones:
+- texto:
+    es: 'Hacerlo todo en un paso: `resolver()`'
+    en: 'Do it all in one step: `solve()`'
+  porque:
+    es: No divide nada.
+    en: It divides nothing.
+- texto:
+    es: Leer la frase, poner `i` a 0 y buscar la más larga
+    en: Read the sentence, set `i` to 0 and find the longest
+  porque:
+    es: Poner `i` a 0 es un detalle.
+    en: Setting `i` to 0 is a detail.
+- texto:
+    es: Leer una letra, comparar con un espacio y escribir
+    en: Read a letter, compare with a space and write
+  porque:
+    es: Son detalles, y no se ve el plan.
+    en: They are details, and the plan cannot be seen.
+- texto:
+    es: Leer la frase, buscar la más larga y escribirla
+    en: Read the sentence, find the longest and write it
+  correcta: true
+  porque:
+    es: Tres pasos grandes.
+    en: Three big steps.
+pistas:
+- es: Léelo como si se lo contaras a alguien.
+  en: Read it as if you were telling someone about it.
+explicacion:
+  es: Los detalles aparecen después, dentro de cada paso.
+  en: The details come later, inside each step.

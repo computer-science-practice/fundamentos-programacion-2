@@ -1,0 +1,34 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- acoplamiento
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la suma de cada vector.
+  en: This program has a mistake. Find it and fix it so that it writes the sum of each array.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#define N 3\n\nint suma(const int v[]) {\n  int i, s = 0;\n  for (i = 0; i\
+    \ < N; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int a[N] = {1, 2, 3};\n\
+    \  int b[5] = {1, 1, 1, 1, 1};\n  printf(\"%d\\n\", suma(a));\n  printf(\"%d\\n\", suma(b));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\n#define N 3\n\nint sum(const int v[]) {\n  int i, s = 0;\n  for (i = 0; i <\
+    \ N; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int a[N] = {1, 2, 3};\n\
+    \  int b[5] = {1, 1, 1, 1, 1};\n  printf(\"%d\\n\", sum(a));\n  printf(\"%d\\n\", sum(b));\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#define N 3\n\nint suma(const int v[], int n) {\n  int i, s = 0;\n  for (i\
+    \ = 0; i < n; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int a[N] = {1,\
+    \ 2, 3};\n  int b[5] = {1, 1, 1, 1, 1};\n  printf(\"%d\\n\", suma(a, N));\n  printf(\"%d\\n\", suma(b,\
+    \ 5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#define N 3\n\nint sum(const int v[], int n) {\n  int i, s = 0;\n  for (i =\
+    \ 0; i < n; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int a[N] = {1, 2,\
+    \ 3};\n  int b[5] = {1, 1, 1, 1, 1};\n  printf(\"%d\\n\", sum(a, N));\n  printf(\"%d\\n\", sum(b,\
+    \ 5));\n  return 0;\n}\n"
+pistas:
+- es: ¿De dónde saca la función cuántos datos hay?
+  en: Where does the function get how many items there are from?
+explicacion:
+  es: Dependía de una constante que solo valía para el primer vector. Al recibir la cantidad, sirve para
+    cualquiera.
+  en: It depended on a constant that was only right for the first array. By receiving the amount, it works
+    for any.

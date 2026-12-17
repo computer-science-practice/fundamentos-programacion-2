@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- refinar-un-paso
+enunciado:
+  es: Al convertir un paso grande en una función, ¿qué conviene decidir antes de escribir el cuerpo?
+  en: On turning a big step into a function, what should be decided before writing the body?
+opciones:
+- texto:
+    es: Qué tipo de bucle usará
+    en: What kind of loop it will use
+  porque:
+    es: Eso es el cuerpo.
+    en: That is the body.
+- texto:
+    es: Qué variables locales tendrá
+    en: What local variables it will have
+  porque:
+    es: Son un detalle de dentro.
+    en: They are an inside detail.
+- texto:
+    es: Qué recibe, qué da y su contrato
+    en: What it receives, what it gives and its contract
+  correcta: true
+  porque:
+    es: Con eso ya se puede llamar.
+    en: With that it can already be called.
+- texto:
+    es: En qué línea del archivo irá
+    en: Which line of the file it will go on
+  porque:
+    es: No influye en el diseño.
+    en: It has no influence on the design.
+pistas:
+- es: ¿Qué necesita saber quien la llama?
+  en: What does the caller need to know?
+explicacion:
+  es: El nombre, los parámetros, el resultado y el contrato. Lo demás puede cambiar sin avisar.
+  en: The name, the parameters, the result and the contract. The rest may change without notice.

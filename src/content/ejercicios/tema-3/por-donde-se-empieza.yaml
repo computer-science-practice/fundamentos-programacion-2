@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diseno-descendente
+enunciado:
+  es: En el diseño descendente, ¿qué se escribe primero?
+  en: In top-down design, what is written first?
+opciones:
+- texto:
+    es: El programa entero, en pocos pasos grandes
+    en: The whole program, in a few big steps
+  correcta: true
+  porque:
+    es: Como si las funciones ya existieran.
+    en: As if the functions already existed.
+- texto:
+    es: Las pruebas de cada función
+    en: The tests of each function
+  porque:
+    es: Aún no se sabe qué funciones habrá.
+    en: It is not yet known which functions there will be.
+- texto:
+    es: La función más pequeña
+    en: The smallest function
+  porque:
+    es: Eso es el diseño ascendente.
+    en: That is bottom-up design.
+- texto:
+    es: La parte más difícil
+    en: The hardest part
+  porque:
+    es: Primero hace falta saber qué partes hay.
+    en: First you need to know what parts there are.
+pistas:
+- es: Va de lo grande a lo pequeño.
+  en: It goes from the big to the small.
+explicacion:
+  es: Después se resuelve cada paso de la misma manera.
+  en: Then each step is solved in the same way.

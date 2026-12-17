@@ -1,0 +1,33 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- diseno-descendente
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que sume el 21 % y, después, 4 euros
+    de envío.
+  en: This program has a mistake. Find it and fix it so that it adds 21% and then 4 euros for delivery.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint conIva(int precio) {\n  return precio + precio * 21 / 100;\n}\n\nint conEnvio(int\
+    \ precio) {\n  return precio + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  conIva(p);\n\
+    \  p = conEnvio(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint withTax(int price) {\n  return price + price * 21 / 100;\n}\n\nint withDelivery(int\
+    \ price) {\n  return price + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  withTax(p);\n\
+    \  p = withDelivery(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint conIva(int precio) {\n  return precio + precio * 21 / 100;\n}\n\nint conEnvio(int\
+    \ precio) {\n  return precio + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  p = conIva(p);\n\
+    \  p = conEnvio(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint withTax(int price) {\n  return price + price * 21 / 100;\n}\n\nint withDelivery(int\
+    \ price) {\n  return price + 4;\n}\n\nint main(void) {\n  int p;\n  scanf(\"%d\", &p);\n  p = withTax(p);\n\
+    \  p = withDelivery(p);\n  printf(\"%d\\n\", p);\n  return 0;\n}\n"
+casos:
+- '100'
+- '200'
+- '0'
+pistas:
+- es: La función calcula, pero ¿quién se queda con el resultado?
+  en: The function calculates, but who keeps the result?
+explicacion:
+  es: La función recibe una copia y devuelve otro número. Hay que guardarlo para el paso siguiente.
+  en: The function receives a copy and returns another number. It has to be kept for the next step.

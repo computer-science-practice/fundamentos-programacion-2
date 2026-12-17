@@ -1,0 +1,38 @@
+tipo: completar
+dificultad: media
+conceptos:
+- refinar-un-paso
+enunciado:
+  es: Completa el programa para que escriba los primos de 1 a `n`.
+  en: Complete the program so that it writes the primes from 1 to `n`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool divide(int d, int n) {\n  return ____;\n}\n\n\
+    bool primo(int n) {\n  int d;\n  if (n < 2) {\n    return false;\n  }\n  for (d = 2; d * d <= n; d++)\
+    \ {\n    if (____) {\n      return false;\n    }\n  }\n  return ____;\n}\n\nint main(void) {\n  int\
+    \ i, n;\n  scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    if (primo(i)) {\n      printf(\"\
+    %d\\n\", i);\n    }\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool divides(int d, int n) {\n  return ____;\n}\n\n\
+    bool prime(int n) {\n  int d;\n  if (n < 2) {\n    return false;\n  }\n  for (d = 2; d * d <= n; d++)\
+    \ {\n    if (____) {\n      return false;\n    }\n  }\n  return ____;\n}\n\nint main(void) {\n  int\
+    \ i, n;\n  scanf(\"%d\", &n);\n  for (i = 1; i <= n; i++) {\n    if (prime(i)) {\n      printf(\"\
+    %d\\n\", i);\n    }\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - n % d == 0
+  - divide(d, n)
+  - 'true'
+  en:
+  - n % d == 0
+  - divides(d, n)
+  - 'true'
+casos:
+- '10'
+- '1'
+- '30'
+pistas:
+- es: Un número es primo si ninguno de los que se prueban lo divide.
+  en: A number is prime if none of those tried divides it.
+explicacion:
+  es: '`divide` oculta el detalle del resto, y `primo` se lee casi como una frase.'
+  en: '`divides` hides the detail of the remainder, and `prime` reads almost like a sentence.'

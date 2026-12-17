@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-parar
+enunciado:
+  es: ¿Cuándo no hace falta dividir más una función?
+  en: When is there no need to divide a function any further?
+opciones:
+- texto:
+    es: Cuando no tiene ningún bucle
+    en: When it has no loops
+  porque:
+    es: Puede tener uno y estar bien.
+    en: It may have one and be fine.
+- texto:
+    es: 'Nunca: siempre se puede dividir'
+    en: 'Never: it can always be divided'
+  porque:
+    es: Llega un punto en que no ayuda.
+    en: There comes a point when it does not help.
+- texto:
+    es: Cuando tiene exactamente diez líneas
+    en: When it has exactly ten lines
+  porque:
+    es: No hay un número fijo.
+    en: There is no fixed number.
+- texto:
+    es: Cuando hace una cosa y se entiende de un vistazo
+    en: When it does one thing and is understood at a glance
+  correcta: true
+  porque:
+    es: Dividirla solo añadiría saltos.
+    en: Dividing it would only add jumps.
+pistas:
+- es: ¿Tendría un nombre claro el trozo que separes?
+  en: Would the piece you separate have a clear name?
+explicacion:
+  es: Si al trozo no le encuentras nombre, seguramente no es una función.
+  en: If you cannot find a name for the piece, it is probably not a function.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acoplamiento
+- cohesion
+enunciado:
+  es: 'Una función tiene un parámetro `int modo`: con 1 suma el vector, con 2 lo ordena y con 3 lo escribe.
+    ¿Qué es lo mejor?'
+  en: 'A function has a parameter `int mode`: with 1 it adds up the array, with 2 it sorts it and with
+    3 it writes it. What is best?'
+opciones:
+- texto:
+    es: Cambiar los números por letras
+    en: Change the numbers to letters
+  porque:
+    es: Seguiría haciendo tres cosas.
+    en: It would still do three things.
+- texto:
+    es: Guardar el modo en una variable global
+    en: Keep the mode in a global variable
+  porque:
+    es: 'Sería todavía peor: un acoplamiento oculto.'
+    en: 'It would be even worse: hidden coupling.'
+- texto:
+    es: 'Dejarla: así hay menos funciones'
+    en: 'Leave it: that way there are fewer functions'
+  porque:
+    es: Tiene muy poca cohesión.
+    en: It has very little cohesion.
+- texto:
+    es: Hacer tres funciones, una por tarea
+    en: Make three functions, one per task
+  correcta: true
+  porque:
+    es: Son tres cosas sin relación.
+    en: They are three unrelated things.
+pistas:
+- es: ¿Qué tienen en común las tres ramas?
+  en: What do the three branches have in common?
+explicacion:
+  es: El parámetro obliga a quien llama a saber cómo está hecha por dentro.
+  en: The parameter forces the caller to know how it is made inside.

@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- diseno-descendente
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid fila(int n) {\n  int i;\n  for (i = 1; i <= n; i++) {\n    printf(\"%d\"\
+    , i);\n  }\n  printf(\"\\n\");\n}\n\nvoid subir(int n) {\n  int i;\n  for (i = 1; i <= n; i++) {\n\
+    \    fila(i);\n  }\n}\n\nvoid bajar(int n) {\n  int i;\n  for (i = n; i >= 1; i--) {\n    fila(i);\n\
+    \  }\n}\n\nint main(void) {\n  subir(3);\n  bajar(2);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid row(int n) {\n  int i;\n  for (i = 1; i <= n; i++) {\n    printf(\"%d\"\
+    , i);\n  }\n  printf(\"\\n\");\n}\n\nvoid goUp(int n) {\n  int i;\n  for (i = 1; i <= n; i++) {\n\
+    \    row(i);\n  }\n}\n\nvoid goDown(int n) {\n  int i;\n  for (i = n; i >= 1; i--) {\n    row(i);\n\
+    \  }\n}\n\nint main(void) {\n  goUp(3);\n  goDown(2);\n  return 0;\n}\n"
+pistas:
+- es: '`main` hace dos cosas: subir hasta 3 y bajar desde 2.'
+  en: '`main` does two things: go up to 3 and go down from 2.'
+explicacion:
+  es: Las dos usan la misma `fila`, que solo se ha escrito una vez.
+  en: Both use the same `row`, which has only been written once.

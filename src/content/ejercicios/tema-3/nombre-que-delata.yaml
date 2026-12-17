@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cohesion
+enunciado:
+  es: ¿Qué nombre de función hace sospechar que hace demasiadas cosas?
+  en: Which function name makes you suspect that it does too many things?
+opciones:
+- texto:
+    es: La función `esBisiesto`
+    en: The function `isLeapYear`
+  porque:
+    es: Responde a una pregunta.
+    en: It answers one question.
+- texto:
+    es: La función `leerYOrdenar`
+    en: The function `readAndSort`
+  correcta: true
+  porque:
+    es: La "Y" une dos tareas.
+    en: The "And" joins two tasks.
+- texto:
+    es: La función `mayorDeTodos`
+    en: The function `largestOfAll`
+  porque:
+    es: Da un único resultado.
+    en: It gives a single result.
+- texto:
+    es: La función `ordenar`
+    en: The function `sort`
+  porque:
+    es: Una sola tarea.
+    en: A single task.
+pistas:
+- es: Busca la palabra que une dos cosas.
+  en: Look for the word that joins two things.
+explicacion:
+  es: Si hace falta una "y" para decir lo que hace, seguramente son dos funciones.
+  en: If you need an "and" to say what it does, it is probably two functions.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- diseno-ascendente
+enunciado:
+  es: ¿Qué ventaja tiene escribir y probar primero las funciones pequeñas?
+  en: What advantage does writing and testing the small functions first have?
+opciones:
+- texto:
+    es: Que el programa tendrá menos funciones
+    en: That the program will have fewer functions
+  porque:
+    es: Tendrá las mismas.
+    en: It will have the same ones.
+- texto:
+    es: Que no hacen falta pruebas
+    en: That no tests are needed
+  porque:
+    es: Es justo cuando se prueban.
+    en: That is just when they are tested.
+- texto:
+    es: Que no hace falta pensar el programa entero
+    en: That there is no need to think about the whole program
+  porque:
+    es: Hay que saber qué piezas harán falta.
+    en: You have to know what pieces will be needed.
+- texto:
+    es: Que al usarlas ya se sabe que funcionan
+    en: That on using them you already know they work
+  correcta: true
+  porque:
+    es: Si algo falla, el error está en lo nuevo.
+    en: If something fails, the mistake is in the new part.
+pistas:
+- es: Si todo lo de abajo está probado, ¿dónde puede estar el fallo?
+  en: If everything below has been tested, where can the mistake be?
+explicacion:
+  es: Lo normal es diseñar de arriba abajo y probar de abajo arriba.
+  en: The usual thing is to design from the top down and test from the bottom up.

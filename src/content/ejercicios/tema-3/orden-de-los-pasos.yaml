@@ -1,0 +1,40 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- diseno-descendente
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba la mediana.
+  en: This program has a mistake. Find it and fix it so that it writes the median.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
+    \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
+    \ v[j] = t;\n  }\n}\n\nint central(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
+    \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  m =\
+    \ central(v, 5);\n  ordenar(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
+    \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
+    \ v[j] = t;\n  }\n}\n\nint middleOne(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
+    \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  m =\
+    \ middleOne(v, 5);\n  sort(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nvoid ordenar(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
+    \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
+    \ v[j] = t;\n  }\n}\n\nint central(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
+    \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  ordenar(v,\
+    \ 5);\n  m = central(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid sort(int v[], int n) {\n  int i, j, t;\n  for (i = 1; i < n; i++) {\n\
+    \    t = v[i];\n    for (j = i; j > 0 && v[j - 1] > t; j--) {\n      v[j] = v[j - 1];\n    }\n   \
+    \ v[j] = t;\n  }\n}\n\nint middleOne(const int v[], int n) {\n  return v[n / 2];\n}\n\nint main(void)\
+    \ {\n  int v[5];\n  int i, m;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  sort(v,\
+    \ 5);\n  m = middleOne(v, 5);\n  printf(\"%d\\n\", m);\n  return 0;\n}\n"
+casos:
+- 9 1 8 7 3
+- 1 2 3 4 5
+- 8 8 1 1 1
+pistas:
+- es: Las dos funciones están bien. Lee `main` como una lista de pasos.
+  en: Both functions are right. Read `main` as a list of steps.
+explicacion:
+  es: La precondición de `central` es que el vector esté ordenado. El fallo está en el orden de los pasos.
+  en: The precondition of `central` is that the array is sorted. The mistake is in the order of the steps.

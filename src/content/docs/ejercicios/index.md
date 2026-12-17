@@ -13,3 +13,4 @@ dices qué muestra un programa o rellenas sus huecos, y se ejecuta para corregir
 
 1. [Punteros, memoria y listas](tema-1/) · [examen](tema-1/examen/)
 2. [Precondiciones y postcondiciones](tema-2/) · [examen](tema-2/examen/)
+3. [Diseño descendente](tema-3/) · [examen](tema-3/examen/)

@@ -1,0 +1,33 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- diseno-descendente
+enunciado:
+  es: Completa el programa para que lea cuatro números y escriba su suma.
+  en: Complete the program so that it reads four numbers and writes their sum.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid leer(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    scanf(\"\
+    %d\", &v[i]);\n  }\n}\n\nint suma(const int v[], int n) {\n  int i, s = 0;\n  for (i = 0; i < n; i++)\
+    \ {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4];\n  ____\n  printf(\"\
+    %d\\n\", ____);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid getData(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n   \
+    \ scanf(\"%d\", &v[i]);\n  }\n}\n\nint sum(const int v[], int n) {\n  int i, s = 0;\n  for (i = 0;\
+    \ i < n; i++) {\n    s = s + v[i];\n  }\n  return s;\n}\n\nint main(void) {\n  int v[4];\n  ____\n\
+    \  printf(\"%d\\n\", ____);\n  return 0;\n}\n"
+huecos:
+  es:
+  - leer(v, 4);
+  - suma(v, 4)
+  en:
+  - getData(v, 4);
+  - sum(v, 4)
+casos:
+- 1 2 3 4
+- 0 0 5 -5
+pistas:
+- es: 'Las funciones ya están hechas: falta usarlas.'
+  en: 'The functions are already done: they just have to be used.'
+explicacion:
+  es: Un paso lee y otro calcula. `main` solo los pone en orden.
+  en: One step reads and another calculates. `main` only puts them in order.

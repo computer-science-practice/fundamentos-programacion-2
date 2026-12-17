@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cohesion
+enunciado:
+  es: Una función calcula la media **y** la escribe. ¿Qué problema tiene?
+  en: A function works out the average **and** writes it. What is the problem?
+opciones:
+- texto:
+    es: Que tarda el doble
+    en: That it takes twice as long
+  porque:
+    es: El tiempo apenas cambia.
+    en: The time hardly changes.
+- texto:
+    es: Que no compila
+    en: That it does not compile
+  porque:
+    es: Compila sin problema.
+    en: It compiles without any problem.
+- texto:
+    es: Que el resultado es menos exacto
+    en: That the result is less exact
+  porque:
+    es: El cálculo es el mismo.
+    en: The calculation is the same.
+- texto:
+    es: Que no se puede usar la media sin escribirla
+    en: That the average cannot be used without writing it
+  correcta: true
+  porque:
+    es: Para compararla, por ejemplo, no sirve.
+    en: To compare it, for example, it is no use.
+pistas:
+- es: ¿Y si se quieren comparar dos medias?
+  en: What if you want to compare two averages?
+explicacion:
+  es: Mejor una que devuelva la media y otra que la escriba.
+  en: Better one that returns the average and another that writes it.

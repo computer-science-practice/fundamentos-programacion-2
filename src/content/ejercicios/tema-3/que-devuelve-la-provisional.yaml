@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-provisional
+enunciado:
+  es: ¿Qué cuerpo conviene para la versión provisional de `int buscar(const int v[], int n, int x)`, que
+    da la posición de `x` o −1?
+  en: Which body is suitable for the stub of `int search(const int v[], int n, int x)`, which gives the
+    position of `x` or −1?
+opciones:
+- texto:
+    es: El cuerpo `return n + 5;`
+    en: The body `return n + 5;`
+  porque:
+    es: Quien la use miraría fuera del vector.
+    en: Whoever uses it would look outside the array.
+- texto:
+    es: El cuerpo `return -1;`
+    en: The body `return -1;`
+  correcta: true
+  porque:
+    es: 'Es un resultado posible: "no está".'
+    en: 'It is a possible result: "it is not there".'
+- texto:
+    es: Un cuerpo vacío
+    en: An empty body
+  porque:
+    es: Tiene que devolver algo.
+    en: It has to return something.
+- texto:
+    es: El cuerpo `return "no";`
+    en: The body `return "no";`
+  porque:
+    es: No es un entero.
+    en: It is not an integer.
+pistas:
+- es: El resto del programa tiene que poder seguir.
+  en: The rest of the program has to be able to go on.
+explicacion:
+  es: Mejor un valor que la función de verdad también podría dar.
+  en: Better a value that the real function could also give.

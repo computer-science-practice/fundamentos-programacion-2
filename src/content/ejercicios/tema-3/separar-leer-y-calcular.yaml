@@ -1,0 +1,40 @@
+tipo: completar
+dificultad: media
+conceptos:
+- cohesion
+enunciado:
+  es: Completa el programa para que escriba el mayor de los números, que acaban con un 0.
+  en: Complete the program so that it writes the largest of the numbers, which end with a 0.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint leer(int v[]) {\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while (x != 0)\
+    \ {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  return ____;\n}\n\nint mayor(const int\
+    \ v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] > m) {\n      m = v[i];\n\
+    \    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[20];\n  int n = ____;\n  if (n > 0) {\n \
+    \   printf(\"%d\\n\", ____);\n  } else {\n    printf(\"nada\\n\");\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint getData(int v[]) {\n  int n = 0, x;\n  scanf(\"%d\", &x);\n  while (x !=\
+    \ 0) {\n    v[n] = x;\n    n++;\n    scanf(\"%d\", &x);\n  }\n  return ____;\n}\n\nint largest(const\
+    \ int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i] > m) {\n      m\
+    \ = v[i];\n    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[20];\n  int n = ____;\n  if (n\
+    \ > 0) {\n    printf(\"%d\\n\", ____);\n  } else {\n    printf(\"nothing\\n\");\n  }\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - n
+  - leer(v)
+  - mayor(v, n)
+  en:
+  - n
+  - getData(v)
+  - largest(v, n)
+casos:
+- 4 9 2 0
+- '0'
+- -3 -1 0
+pistas:
+- es: ¿Qué necesita saber `mayor` que solo sabe `leer`?
+  en: What does `largest` need to know that only `getData` knows?
+explicacion:
+  es: '`leer` dice cuántos ha leído, y con eso basta para la siguiente. Cada una hace una sola cosa.'
+  en: '`getData` says how many it has read, and that is enough for the next one. Each one does a single
+    thing.'

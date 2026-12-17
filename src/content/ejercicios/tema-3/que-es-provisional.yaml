@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-provisional
+enunciado:
+  es: ¿Para qué sirve una función provisional?
+  en: What is a stub for?
+opciones:
+- texto:
+    es: Para que el programa vaya más rápido
+    en: To make the program faster
+  porque:
+    es: Solo está mientras se escribe el programa.
+    en: It is only there while the program is being written.
+- texto:
+    es: Para guardar un resultado
+    en: To store a result
+  porque:
+    es: Eso lo hace una variable.
+    en: A variable does that.
+- texto:
+    es: Para usarla una sola vez
+    en: To use it only once
+  porque:
+    es: Se puede llamar muchas veces.
+    en: It can be called many times.
+- texto:
+    es: Para probar el resto antes de escribirla
+    en: To test the rest before writing it
+  correcta: true
+  porque:
+    es: Tiene la cabecera buena y un cuerpo de mentira.
+    en: It has the right header and a dummy body.
+pistas:
+- es: ¿Qué hace falta para que el programa compile?
+  en: What is needed for the program to compile?
+explicacion:
+  es: Después se cambia el cuerpo, y la cabecera se queda igual.
+  en: Later the body is changed, and the header stays the same.

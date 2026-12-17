@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- acoplamiento
+enunciado:
+  es: ¿Qué cabecera sirve en más programas para dibujar una barra de asteriscos?
+  en: Which header works in more programs for drawing a bar of asterisks?
+opciones:
+- texto:
+    es: La de `void barra(void)`, con una variable global
+    en: That of `void bar(void)`, with a global variable
+  porque:
+    es: Depende de algo que no se ve.
+    en: It depends on something that cannot be seen.
+- texto:
+    es: La de `void barra(const int v[], int n, int i)`
+    en: That of `void bar(const int v[], int n, int i)`
+  porque:
+    es: Solo necesita un número.
+    en: It only needs a number.
+- texto:
+    es: La de `void barra(int largo)`
+    en: That of `void bar(int length)`
+  correcta: true
+  porque:
+    es: Recibe solo lo que necesita.
+    en: It receives only what it needs.
+- texto:
+    es: La de `void barra(const tCorredor *c)`
+    en: That of `void bar(const tRunner *r)`
+  porque:
+    es: Solo sirve para corredores.
+    en: It only works for runners.
+pistas:
+- es: ¿Qué es lo mínimo para dibujarla?
+  en: What is the minimum needed to draw it?
+explicacion:
+  es: Cuanto menos sabe una función del resto, en más sitios sirve.
+  en: The less a function knows about the rest, the more places it works in.

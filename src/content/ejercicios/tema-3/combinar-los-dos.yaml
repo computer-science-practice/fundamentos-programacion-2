@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diseno-ascendente
+- funcion-provisional
+enunciado:
+  es: Se diseña de arriba abajo y `main` ya está escrito. ¿Cuál es una buena manera de seguir?
+  en: It is designed from the top down and `main` is already written. Which is a good way to go on?
+opciones:
+- texto:
+    es: No compilar nada hasta que esté todo escrito, para no ver errores
+    en: Compile nothing until everything is written, so as not to see errors
+  porque:
+    es: Los errores se acumulan.
+    en: The mistakes pile up.
+- texto:
+    es: Escribir todas las funciones seguidas y probar al final, de una sola vez
+    en: Write all the functions in a row and test at the end, all at once
+  porque:
+    es: Si falla, puede ser cualquiera.
+    en: If it fails, it could be any of them.
+- texto:
+    es: Copiar dentro de `main` el código de todas las funciones, sin llamadas
+    en: Copy into `main` the code of all the functions, without calls
+  porque:
+    es: Se pierde el diseño.
+    en: The design is lost.
+- texto:
+    es: Poner provisionales y cambiarlas una a una, probando cada vez
+    en: Put in stubs and replace them one by one, testing each time
+  correcta: true
+  porque:
+    es: Siempre hay un programa que funciona.
+    en: There is always a program that works.
+pistas:
+- es: ¿Cuántas cosas nuevas hay cada vez que se prueba?
+  en: How many new things are there each time you test?
+explicacion:
+  es: Si algo falla, es lo último que se ha cambiado.
+  en: If something fails, it is the last thing changed.

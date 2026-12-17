@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- funcion-provisional
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint leerCantidad(void) {\n  return 3;\n}\n\nint precio(int n) {\n  return 0;\n\
+    }\n\nint main(void) {\n  int n = leerCantidad();\n  printf(\"%d unidades\\n\", n);\n  printf(\"%d\
+    \ euros\\n\", precio(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint getAmount(void) {\n  return 3;\n}\n\nint price(int n) {\n  return 0;\n\
+    }\n\nint main(void) {\n  int n = getAmount();\n  printf(\"%d units\\n\", n);\n  printf(\"%d euros\\\
+    n\", price(n));\n  return 0;\n}\n"
+pistas:
+- es: Las dos funciones tienen un cuerpo de mentira.
+  en: Both functions have a dummy body.
+explicacion:
+  es: El programa ya se puede ejecutar, aunque el precio todavía no se calcule.
+  en: The program can already be run, even though the price is not worked out yet.

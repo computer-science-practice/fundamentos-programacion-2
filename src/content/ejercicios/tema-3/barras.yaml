@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- acoplamiento
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid barra(int largo) {\n  int i;\n  for (i = 0; i < largo; i++) {\n    printf(\"\
+    *\");\n  }\n  printf(\"\\n\");\n}\n\nint main(void) {\n  int v[3] = {2, 4, 1};\n  int i;\n  for (i\
+    \ = 0; i < 3; i++) {\n    barra(v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid bar(int length) {\n  int i;\n  for (i = 0; i < length; i++) {\n    printf(\"\
+    *\");\n  }\n  printf(\"\\n\");\n}\n\nint main(void) {\n  int v[3] = {2, 4, 1};\n  int i;\n  for (i\
+    \ = 0; i < 3; i++) {\n    bar(v[i]);\n  }\n  return 0;\n}\n"
+pistas:
+- es: '`barra` escribe una línea con tantos asteriscos como le digan.'
+  en: '`bar` writes a line with as many asterisks as it is told.'
+explicacion:
+  es: Una línea por dato. `barra` no sabe de dónde salen los números.
+  en: One line per item. `bar` does not know where the numbers come from.

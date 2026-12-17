@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- funcion-provisional
+- refinar-un-paso
+enunciado:
+  es: Completa el programa para que escriba los dos números alineados a la derecha, con puntos delante.
+  en: Complete the program so that it writes the two numbers aligned to the right, with dots in front.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint cifras(int n) {\n  int c = ____;\n  while (n >= 10) {\n    ____;\n    c++;\n\
+    \  }\n  return c;\n}\n\nvoid alineado(int n, int ancho) {\n  int i;\n  for (i = 0; i < ____; i++)\
+    \ {\n    printf(\".\");\n  }\n  printf(\"%d\\n\", n);\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
+    %d %d\", &a, &b);\n  alineado(a, 5);\n  alineado(b, 5);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint digits(int n) {\n  int c = ____;\n  while (n >= 10) {\n    ____;\n    c++;\n\
+    \  }\n  return c;\n}\n\nvoid aligned(int n, int width) {\n  int i;\n  for (i = 0; i < ____; i++) {\n\
+    \    printf(\".\");\n  }\n  printf(\"%d\\n\", n);\n}\n\nint main(void) {\n  int a, b;\n  scanf(\"\
+    %d %d\", &a, &b);\n  aligned(a, 5);\n  aligned(b, 5);\n  return 0;\n}\n"
+huecos:
+  es:
+  - '1'
+  - n = n / 10
+  - ancho - cifras(n)
+  en:
+  - '1'
+  - n = n / 10
+  - width - digits(n)
+casos:
+- 7 120
+- 0 99999
+- 10 1000
+pistas:
+- es: ¿Cuántos puntos hacen falta para llegar al ancho?
+  en: How many dots are needed to reach the width?
+explicacion:
+  es: Todo número tiene al menos una cifra. Los puntos son lo que falta hasta el ancho.
+  en: Every number has at least one digit. The dots are what is missing up to the width.

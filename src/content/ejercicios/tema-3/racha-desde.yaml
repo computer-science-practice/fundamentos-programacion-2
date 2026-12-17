@@ -1,0 +1,28 @@
+tipo: salida
+dificultad: media
+conceptos:
+- refinar-un-paso
+- diseno-ascendente
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint desde(const int v[], int n, int i) {\n  int c = 0;\n  while (i + c < n\
+    \ && v[i + c] > 0) {\n    c++;\n  }\n  return c;\n}\n\nint mejor(const int v[], int n) {\n  int i,\
+    \ m = 0;\n  for (i = 0; i < n; i++) {\n    if (desde(v, n, i) > m) {\n      m = desde(v, n, i);\n\
+    \    }\n  }\n  return m;\n}\n\nint main(void) {\n  int v[8] = {1, 2, 0, 3, 1, 5, 0, 4};\n  printf(\"\
+    %d %d \", desde(v, 8, 0), desde(v, 8, 2));\n  printf(\"%d %d\\n\", desde(v, 8, 7), mejor(v, 8));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint from(const int v[], int n, int i) {\n  int c = 0;\n  while (i + c < n &&\
+    \ v[i + c] > 0) {\n    c++;\n  }\n  return c;\n}\n\nint best(const int v[], int n) {\n  int i, m =\
+    \ 0;\n  for (i = 0; i < n; i++) {\n    if (from(v, n, i) > m) {\n      m = from(v, n, i);\n    }\n\
+    \  }\n  return m;\n}\n\nint main(void) {\n  int v[8] = {1, 2, 0, 3, 1, 5, 0, 4};\n  printf(\"%d %d\
+    \ \", from(v, 8, 0), from(v, 8, 2));\n  printf(\"%d %d\\n\", from(v, 8, 7), best(v, 8));\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: '`desde` cuenta cuántos positivos seguidos hay a partir de una casilla.'
+  en: '`from` counts how many positives there are in a row starting at a box.'
+explicacion:
+  es: Desde la 0 hay dos, desde la 2 ninguno y desde la 7, uno. La mejor racha empieza en la 3.
+  en: From box 0 there are two, from 2 none and from 7, one. The best run starts at 3.

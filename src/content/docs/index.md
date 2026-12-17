@@ -33,7 +33,7 @@ orden.
 
 1. [Punteros, memoria y listas](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. [Precondiciones y postcondiciones](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
-3. [Diseño descendente](temario/tema-3/) · [resumen](resumen/tema-3/)
+3. [Diseño descendente](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
 
 ### Recursividad
 

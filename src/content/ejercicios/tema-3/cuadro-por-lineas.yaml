@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- nivel-de-detalle
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid repetir(char c, int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %c\", c);\n  }\n}\n\nvoid linea(char borde, char dentro, int ancho) {\n  repetir(borde, 1);\n  repetir(dentro,\
+    \ ancho - 2);\n  repetir(borde, 1);\n  printf(\"\\n\");\n}\n\nint main(void) {\n  linea('+', '-',\
+    \ 5);\n  linea('|', '.', 5);\n  linea('+', '-', 5);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid repeat(char c, int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    printf(\"\
+    %c\", c);\n  }\n}\n\nvoid line(char border, char inside, int width) {\n  repeat(border, 1);\n  repeat(inside,\
+    \ width - 2);\n  repeat(border, 1);\n  printf(\"\\n\");\n}\n\nint main(void) {\n  line('+', '-', 5);\n\
+    \  line('|', '.', 5);\n  line('+', '-', 5);\n  return 0;\n}\n"
+pistas:
+- es: Cada `linea` es un borde, lo de dentro y otro borde.
+  en: Each `line` is a border, the inside and another border.
+explicacion:
+  es: 'Tres niveles: el marco, una línea y repetir un carácter.'
+  en: 'Three levels: the frame, a line and repeating a character.'

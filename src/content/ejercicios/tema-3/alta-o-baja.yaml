@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cohesion
+- acoplamiento
+enunciado:
+  es: ¿Qué se busca en una buena función?
+  en: What do you look for in a good function?
+opciones:
+- texto:
+    es: Cohesión baja y acoplamiento alto
+    en: Low cohesion and high coupling
+  porque:
+    es: Es justo lo contrario.
+    en: It is just the opposite.
+- texto:
+    es: Cohesión alta y acoplamiento bajo
+    en: High cohesion and low coupling
+  correcta: true
+  porque:
+    es: Hace una cosa y depende de poco.
+    en: It does one thing and depends on little.
+- texto:
+    es: Cohesión alta y acoplamiento alto
+    en: High cohesion and high coupling
+  porque:
+    es: Depender mucho de las demás no es bueno.
+    en: Depending a lot on the others is not good.
+- texto:
+    es: Cohesión baja y acoplamiento bajo
+    en: Low cohesion and low coupling
+  porque:
+    es: Haría varias cosas sin relación.
+    en: It would do several unrelated things.
+pistas:
+- es: Una mira hacia dentro de la función y la otra, hacia fuera.
+  en: One looks inside the function and the other, outside.
+explicacion:
+  es: Así se puede usar en otro programa sin arrastrar nada.
+  en: That way it can be used in another program without dragging anything along.

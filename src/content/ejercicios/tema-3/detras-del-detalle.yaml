@@ -1,0 +1,28 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- diseno-descendente
+- refinar-un-paso
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nint invertido(int n) {\n  int r = 0;\n  while (n >\
+    \ 0) {\n    r = r * 10 + n % 10;\n    n = n / 10;\n  }\n  return r;\n}\n\nbool capicua(int n) {\n\
+    \  return n == invertido(n);\n}\n\nint siguiente(int n) {\n  n++;\n  while (!capicua(n)) {\n    n++;\n\
+    \  }\n  return n;\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", invertido(120), invertido(305));\n\
+    \  printf(\"%d %d\\n\", siguiente(9), siguiente(98));\n  printf(\"%d\\n\", siguiente(siguiente(191)));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nint reversed(int n) {\n  int r = 0;\n  while (n > 0)\
+    \ {\n    r = r * 10 + n % 10;\n    n = n / 10;\n  }\n  return r;\n}\n\nbool palindrome(int n) {\n\
+    \  return n == reversed(n);\n}\n\nint following(int n) {\n  n++;\n  while (!palindrome(n)) {\n   \
+    \ n++;\n  }\n  return n;\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", reversed(120), reversed(305));\n\
+    \  printf(\"%d %d\\n\", following(9), following(98));\n  printf(\"%d\\n\", following(following(191)));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Entiende cada función por separado, empezando por la primera.
+  en: Understand each function separately, starting with the first.
+explicacion:
+  es: El número del revés de 120 es 021, o sea 21. Después de 191 van 202 y 212.
+  en: The number 120 reversed is 021, that is, 21. After 191 come 202 and 212.

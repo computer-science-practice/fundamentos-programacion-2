@@ -1,0 +1,36 @@
+tipo: completar
+dificultad: media
+conceptos:
+- acoplamiento
+enunciado:
+  es: Completa el programa para que descuente 5 euros en total si se compran 10 unidades o más.
+  en: Complete the program so that it takes 5 euros off the total if 10 or more units are bought.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint pagar(int precio, int cantidad, int descuento) {\n  return ____;\n}\n\n\
+    int main(void) {\n  int p, c;\n  scanf(\"%d %d\", &p, &c);\n  if (c >= 10) {\n    printf(\"%d\\n\"\
+    , ____);\n  } else {\n    printf(\"%d\\n\", ____);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint toPay(int price, int amount, int discount) {\n  return ____;\n}\n\nint\
+    \ main(void) {\n  int p, c;\n  scanf(\"%d %d\", &p, &c);\n  if (c >= 10) {\n    printf(\"%d\\n\",\
+    \ ____);\n  } else {\n    printf(\"%d\\n\", ____);\n  }\n  return 0;\n}\n"
+huecos:
+  es:
+  - precio * cantidad - descuento
+  - pagar(p, c, 5)
+  - pagar(p, c, 0)
+  en:
+  - price * amount - discount
+  - toPay(p, c, 5)
+  - toPay(p, c, 0)
+casos:
+- 4 10
+- 4 9
+- 1 12
+pistas:
+- es: 'La función no sabe por qué hay descuento: solo cuánto es.'
+  en: 'The function does not know why there is a discount: only how much it is.'
+explicacion:
+  es: Quien decide el descuento es `main`, y la función lo recibe. Así no depende de la regla de las 10
+    unidades.
+  en: '`main` decides the discount, and the function receives it. That way it does not depend on the rule
+    of 10 units.'

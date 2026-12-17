@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- nivel-de-detalle
+enunciado:
+  es: Un `main` tiene cuatro instrucciones. ¿Cuál desentona?
+  en: A `main` has four instructions. Which one is out of place?
+opciones:
+- texto:
+    es: La llamada `ordenarPorPuntos(v, n);`
+    en: The call `sortByPoints(v, n);`
+  porque:
+    es: Es un paso grande.
+    en: It is a big step.
+- texto:
+    es: La llamada `escribirTabla(v, n);`
+    en: The call `writeTable(v, n);`
+  porque:
+    es: Es un paso grande.
+    en: It is a big step.
+- texto:
+    es: El bucle `for` que escribe 20 guiones
+    en: The `for` loop that writes 20 hyphens
+  correcta: true
+  porque:
+    es: Es un detalle entre pasos grandes.
+    en: It is a detail among big steps.
+- texto:
+    es: La llamada `leerPartidos(v, &n);`
+    en: The call `readMatches(v, &n);`
+  porque:
+    es: Es un paso grande.
+    en: It is a big step.
+pistas:
+- es: Tres se pueden leer en voz alta como pasos.
+  en: Three can be read aloud as steps.
+explicacion:
+  es: Se convierte en una función, `escribirLinea()`, y todo queda al mismo nivel.
+  en: It becomes a function, `writeLine()`, and everything is at the same level.

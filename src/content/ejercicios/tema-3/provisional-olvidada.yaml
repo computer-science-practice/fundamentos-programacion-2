@@ -1,0 +1,28 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- funcion-provisional
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que escriba el área del rectángulo.
+  en: This program has a mistake. Find it and fix it so that it writes the area of the rectangle.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint area(int a, int b) {\n  return 0;\n}\n\nint main(void) {\n  int a, b;\n\
+    \  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\n\", area(a, b));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint area(int a, int b) {\n  return 0;\n}\n\nint main(void) {\n  int a, b;\n\
+    \  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\n\", area(a, b));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint area(int a, int b) {\n  return a * b;\n}\n\nint main(void) {\n  int a,\
+    \ b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\n\", area(a, b));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint area(int a, int b) {\n  return a * b;\n}\n\nint main(void) {\n  int a,\
+    \ b;\n  scanf(\"%d %d\", &a, &b);\n  printf(\"%d\\n\", area(a, b));\n  return 0;\n}\n"
+casos:
+- 3 4
+- 1 1
+- 5 2
+pistas:
+- es: El programa funciona, pero siempre dice lo mismo.
+  en: The program works, but always says the same.
+explicacion:
+  es: La función se quedó con el cuerpo de mentira.
+  en: The function was left with its dummy body.
