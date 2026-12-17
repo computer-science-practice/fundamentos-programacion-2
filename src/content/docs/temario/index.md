@@ -1,0 +1,32 @@
+---
+title: Temario
+description: Temario de Fundamentos de la Programación II, tema a tema.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Explicación completa de cada tema de la asignatura. Los temas se publican uno a uno.
+
+## Diseñar antes de programar
+
+1. Punteros, memoria y listas
+2. Precondiciones y postcondiciones
+3. Diseño descendente
+
+## Recursividad
+
+4. Clases de recursividad
+5. De la recursividad al bucle
+
+## El coste de los algoritmos
+
+6. Cuánto tarda un programa
+7. El coste de la recursividad
+8. Ordenar más rápido
+
+## Construir con tipos abstractos
+
+9. Tipos abstractos y programas en varios archivos
+10. Listas dobles
+11. Estructuras dentro de estructuras

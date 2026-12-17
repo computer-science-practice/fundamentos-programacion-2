@@ -1,0 +1,32 @@
+---
+title: Resumen
+description: Resúmenes de Fundamentos de la Programación II para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## Diseñar antes de programar
+
+1. Punteros, memoria y listas
+2. Precondiciones y postcondiciones
+3. Diseño descendente
+
+## Recursividad
+
+4. Clases de recursividad
+5. De la recursividad al bucle
+
+## El coste de los algoritmos
+
+6. Cuánto tarda un programa
+7. El coste de la recursividad
+8. Ordenar más rápido
+
+## Construir con tipos abstractos
+
+9. Tipos abstractos y programas en varios archivos
+10. Listas dobles
+11. Estructuras dentro de estructuras

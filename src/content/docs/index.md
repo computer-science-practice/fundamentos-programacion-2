@@ -1,0 +1,53 @@
+---
+title: Fundamentos de la Programación II
+description: Material de refuerzo para programar mejor (diseño, recursividad, coste y tipos abstractos de datos), en pseudocódigo y en C, para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Que un programa funcione es solo el principio. Esta asignatura trata de cómo pensarlo antes de
+escribirlo, cómo saber si tardará demasiado y cómo repartirlo en piezas que se puedan usar sin saber
+qué llevan dentro. Como en la primera parte, cada algoritmo se ve en pseudocódigo y al lado en C.
+
+Continúa [Fundamentos de la Programación](https://computer-science-practice.github.io/fundamentos-programacion/):
+se da por sabido lo que se explica allí, de las variables a los punteros y las listas. El primer tema
+repasa lo que más falta hará.
+
+Según la universidad, esta materia tiene otros nombres, como "Programación II", "Metodología de la
+Programación" o "Prácticas de Programación". El contenido también puede variar: compáralo con la guía
+docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, técnica o método. Los términos enlazados del texto abren una
+  ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
+Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
+orden.
+
+## Los temas
+
+### Diseñar antes de programar
+
+1. Punteros, memoria y listas
+2. Precondiciones y postcondiciones
+3. Diseño descendente
+
+### Recursividad
+
+4. Clases de recursividad
+5. De la recursividad al bucle
+
+### El coste de los algoritmos
+
+6. Cuánto tarda un programa
+7. El coste de la recursividad
+8. Ordenar más rápido
+
+### Construir con tipos abstractos
+
+9. Tipos abstractos y programas en varios archivos
+10. Listas dobles
+11. Estructuras dentro de estructuras

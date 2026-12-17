@@ -1,0 +1,32 @@
+---
+title: Summary
+description: Programming Fundamentals II summaries for revision.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A condensed version of each topic, for revision.
+
+## Design before programming
+
+1. Pointers, memory and lists
+2. Preconditions and postconditions
+3. Top-down design
+
+## Recursion
+
+4. Kinds of recursion
+5. From recursion to loops
+
+## The cost of algorithms
+
+6. How long a program takes
+7. The cost of recursion
+8. Faster sorting
+
+## Building with abstract types
+
+9. Abstract types and programs in several files
+10. Doubly linked lists
+11. Structures inside structures

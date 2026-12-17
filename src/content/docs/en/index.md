@@ -1,0 +1,53 @@
+---
+title: Programming Fundamentals II
+description: Study material for programming better (design, recursion, cost and abstract data types), in pseudocode and in C, for Computer Science degree students.
+tableOfContents: false
+---
+
+Getting a program to work is only the beginning. This subject is about how to think it through before
+writing it, how to know whether it will take too long, and how to divide it into pieces that can be used
+without knowing what is inside. As in the first part, each algorithm comes in pseudocode and next to it in C.
+
+It continues [Programming Fundamentals](https://computer-science-practice.github.io/fundamentos-programacion/en/):
+what is explained there, from variables to pointers and lists, is taken as known. The first topic
+reviews what you will need most.
+
+Depending on the university, this subject has other names in Spanish, such as "Programación II",
+"Metodología de la Programación" or "Prácticas de Programación". The content may also vary: compare it
+with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with original examples.
+- **Concepts**: one card per definition, technique or method. Linked terms in the text open a small
+  window with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
+Topics are published one at a time. Each one builds on the previous ones, so it is best to follow the
+order.
+
+## The topics
+
+### Design before programming
+
+1. Pointers, memory and lists
+2. Preconditions and postconditions
+3. Top-down design
+
+### Recursion
+
+4. Kinds of recursion
+5. From recursion to loops
+
+### The cost of algorithms
+
+6. How long a program takes
+7. The cost of recursion
+8. Faster sorting
+
+### Building with abstract types
+
+9. Abstract types and programs in several files
+10. Doubly linked lists
+11. Structures inside structures
