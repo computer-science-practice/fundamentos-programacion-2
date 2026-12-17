@@ -1,0 +1,63 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- lista-circular
+enunciado:
+  es: En una lista circular con los jugadores 1, 2, 3… se guarda el último, y empieza el primero. Escribe
+    la función `turno`, que devuelve a quién le toca después de pasar el turno `k` veces.
+  en: In a circular list with players 1, 2, 3… the last one is stored, and the first one starts. Write
+    the function `turn`, which returns whose turn it is after passing the turn `k` times.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nvoid vaciar(tNodo\
+    \ *ultimo) {\n  tNodo *p;\n  if (ultimo != NULL) {\n    p = ultimo->sig;\n    ultimo->sig = NULL;\n\
+    \    while (p != NULL) {\n      ultimo = p;\n      p = p->sig;\n      free(ultimo);\n    }\n  }\n\
+    }\n\n/* Pre: ultimo != NULL, k >= 0 */\nint turno(const tNodo *ultimo, int k) {\n  /* escribe aquí\
+    \ */\n}\n\nint main(void) {\n  tNodo *u = NULL;\n  int i, n, k;\n  scanf(\"%d %d\", &n, &k);\n  for\
+    \ (i = 1; i <= n; i++) {\n    u = poner(u, i);\n  }\n  printf(\"%d\\n\", turno(u, k));\n  vaciar(u);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nvoid clear(tNode *last) {\n\
+    \  tNode *p;\n  if (last != NULL) {\n    p = last->next;\n    last->next = NULL;\n    while (p !=\
+    \ NULL) {\n      last = p;\n      p = p->next;\n      free(last);\n    }\n  }\n}\n\n/* Pre: last !=\
+    \ NULL, k >= 0 */\nint turn(const tNode *last, int k) {\n  /* write here */\n}\n\nint main(void) {\n\
+    \  tNode *u = NULL;\n  int i, n, k;\n  scanf(\"%d %d\", &n, &k);\n  for (i = 1; i <= n; i++) {\n \
+    \   u = put(u, i);\n  }\n  printf(\"%d\\n\", turn(u, k));\n  clear(u);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nvoid vaciar(tNodo\
+    \ *ultimo) {\n  tNodo *p;\n  if (ultimo != NULL) {\n    p = ultimo->sig;\n    ultimo->sig = NULL;\n\
+    \    while (p != NULL) {\n      ultimo = p;\n      p = p->sig;\n      free(ultimo);\n    }\n  }\n\
+    }\n\n/* Pre: ultimo != NULL, k >= 0 */\nint turno(const tNodo *ultimo, int k) {\n  const tNodo *p\
+    \ = ultimo->sig;\n  int i;\n  for (i = 0; i < k; i++) {\n    p = p->sig;\n  }\n  return p->dato;\n\
+    }\n\nint main(void) {\n  tNodo *u = NULL;\n  int i, n, k;\n  scanf(\"%d %d\", &n, &k);\n  for (i =\
+    \ 1; i <= n; i++) {\n    u = poner(u, i);\n  }\n  printf(\"%d\\n\", turno(u, k));\n  vaciar(u);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nvoid clear(tNode *last) {\n\
+    \  tNode *p;\n  if (last != NULL) {\n    p = last->next;\n    last->next = NULL;\n    while (p !=\
+    \ NULL) {\n      last = p;\n      p = p->next;\n      free(last);\n    }\n  }\n}\n\n/* Pre: last !=\
+    \ NULL, k >= 0 */\nint turn(const tNode *last, int k) {\n  const tNode *p = last->next;\n  int i;\n\
+    \  for (i = 0; i < k; i++) {\n    p = p->next;\n  }\n  return p->item;\n}\n\nint main(void) {\n  tNode\
+    \ *u = NULL;\n  int i, n, k;\n  scanf(\"%d %d\", &n, &k);\n  for (i = 1; i <= n; i++) {\n    u = put(u,\
+    \ i);\n  }\n  printf(\"%d\\n\", turn(u, k));\n  clear(u);\n  return 0;\n}\n"
+casos:
+- 4 6
+- 3 0
+- 1 5
+- 5 4
+pistas:
+- es: ¿Dónde está el primero, si se guarda el último?
+  en: Where is the first one, if the last one is stored?
+explicacion:
+  es: Se empieza en `ultimo->sig` y se avanza `k` veces. No hay que preocuparse de si se da la vuelta.
+  en: It starts at `last->next` and moves on `k` times. There is no need to worry about going round.

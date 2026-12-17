@@ -1,0 +1,42 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- cursor-de-una-lista
+- borrar-dado-el-nodo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo base;\n} tLista;\n\nvoid crear(tLista\
+    \ *l) {\n  l->base.sig = &l->base;\n  l->base.ant = &l->base;\n}\n\nvoid insertarDetras(tNodo *p,\
+    \ int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato = x;\n    n->ant\
+    \ = p;\n    n->sig = p->sig;\n    n->ant->sig = n;\n    n->sig->ant = n;\n  }\n}\n\nvoid quitar(tNodo\
+    \ *p) {\n  p->ant->sig = p->sig;\n  p->sig->ant = p->ant;\n  free(p);\n}\n\nvoid ver(const tLista\
+    \ *l) {\n  tNodo *p;\n  for (p = l->base.sig; p != &l->base; p = p->sig) {\n    printf(\"%d \", p->dato);\n\
+    \  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tLista *l) {\n  while (l->base.sig != &l->base) {\n\
+    \    quitar(l->base.sig);\n  }\n}\n\nint main(void) {\n  tLista l;\n  tNodo *cursor, *p;\n  int i;\n\
+    \  crear(&l);\n  for (i = 1; i <= 5; i++) {\n    insertarDetras(l.base.ant, i);\n  }\n  cursor = l.base.sig;\n\
+    \  while (cursor != &l.base) {\n    p = cursor;\n    cursor = cursor->sig;\n    if (p->dato % 2 ==\
+    \ 1) {\n      quitar(p);\n    } else {\n      insertarDetras(p, p->dato * 10);\n    }\n  }\n  ver(&l);\n\
+    \  vaciar(&l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode base;\n} tList;\n\nvoid create(tList\
+    \ *l) {\n  l->base.next = &l->base;\n  l->base.prev = &l->base;\n}\n\nvoid insertAfter(tNode *p, int\
+    \ x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item = x;\n    n->prev = p;\n\
+    \    n->next = p->next;\n    n->prev->next = n;\n    n->next->prev = n;\n  }\n}\n\nvoid removeNode(tNode\
+    \ *p) {\n  p->prev->next = p->next;\n  p->next->prev = p->prev;\n  free(p);\n}\n\nvoid show(const\
+    \ tList *l) {\n  tNode *p;\n  for (p = l->base.next; p != &l->base; p = p->next) {\n    printf(\"\
+    %d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tList *l) {\n  while (l->base.next !=\
+    \ &l->base) {\n    removeNode(l->base.next);\n  }\n}\n\nint main(void) {\n  tList l;\n  tNode *cursor,\
+    \ *p;\n  int i;\n  create(&l);\n  for (i = 1; i <= 5; i++) {\n    insertAfter(l.base.prev, i);\n \
+    \ }\n  cursor = l.base.next;\n  while (cursor != &l.base) {\n    p = cursor;\n    cursor = cursor->next;\n\
+    \    if (p->item % 2 == 1) {\n      removeNode(p);\n    } else {\n      insertAfter(p, p->item * 10);\n\
+    \    }\n  }\n  show(&l);\n  clear(&l);\n  return 0;\n}\n"
+pistas:
+- es: El cursor ya se ha movido cuando se quita o se pone algo.
+  en: The cursor has already moved on when something is removed or put in.
+explicacion:
+  es: Los impares desaparecen y detrás de cada par entra su décuplo, que el cursor ya no visita.
+  en: The odd ones disappear and after each even one goes ten times it, which the cursor no longer visits.

@@ -1,0 +1,45 @@
+tipo: salida
+dificultad: media
+conceptos:
+- borrar-dado-el-nodo
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = NULL;\n    n->ant = l->ultimo;\n    if (l->ultimo == NULL) {\n      l->primero\
+    \ = n;\n    } else {\n      l->ultimo->sig = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid ver(const\
+    \ tLista *l) {\n  tNodo *p;\n  for (p = l->primero; p != NULL; p = p->sig) {\n    printf(\"%d \",\
+    \ p->dato);\n  }\n  printf(\"fin\\n\");\n}\n\nvoid verAtras(const tLista *l) {\n  tNodo *p;\n  for\
+    \ (p = l->ultimo; p != NULL; p = p->ant) {\n    printf(\"%d \", p->dato);\n  }\n  printf(\"fin\\n\"\
+    );\n}\n\nvoid vaciar(tLista *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n\
+    \    l->primero = p->sig;\n    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nvoid quitar(tLista *l, tNodo\
+    \ *p) {\n  if (p->ant == NULL) {\n    l->primero = p->sig;\n  } else {\n    p->ant->sig = p->sig;\n\
+    \  }\n  if (p->sig == NULL) {\n    l->ultimo = p->ant;\n  } else {\n    p->sig->ant = p->ant;\n  }\n\
+    \  free(p);\n}\n\nint main(void) {\n  tLista l = {NULL, NULL};\n  poner(&l, 9);\n  quitar(&l, l.primero);\n\
+    \  printf(\"%d %d\\n\", l.primero == NULL, l.ultimo == NULL);\n  poner(&l, 3);\n  ver(&l);\n  vaciar(&l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = NULL;\n    n->prev = l->last;\n    if (l->last == NULL) {\n      l->first =\
+    \ n;\n    } else {\n      l->last->next = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid show(const tList\
+    \ *l) {\n  tNode *p;\n  for (p = l->first; p != NULL; p = p->next) {\n    printf(\"%d \", p->item);\n\
+    \  }\n  printf(\"end\\n\");\n}\n\nvoid showBack(const tList *l) {\n  tNode *p;\n  for (p = l->last;\
+    \ p != NULL; p = p->prev) {\n    printf(\"%d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tList *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first =\
+    \ p->next;\n    free(p);\n  }\n  l->last = NULL;\n}\n\nvoid removeNode(tList *l, tNode *p) {\n  if\
+    \ (p->prev == NULL) {\n    l->first = p->next;\n  } else {\n    p->prev->next = p->next;\n  }\n  if\
+    \ (p->next == NULL) {\n    l->last = p->prev;\n  } else {\n    p->next->prev = p->prev;\n  }\n  free(p);\n\
+    }\n\nint main(void) {\n  tList l = {NULL, NULL};\n  put(&l, 9);\n  removeNode(&l, l.first);\n  printf(\"\
+    %d %d\\n\", l.first == NULL, l.last == NULL);\n  put(&l, 3);\n  show(&l);\n  clear(&l);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: 'El único nodo no tiene vecinos: ¿qué ramas se hacen?'
+  en: 'The only node has no neighbours: which branches are done?'
+explicacion:
+  es: Cambian el principio y el final, y la lista queda vacía y se puede seguir usando.
+  en: The start and the end change, and the list is left empty and can still be used.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cursor-de-una-lista
+- que-lista-elegir
+enunciado:
+  es: Un navegador tiene botones de página anterior y siguiente. ¿Qué conviene?
+  en: A browser has previous and next page buttons. What is suitable?
+opciones:
+- texto:
+    es: Una lista circular simple
+    en: A singly circular list
+  porque:
+    es: Para volver una página habría que dar toda la vuelta.
+    en: To go back one page you would have to go all the way round.
+- texto:
+    es: Guardar solo la página actual
+    en: Storing only the current page
+  porque:
+    es: No se sabría cuál es la anterior.
+    en: You would not know which one was before it.
+- texto:
+    es: Una lista simple y un puntero a la página actual
+    en: A singly linked list and a pointer to the current page
+  porque:
+    es: No se puede volver atrás.
+    en: You cannot go back.
+- texto:
+    es: Una lista doble y un puntero a la página actual
+    en: A doubly linked list and a pointer to the current page
+  correcta: true
+  porque:
+    es: Cada botón es un paso.
+    en: Each button is one step.
+pistas:
+- es: ¿En qué sentidos hay que moverse?
+  en: Which ways do you have to move?
+explicacion:
+  es: 'El puntero a la actual es un cursor: moverse uno es $O(1)$.'
+  en: 'The pointer to the current one is a cursor: moving one is $O(1)$.'

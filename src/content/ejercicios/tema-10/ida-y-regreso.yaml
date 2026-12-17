@@ -1,0 +1,39 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- lista-doble
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = NULL;\n    n->ant = l->ultimo;\n    if (l->ultimo == NULL) {\n      l->primero\
+    \ = n;\n    } else {\n      l->ultimo->sig = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid ver(const\
+    \ tLista *l) {\n  tNodo *p;\n  for (p = l->primero; p != NULL; p = p->sig) {\n    printf(\"%d \",\
+    \ p->dato);\n  }\n  printf(\"fin\\n\");\n}\n\nvoid verAtras(const tLista *l) {\n  tNodo *p;\n  for\
+    \ (p = l->ultimo; p != NULL; p = p->ant) {\n    printf(\"%d \", p->dato);\n  }\n  printf(\"fin\\n\"\
+    );\n}\n\nvoid vaciar(tLista *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n\
+    \    l->primero = p->sig;\n    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nint main(void) {\n  tLista\
+    \ l = {NULL, NULL};\n  poner(&l, 4);\n  poner(&l, 1);\n  poner(&l, 7);\n  ver(&l);\n  verAtras(&l);\n\
+    \  vaciar(&l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = NULL;\n    n->prev = l->last;\n    if (l->last == NULL) {\n      l->first =\
+    \ n;\n    } else {\n      l->last->next = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid show(const tList\
+    \ *l) {\n  tNode *p;\n  for (p = l->first; p != NULL; p = p->next) {\n    printf(\"%d \", p->item);\n\
+    \  }\n  printf(\"end\\n\");\n}\n\nvoid showBack(const tList *l) {\n  tNode *p;\n  for (p = l->last;\
+    \ p != NULL; p = p->prev) {\n    printf(\"%d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tList *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first =\
+    \ p->next;\n    free(p);\n  }\n  l->last = NULL;\n}\n\nint main(void) {\n  tList l = {NULL, NULL};\n\
+    \  put(&l, 4);\n  put(&l, 1);\n  put(&l, 7);\n  show(&l);\n  showBack(&l);\n  clear(&l);\n  return\
+    \ 0;\n}\n"
+pistas:
+- es: '`poner` añade siempre al final.'
+  en: '`put` always adds at the end.'
+explicacion:
+  es: La misma lista, siguiendo las flechas de ida desde el primero y las de vuelta desde el último.
+  en: The same list, following the forward arrows from the first and the back ones from the last.

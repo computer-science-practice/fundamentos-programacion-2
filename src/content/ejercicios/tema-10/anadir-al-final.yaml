@@ -1,0 +1,53 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- lista-doble
+- insertar-en-una-lista-doble
+enunciado:
+  es: Completa el programa para que añada cada dato al final.
+  en: Complete the program so that it adds each item at the end.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = ____;\n    n->ant = ____;\n    if (l->ultimo == NULL) {\n      l->primero = n;\n\
+    \    } else {\n      ____ = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid ver(const tLista *l) {\n\
+    \  tNodo *p;\n  for (p = l->primero; p != NULL; p = p->sig) {\n    printf(\"%d \", p->dato);\n  }\n\
+    \  printf(\"fin\\n\");\n}\n\nvoid verAtras(const tLista *l) {\n  tNodo *p;\n  for (p = l->ultimo;\
+    \ p != NULL; p = p->ant) {\n    printf(\"%d \", p->dato);\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tLista\
+    \ *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n    l->primero = p->sig;\n\
+    \    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nint main(void) {\n  tLista l = {NULL, NULL};\n  int\
+    \ x;\n  while (scanf(\"%d\", &x) == 1) {\n    poner(&l, x);\n  }\n  ver(&l);\n  verAtras(&l);\n  vaciar(&l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = ____;\n    n->prev = ____;\n    if (l->last == NULL) {\n      l->first = n;\n\
+    \    } else {\n      ____ = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid show(const tList *l) {\n \
+    \ tNode *p;\n  for (p = l->first; p != NULL; p = p->next) {\n    printf(\"%d \", p->item);\n  }\n\
+    \  printf(\"end\\n\");\n}\n\nvoid showBack(const tList *l) {\n  tNode *p;\n  for (p = l->last; p !=\
+    \ NULL; p = p->prev) {\n    printf(\"%d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tList\
+    \ *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first = p->next;\n \
+    \   free(p);\n  }\n  l->last = NULL;\n}\n\nint main(void) {\n  tList l = {NULL, NULL};\n  int x;\n\
+    \  while (scanf(\"%d\", &x) == 1) {\n    put(&l, x);\n  }\n  show(&l);\n  showBack(&l);\n  clear(&l);\n\
+    \  return 0;\n}\n"
+huecos:
+  es:
+  - 'NULL'
+  - l->ultimo
+  - l->ultimo->sig
+  en:
+  - 'NULL'
+  - l->last
+  - l->last->next
+casos:
+- 5 2 8
+- ''
+- '1'
+pistas:
+- es: El nuevo no tiene siguiente. ¿Quién queda delante de él?
+  en: The new one has no next. Who is in front of it?
+explicacion:
+  es: Detrás del que era el último, con la flecha de ida y la de vuelta.
+  en: After the one that was the last, with the forward arrow and the back one.

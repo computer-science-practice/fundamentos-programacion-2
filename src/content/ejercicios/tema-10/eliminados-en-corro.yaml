@@ -1,0 +1,31 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- lista-circular
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nint main(void) {\n\
+    \  tNodo *u = NULL, *p;\n  int i;\n  for (i = 1; i <= 6; i++) {\n    u = poner(u, i);\n  }\n  while\
+    \ (u->sig != u) {\n    u = u->sig;\n    p = u->sig;\n    u->sig = p->sig;\n    printf(\"%d \", p->dato);\n\
+    \    free(p);\n  }\n  printf(\"%d\\n\", u->dato);\n  free(u);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nint main(void) {\n  tNode\
+    \ *u = NULL, *p;\n  int i;\n  for (i = 1; i <= 6; i++) {\n    u = put(u, i);\n  }\n  while (u->next\
+    \ != u) {\n    u = u->next;\n    p = u->next;\n    u->next = p->next;\n    printf(\"%d \", p->item);\n\
+    \    free(p);\n  }\n  printf(\"%d\\n\", u->item);\n  free(u);\n  return 0;\n}\n"
+pistas:
+- es: En cada vuelta se salta uno y se quita el siguiente.
+  en: On each iteration one is skipped and the next one is removed.
+explicacion:
+  es: 'Se quitan 2, 4 y 6. Quedan 1, 3 y 5: se salta el 1 y cae el 3; se salta el 5 y cae el 1. Queda
+    el 5.'
+  en: '2, 4 and 6 are removed. 1, 3 and 5 are left: 1 is skipped and 3 goes; 5 is skipped and 1 goes.
+    5 is left.'

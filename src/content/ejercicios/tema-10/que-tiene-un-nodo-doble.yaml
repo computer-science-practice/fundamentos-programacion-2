@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-doble
+enunciado:
+  es: ¿Qué guarda cada nodo de una lista doblemente enlazada?
+  en: What does each node of a doubly linked list store?
+opciones:
+- texto:
+    es: Dos datos y un puntero
+    en: Two items and one pointer
+  porque:
+    es: Lo doble son los enlaces.
+    en: What is double is the links.
+- texto:
+    es: Su dato y su posición
+    en: Its item and its position
+  porque:
+    es: La posición no se guarda.
+    en: The position is not stored.
+- texto:
+    es: Su dato y dos punteros
+    en: Its item and two pointers
+  correcta: true
+  porque:
+    es: Al siguiente y al anterior.
+    en: To the next and to the previous one.
+- texto:
+    es: Su dato y un puntero al último
+    en: Its item and a pointer to the last one
+  porque:
+    es: El último lo guarda la lista, no cada nodo.
+    en: The last one is stored by the list, not by each node.
+pistas:
+- es: ¿Hacia dónde se puede ir desde un nodo?
+  en: Where can you go from a node?
+explicacion:
+  es: A cambio de un puntero más por nodo, se puede ir en los dos sentidos.
+  en: In exchange for one more pointer per node, you can go both ways.

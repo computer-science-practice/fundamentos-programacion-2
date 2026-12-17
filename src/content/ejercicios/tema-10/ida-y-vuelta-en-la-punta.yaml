@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ida-y-vuelta
+enunciado:
+  es: En una lista doble, sin nodo base, `p` es el último nodo. ¿Qué pasa con `p->sig->ant`?
+  en: In a doubly linked list, without a base node, `p` is the last node. What happens with `p->next->prev`?
+opciones:
+- texto:
+    es: 'El programa falla: `p->sig` es `NULL`'
+    en: 'The program fails: `p->next` is `NULL`'
+  correcta: true
+  porque:
+    es: No hay un siguiente del que volver.
+    en: There is no next one to come back from.
+- texto:
+    es: Vale `NULL`
+    en: It is `NULL`
+  porque:
+    es: '`p->sig` es `NULL`, y ya no se puede seguir.'
+    en: '`p->next` is `NULL`, and you cannot go on from there.'
+- texto:
+    es: Vale `p`
+    en: It is `p`
+  porque:
+    es: Eso, en los nodos que tienen siguiente.
+    en: That is for nodes that have a next one.
+- texto:
+    es: Es el primero
+    en: It is the first one
+  porque:
+    es: La lista no es circular.
+    en: The list is not circular.
+pistas:
+- es: ¿Qué vale `p->sig`?
+  en: What is `p->next`?
+explicacion:
+  es: La propiedad solo se puede pedir a los nodos que tienen vecino a ese lado.
+  en: The property can only be asked of nodes that have a neighbour on that side.

@@ -1,0 +1,44 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- lista-circular
+enunciado:
+  es: Completa el programa para que escriba la lista circular una vez.
+  en: Complete the program so that it writes the circular list once.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nvoid vaciar(tNodo\
+    \ *ultimo) {\n  tNodo *p;\n  if (ultimo != NULL) {\n    p = ultimo->sig;\n    ultimo->sig = NULL;\n\
+    \    while (p != NULL) {\n      ultimo = p;\n      p = p->sig;\n      free(ultimo);\n    }\n  }\n\
+    }\n\nvoid ver(const tNodo *ultimo) {\n  const tNodo *p = ultimo;\n  if (ultimo != NULL) {\n    do\
+    \ {\n      p = p->sig;\n      printf(\"%d \", p->dato);\n    } while (____);\n  }\n  printf(\"fin\\\
+    n\");\n}\n\nint main(void) {\n  tNodo *u = NULL;\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n \
+    \   u = poner(u, x);\n  }\n  ver(u);\n  vaciar(u);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nvoid clear(tNode *last) {\n\
+    \  tNode *p;\n  if (last != NULL) {\n    p = last->next;\n    last->next = NULL;\n    while (p !=\
+    \ NULL) {\n      last = p;\n      p = p->next;\n      free(last);\n    }\n  }\n}\n\nvoid show(const\
+    \ tNode *last) {\n  const tNode *p = last;\n  if (last != NULL) {\n    do {\n      p = p->next;\n\
+    \      printf(\"%d \", p->item);\n    } while (____);\n  }\n  printf(\"end\\n\");\n}\n\nint main(void)\
+    \ {\n  tNode *u = NULL;\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    u = put(u, x);\n  }\n \
+    \ show(u);\n  clear(u);\n  return 0;\n}\n"
+huecos:
+  es:
+  - p != ultimo
+  en:
+  - p != last
+casos:
+- 3 6 9
+- '5'
+- ''
+pistas:
+- es: No hay ningún `NULL` que marque el final.
+  en: There is no `NULL` to mark the end.
+explicacion:
+  es: El recorrido acaba al llegar otra vez a donde empezó.
+  en: The traversal ends on getting back to where it started.

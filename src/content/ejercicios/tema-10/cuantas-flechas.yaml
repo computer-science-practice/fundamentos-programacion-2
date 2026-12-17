@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- insertar-en-una-lista-doble
+enunciado:
+  es: Se inserta un nodo entre otros dos de una lista doble. ¿Cuántos punteros reciben un valor nuevo?
+  en: A node is inserted between two others in a doubly linked list. How many pointers are given a new
+    value?
+opciones:
+- texto:
+    es: Seis
+    en: Six
+  porque:
+    es: Cada vecino cambia solo el de su lado.
+    en: Each neighbour only changes the one on its side.
+- texto:
+    es: Dos
+    en: Two
+  porque:
+    es: Son los de una lista simple.
+    en: Those are for a singly linked list.
+- texto:
+    es: Cuatro
+    en: Four
+  correcta: true
+  porque:
+    es: Dos del nuevo y uno de cada vecino.
+    en: Two in the new one and one in each neighbour.
+- texto:
+    es: Depende del tamaño de la lista
+    en: It depends on the size of the list
+  porque:
+    es: El resto de la lista no cambia.
+    en: The rest of the list does not change.
+pistas:
+- es: ¿Qué flechas salen del nuevo y cuáles llegan a él?
+  en: Which arrows leave the new one and which reach it?
+explicacion:
+  es: Es $O(1)$ si ya se tiene el sitio.
+  en: It is $O(1)$ if you already have the place.

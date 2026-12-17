@@ -1,0 +1,73 @@
+tipo: escribir
+dificultad: media
+conceptos:
+- insertar-en-una-lista-doble
+- nodo-base
+enunciado:
+  es: Escribe la función `insertarDelante`, que pone `x` justo delante del nodo `p`. La lista tiene nodo
+    base.
+  en: Write the function `insertBefore`, which puts `x` just before the node `p`. The list has a base
+    node.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo base;\n} tLista;\n\nvoid crear(tLista\
+    \ *l) {\n  l->base.sig = &l->base;\n  l->base.ant = &l->base;\n}\n\nvoid insertarDetras(tNodo *p,\
+    \ int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato = x;\n    n->ant\
+    \ = p;\n    n->sig = p->sig;\n    n->ant->sig = n;\n    n->sig->ant = n;\n  }\n}\n\nvoid quitar(tNodo\
+    \ *p) {\n  p->ant->sig = p->sig;\n  p->sig->ant = p->ant;\n  free(p);\n}\n\nvoid ver(const tLista\
+    \ *l) {\n  tNodo *p;\n  for (p = l->base.sig; p != &l->base; p = p->sig) {\n    printf(\"%d \", p->dato);\n\
+    \  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tLista *l) {\n  while (l->base.sig != &l->base) {\n\
+    \    quitar(l->base.sig);\n  }\n}\n\nvoid insertarDelante(tNodo *p, int x) {\n  /* escribe aquí */\n\
+    }\n\nint main(void) {\n  tLista l;\n  int x;\n  crear(&l);\n  while (scanf(\"%d\", &x) == 1) {\n \
+    \   insertarDelante(l.base.sig, x);\n  }\n  insertarDelante(&l.base, 0);\n  ver(&l);\n  vaciar(&l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode base;\n} tList;\n\nvoid create(tList\
+    \ *l) {\n  l->base.next = &l->base;\n  l->base.prev = &l->base;\n}\n\nvoid insertAfter(tNode *p, int\
+    \ x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item = x;\n    n->prev = p;\n\
+    \    n->next = p->next;\n    n->prev->next = n;\n    n->next->prev = n;\n  }\n}\n\nvoid removeNode(tNode\
+    \ *p) {\n  p->prev->next = p->next;\n  p->next->prev = p->prev;\n  free(p);\n}\n\nvoid show(const\
+    \ tList *l) {\n  tNode *p;\n  for (p = l->base.next; p != &l->base; p = p->next) {\n    printf(\"\
+    %d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tList *l) {\n  while (l->base.next !=\
+    \ &l->base) {\n    removeNode(l->base.next);\n  }\n}\n\nvoid insertBefore(tNode *p, int x) {\n  /*\
+    \ write here */\n}\n\nint main(void) {\n  tList l;\n  int x;\n  create(&l);\n  while (scanf(\"%d\"\
+    , &x) == 1) {\n    insertBefore(l.base.next, x);\n  }\n  insertBefore(&l.base, 0);\n  show(&l);\n\
+    \  clear(&l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo base;\n} tLista;\n\nvoid crear(tLista\
+    \ *l) {\n  l->base.sig = &l->base;\n  l->base.ant = &l->base;\n}\n\nvoid insertarDetras(tNodo *p,\
+    \ int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato = x;\n    n->ant\
+    \ = p;\n    n->sig = p->sig;\n    n->ant->sig = n;\n    n->sig->ant = n;\n  }\n}\n\nvoid quitar(tNodo\
+    \ *p) {\n  p->ant->sig = p->sig;\n  p->sig->ant = p->ant;\n  free(p);\n}\n\nvoid ver(const tLista\
+    \ *l) {\n  tNodo *p;\n  for (p = l->base.sig; p != &l->base; p = p->sig) {\n    printf(\"%d \", p->dato);\n\
+    \  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tLista *l) {\n  while (l->base.sig != &l->base) {\n\
+    \    quitar(l->base.sig);\n  }\n}\n\nvoid insertarDelante(tNodo *p, int x) {\n  insertarDetras(p->ant,\
+    \ x);\n}\n\nint main(void) {\n  tLista l;\n  int x;\n  crear(&l);\n  while (scanf(\"%d\", &x) == 1)\
+    \ {\n    insertarDelante(l.base.sig, x);\n  }\n  insertarDelante(&l.base, 0);\n  ver(&l);\n  vaciar(&l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode base;\n} tList;\n\nvoid create(tList\
+    \ *l) {\n  l->base.next = &l->base;\n  l->base.prev = &l->base;\n}\n\nvoid insertAfter(tNode *p, int\
+    \ x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item = x;\n    n->prev = p;\n\
+    \    n->next = p->next;\n    n->prev->next = n;\n    n->next->prev = n;\n  }\n}\n\nvoid removeNode(tNode\
+    \ *p) {\n  p->prev->next = p->next;\n  p->next->prev = p->prev;\n  free(p);\n}\n\nvoid show(const\
+    \ tList *l) {\n  tNode *p;\n  for (p = l->base.next; p != &l->base; p = p->next) {\n    printf(\"\
+    %d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid clear(tList *l) {\n  while (l->base.next !=\
+    \ &l->base) {\n    removeNode(l->base.next);\n  }\n}\n\nvoid insertBefore(tNode *p, int x) {\n  insertAfter(p->prev,\
+    \ x);\n}\n\nint main(void) {\n  tList l;\n  int x;\n  create(&l);\n  while (scanf(\"%d\", &x) == 1)\
+    \ {\n    insertBefore(l.base.next, x);\n  }\n  insertBefore(&l.base, 0);\n  show(&l);\n  clear(&l);\n\
+    \  return 0;\n}\n"
+casos:
+- 1 2 3
+- ''
+- '7'
+pistas:
+- es: ¿Qué es estar delante de `p`, visto desde el anterior?
+  en: What does being before `p` mean, seen from the previous one?
+explicacion:
+  es: Delante de `p` es lo mismo que detrás de `p->ant`, que con nodo base existe siempre. También vale
+    poner las cuatro flechas.
+  en: Before `p` is the same as after `p->prev`, which with a base node always exists. Setting the four
+    arrows works too.

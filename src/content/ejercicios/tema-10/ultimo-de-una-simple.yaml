@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- borrar-dado-el-nodo
+- que-lista-elegir
+enunciado:
+  es: Una lista simple guarda el primero y el último. ¿Qué operación sigue siendo $O(n)$?
+  en: A singly linked list stores the first and the last. Which operation is still $O(n)$?
+opciones:
+- texto:
+    es: Añadir al final
+    en: Adding at the end
+  porque:
+    es: Se enlaza detrás del último.
+    en: It is linked after the last one.
+- texto:
+    es: Quitar el último
+    en: Removing the last one
+  correcta: true
+  porque:
+    es: Hay que encontrar el penúltimo, que será el nuevo último.
+    en: The one before the last has to be found, as it will be the new last one.
+- texto:
+    es: Añadir al principio
+    en: Adding at the start
+  porque:
+    es: No depende del tamaño.
+    en: It does not depend on the size.
+- texto:
+    es: Quitar el primero
+    en: Removing the first one
+  porque:
+    es: Basta con avanzar `primero`.
+    en: Moving `first` forward is enough.
+pistas:
+- es: ¿Qué nodo, además del que se toca, hay que conocer?
+  en: Which node, besides the one touched, do you need to know?
+explicacion:
+  es: Con una lista doble, el penúltimo es `ultimo->ant` y también cuesta $O(1)$.
+  en: With a doubly linked list, the one before the last is `last->prev` and it costs $O(1)$ too.

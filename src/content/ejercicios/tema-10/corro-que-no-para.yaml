@@ -1,0 +1,60 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- lista-circular
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que cuente los nodos de la lista circular.
+  en: This program has a mistake. Find it and fix it so that it counts the nodes of the circular list.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nvoid vaciar(tNodo\
+    \ *ultimo) {\n  tNodo *p;\n  if (ultimo != NULL) {\n    p = ultimo->sig;\n    ultimo->sig = NULL;\n\
+    \    while (p != NULL) {\n      ultimo = p;\n      p = p->sig;\n      free(ultimo);\n    }\n  }\n\
+    }\n\nint contar(const tNodo *ultimo) {\n  const tNodo *p = ultimo;\n  int n = 0;\n  if (ultimo !=\
+    \ NULL) {\n    do {\n      n++;\n      p = p->sig;\n    } while (p != NULL);\n  }\n  return n;\n}\n\
+    \nint main(void) {\n  tNodo *u = NULL;\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    u = poner(u,\
+    \ x);\n  }\n  printf(\"%d\\n\", contar(u));\n  vaciar(u);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nvoid clear(tNode *last) {\n\
+    \  tNode *p;\n  if (last != NULL) {\n    p = last->next;\n    last->next = NULL;\n    while (p !=\
+    \ NULL) {\n      last = p;\n      p = p->next;\n      free(last);\n    }\n  }\n}\n\nint countNodes(const\
+    \ tNode *last) {\n  const tNode *p = last;\n  int n = 0;\n  if (last != NULL) {\n    do {\n      n++;\n\
+    \      p = p->next;\n    } while (p != NULL);\n  }\n  return n;\n}\n\nint main(void) {\n  tNode *u\
+    \ = NULL;\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    u = put(u, x);\n  }\n  printf(\"%d\\\
+    n\", countNodes(u));\n  clear(u);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nvoid vaciar(tNodo\
+    \ *ultimo) {\n  tNodo *p;\n  if (ultimo != NULL) {\n    p = ultimo->sig;\n    ultimo->sig = NULL;\n\
+    \    while (p != NULL) {\n      ultimo = p;\n      p = p->sig;\n      free(ultimo);\n    }\n  }\n\
+    }\n\nint contar(const tNodo *ultimo) {\n  const tNodo *p = ultimo;\n  int n = 0;\n  if (ultimo !=\
+    \ NULL) {\n    do {\n      n++;\n      p = p->sig;\n    } while (p != ultimo);\n  }\n  return n;\n\
+    }\n\nint main(void) {\n  tNodo *u = NULL;\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    u = poner(u,\
+    \ x);\n  }\n  printf(\"%d\\n\", contar(u));\n  vaciar(u);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nvoid clear(tNode *last) {\n\
+    \  tNode *p;\n  if (last != NULL) {\n    p = last->next;\n    last->next = NULL;\n    while (p !=\
+    \ NULL) {\n      last = p;\n      p = p->next;\n      free(last);\n    }\n  }\n}\n\nint countNodes(const\
+    \ tNode *last) {\n  const tNode *p = last;\n  int n = 0;\n  if (last != NULL) {\n    do {\n      n++;\n\
+    \      p = p->next;\n    } while (p != last);\n  }\n  return n;\n}\n\nint main(void) {\n  tNode *u\
+    \ = NULL;\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    u = put(u, x);\n  }\n  printf(\"%d\\\
+    n\", countNodes(u));\n  clear(u);\n  return 0;\n}\n"
+casos:
+- 2 2 5 1
+- '8'
+- ''
+pistas:
+- es: ¿Hay algún nodo con `NULL` en esta lista?
+  en: Is there any node with `NULL` in this list?
+explicacion:
+  es: 'En una lista circular nunca se llega a `NULL`: hay que parar al volver al punto de partida.'
+  en: 'In a circular list `NULL` is never reached: you have to stop on getting back to the starting point.'

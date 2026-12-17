@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ida-y-vuelta
+enunciado:
+  es: Mientras se inserta un nodo en una lista doble, ¿se cumple siempre que ir y volver deja en el mismo
+    nodo?
+  en: While a node is being inserted into a doubly linked list, does it always hold that going and coming
+    back leaves you at the same node?
+opciones:
+- texto:
+    es: 'No: deja de cumplirse un momento y se arregla al acabar'
+    en: 'No: it stops holding for a moment and is fixed by the end'
+  correcta: true
+  porque:
+    es: Las cuatro flechas no cambian a la vez.
+    en: The four arrows do not change at the same time.
+- texto:
+    es: Sí, si se inserta al final
+    en: Yes, if it is inserted at the end
+  porque:
+    es: También ahí cambian varias flechas.
+    en: Several arrows change there too.
+- texto:
+    es: No, y al acabar tampoco
+    en: No, and not by the end either
+  porque:
+    es: Al acabar tiene que cumplirse.
+    en: By the end it has to hold.
+- texto:
+    es: 'Sí: si no, la lista se rompería'
+    en: 'Yes: otherwise the list would break'
+  porque:
+    es: Solo importa que se cumpla entre operaciones.
+    en: It only matters that it holds between operations.
+pistas:
+- es: ¿Qué pasa entre la tercera asignación y la cuarta?
+  en: What happens between the third assignment and the fourth?
+explicacion:
+  es: 'Es la invariante de la representación: vale antes y después de cada operación.'
+  en: 'It is the invariant of the representation: it holds before and after each operation.'

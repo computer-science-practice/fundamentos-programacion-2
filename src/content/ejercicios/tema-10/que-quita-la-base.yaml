@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- nodo-base
+enunciado:
+  es: ¿Qué se gana con un nodo base?
+  en: What is gained with a base node?
+opciones:
+- texto:
+    es: Que no hace falta liberar los nodos
+    en: That the nodes need not be freed
+  porque:
+    es: Hay que liberarlos igual.
+    en: They have to be freed just the same.
+- texto:
+    es: Que todos los nodos tienen dos vecinos
+    en: That every node has two neighbours
+  correcta: true
+  porque:
+    es: Desaparecen los `if` del principio y del final.
+    en: The `if`s for the start and the end disappear.
+- texto:
+    es: Que se gasta menos memoria
+    en: That less memory is used
+  porque:
+    es: 'Al revés: hay un nodo más.'
+    en: 'The other way round: there is one more node.'
+- texto:
+    es: Que buscar es más rápido
+    en: That searching is faster
+  porque:
+    es: Hay que recorrer igual.
+    en: It has to be gone through just the same.
+pistas:
+- es: Compara las funciones de quitar con y sin base.
+  en: Compare the removing functions with and without a base.
+explicacion:
+  es: Insertar y quitar quedan sin casos especiales, también con la lista vacía.
+  en: Inserting and removing are left without special cases, also with the empty list.

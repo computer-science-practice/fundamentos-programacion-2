@@ -1,0 +1,67 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- lista-doble
+enunciado:
+  es: Escribe la función `simetrica`, que devuelve 1 si la lista se lee igual en los dos sentidos y 0
+    si no. La lista vacía lo es.
+  en: Write the function `symmetric`, which returns 1 if the list reads the same both ways and 0 if not.
+    The empty list does.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = NULL;\n    n->ant = l->ultimo;\n    if (l->ultimo == NULL) {\n      l->primero\
+    \ = n;\n    } else {\n      l->ultimo->sig = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid vaciar(tLista\
+    \ *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n    l->primero = p->sig;\n\
+    \    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nint simetrica(const tLista *l) {\n  /* escribe aquí\
+    \ */\n}\n\nint main(void) {\n  tLista l = {NULL, NULL};\n  int x;\n  while (scanf(\"%d\", &x) == 1)\
+    \ {\n    poner(&l, x);\n  }\n  printf(\"%d\\n\", simetrica(&l));\n  vaciar(&l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = NULL;\n    n->prev = l->last;\n    if (l->last == NULL) {\n      l->first =\
+    \ n;\n    } else {\n      l->last->next = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid clear(tList\
+    \ *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first = p->next;\n \
+    \   free(p);\n  }\n  l->last = NULL;\n}\n\nint symmetric(const tList *l) {\n  /* write here */\n}\n\
+    \nint main(void) {\n  tList l = {NULL, NULL};\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    put(&l,\
+    \ x);\n  }\n  printf(\"%d\\n\", symmetric(&l));\n  clear(&l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = NULL;\n    n->ant = l->ultimo;\n    if (l->ultimo == NULL) {\n      l->primero\
+    \ = n;\n    } else {\n      l->ultimo->sig = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid vaciar(tLista\
+    \ *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n    l->primero = p->sig;\n\
+    \    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nint simetrica(const tLista *l) {\n  tNodo *p = l->primero;\n\
+    \  tNodo *q = l->ultimo;\n  while (p != q && p->ant != q) {\n    if (p->dato != q->dato) {\n     \
+    \ return 0;\n    }\n    p = p->sig;\n    q = q->ant;\n  }\n  return 1;\n}\n\nint main(void) {\n  tLista\
+    \ l = {NULL, NULL};\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    poner(&l, x);\n  }\n  printf(\"\
+    %d\\n\", simetrica(&l));\n  vaciar(&l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = NULL;\n    n->prev = l->last;\n    if (l->last == NULL) {\n      l->first =\
+    \ n;\n    } else {\n      l->last->next = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid clear(tList\
+    \ *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first = p->next;\n \
+    \   free(p);\n  }\n  l->last = NULL;\n}\n\nint symmetric(const tList *l) {\n  tNode *p = l->first;\n\
+    \  tNode *q = l->last;\n  while (p != q && p->prev != q) {\n    if (p->item != q->item) {\n      return\
+    \ 0;\n    }\n    p = p->next;\n    q = q->prev;\n  }\n  return 1;\n}\n\nint main(void) {\n  tList\
+    \ l = {NULL, NULL};\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    put(&l, x);\n  }\n  printf(\"\
+    %d\\n\", symmetric(&l));\n  clear(&l);\n  return 0;\n}\n"
+casos:
+- 1 4 4 1
+- 1 4 1
+- 1 2
+- ''
+- '5'
+- 1 2 3 1
+pistas:
+- es: Un puntero por cada lado, que se van acercando.
+  en: One pointer from each side, getting closer.
+explicacion:
+  es: Se comparan las parejas hasta que los punteros se juntan o se cruzan. Con una lista simple no se
+    podría volver atrás.
+  en: The pairs are compared until the pointers meet or cross. With a singly linked list you could not
+    go back.

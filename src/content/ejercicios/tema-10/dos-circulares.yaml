@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lista-circular
+enunciado:
+  es: Dos listas circulares simples tienen un puntero a su último nodo, `a` y `b`. ¿Cuánto cuesta unirlas
+    en una sola?
+  en: Two singly linked circular lists have a pointer to their last node, `a` and `b`. How much does it
+    cost to join them into one?
+opciones:
+- texto:
+    es: 'No se puede: una lista circular no tiene final'
+    en: 'It cannot be done: a circular list has no end'
+  porque:
+    es: Se puede cortar y enlazar por cualquier sitio.
+    en: It can be cut and linked anywhere.
+- texto:
+    es: '$O(1)$: se cambian los siguientes de `a` y `b`'
+    en: '$O(1)$: the nexts of `a` and `b` are swapped'
+  correcta: true
+  porque:
+    es: '`a` pasa a apuntar al primero de `b`, y `b`, al de `a`.'
+    en: '`a` now points to the first of `b`, and `b`, to that of `a`.'
+- texto:
+    es: '$O(n)$: hay que buscar el final de una'
+    en: '$O(n)$: you have to look for the end of one'
+  porque:
+    es: Los finales ya se tienen.
+    en: You already have the ends.
+- texto:
+    es: '$O(n^2)$: hay que insertar cada nodo'
+    en: '$O(n^2)$: each node has to be inserted'
+  porque:
+    es: Los nodos no se mueven.
+    en: The nodes do not move.
+pistas:
+- es: ¿Quién es `a->sig`?
+  en: Who is `a->next`?
+explicacion:
+  es: 'Por eso se guarda el último: desde él se llega también al primero.'
+  en: 'That is why the last one is stored: from it you can also reach the first one.'

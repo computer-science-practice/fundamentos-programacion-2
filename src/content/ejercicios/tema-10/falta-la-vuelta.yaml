@@ -1,0 +1,69 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- ida-y-vuelta
+- insertar-en-una-lista-doble
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que se pueda recorrer en los dos sentidos.
+  en: This program has a mistake. Find it and fix it so that it can be traversed both ways.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = NULL;\n    n->ant = NULL;\n    if (l->ultimo == NULL) {\n      l->primero = n;\n\
+    \    } else {\n      l->ultimo->sig = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid ver(const tLista\
+    \ *l) {\n  tNodo *p;\n  for (p = l->primero; p != NULL; p = p->sig) {\n    printf(\"%d \", p->dato);\n\
+    \  }\n  printf(\"fin\\n\");\n}\n\nvoid verAtras(const tLista *l) {\n  tNodo *p;\n  for (p = l->ultimo;\
+    \ p != NULL; p = p->ant) {\n    printf(\"%d \", p->dato);\n  }\n  printf(\"fin\\n\");\n}\n\nvoid vaciar(tLista\
+    \ *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n    l->primero = p->sig;\n\
+    \    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nint main(void) {\n  tLista l = {NULL, NULL};\n  int\
+    \ x;\n  while (scanf(\"%d\", &x) == 1) {\n    poner(&l, x);\n  }\n  ver(&l);\n  verAtras(&l);\n  vaciar(&l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = NULL;\n    n->prev = NULL;\n    if (l->last == NULL) {\n      l->first = n;\n\
+    \    } else {\n      l->last->next = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid show(const tList\
+    \ *l) {\n  tNode *p;\n  for (p = l->first; p != NULL; p = p->next) {\n    printf(\"%d \", p->item);\n\
+    \  }\n  printf(\"end\\n\");\n}\n\nvoid showBack(const tList *l) {\n  tNode *p;\n  for (p = l->last;\
+    \ p != NULL; p = p->prev) {\n    printf(\"%d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tList *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first =\
+    \ p->next;\n    free(p);\n  }\n  l->last = NULL;\n}\n\nint main(void) {\n  tList l = {NULL, NULL};\n\
+    \  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    put(&l, x);\n  }\n  show(&l);\n  showBack(&l);\n\
+    \  clear(&l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    \  struct nodo *ant;\n} tNodo;\n\ntypedef struct {\n  tNodo *primero;\n  tNodo *ultimo;\n} tLista;\n\
+    \nvoid poner(tLista *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL) {\n    n->dato\
+    \ = x;\n    n->sig = NULL;\n    n->ant = l->ultimo;\n    if (l->ultimo == NULL) {\n      l->primero\
+    \ = n;\n    } else {\n      l->ultimo->sig = n;\n    }\n    l->ultimo = n;\n  }\n}\n\nvoid ver(const\
+    \ tLista *l) {\n  tNodo *p;\n  for (p = l->primero; p != NULL; p = p->sig) {\n    printf(\"%d \",\
+    \ p->dato);\n  }\n  printf(\"fin\\n\");\n}\n\nvoid verAtras(const tLista *l) {\n  tNodo *p;\n  for\
+    \ (p = l->ultimo; p != NULL; p = p->ant) {\n    printf(\"%d \", p->dato);\n  }\n  printf(\"fin\\n\"\
+    );\n}\n\nvoid vaciar(tLista *l) {\n  tNodo *p;\n  while (l->primero != NULL) {\n    p = l->primero;\n\
+    \    l->primero = p->sig;\n    free(p);\n  }\n  l->ultimo = NULL;\n}\n\nint main(void) {\n  tLista\
+    \ l = {NULL, NULL};\n  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    poner(&l, x);\n  }\n  ver(&l);\n\
+    \  verAtras(&l);\n  vaciar(&l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    \  struct node *prev;\n} tNode;\n\ntypedef struct {\n  tNode *first;\n  tNode *last;\n} tList;\n\n\
+    void put(tList *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n    n->item\
+    \ = x;\n    n->next = NULL;\n    n->prev = l->last;\n    if (l->last == NULL) {\n      l->first =\
+    \ n;\n    } else {\n      l->last->next = n;\n    }\n    l->last = n;\n  }\n}\n\nvoid show(const tList\
+    \ *l) {\n  tNode *p;\n  for (p = l->first; p != NULL; p = p->next) {\n    printf(\"%d \", p->item);\n\
+    \  }\n  printf(\"end\\n\");\n}\n\nvoid showBack(const tList *l) {\n  tNode *p;\n  for (p = l->last;\
+    \ p != NULL; p = p->prev) {\n    printf(\"%d \", p->item);\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tList *l) {\n  tNode *p;\n  while (l->first != NULL) {\n    p = l->first;\n    l->first =\
+    \ p->next;\n    free(p);\n  }\n  l->last = NULL;\n}\n\nint main(void) {\n  tList l = {NULL, NULL};\n\
+    \  int x;\n  while (scanf(\"%d\", &x) == 1) {\n    put(&l, x);\n  }\n  show(&l);\n  showBack(&l);\n\
+    \  clear(&l);\n  return 0;\n}\n"
+casos:
+- 5 2 8
+- ''
+- '1'
+pistas:
+- es: Hacia delante va bien. ¿Y hacia atrás?
+  en: Going forward is fine. And going back?
+explicacion:
+  es: El nuevo no apuntaba al que tiene delante.
+  en: The new one did not point to the one before it.

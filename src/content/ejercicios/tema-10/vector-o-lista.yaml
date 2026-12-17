@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-lista-elegir
+enunciado:
+  es: Se guardan 10 000 mediciones en el orden en que llegan, siempre al final, y se pregunta mucho "¿cuál
+    fue la número 4832?". ¿Qué conviene?
+  en: 10,000 measurements are stored in the order they arrive, always at the end, and "which was number
+    4832?" is often asked. What is suitable?
+opciones:
+- texto:
+    es: Una lista doble
+    en: A doubly linked list
+  porque:
+    es: Para llegar a la 4832 hay que pasar por miles de nodos.
+    en: To get to 4832 you have to go through thousands of nodes.
+- texto:
+    es: Una lista circular
+    en: A circular list
+  porque:
+    es: Dar la vuelta no ayuda a llegar antes.
+    en: Going round does not help to get there sooner.
+- texto:
+    es: Una lista simple
+    en: A singly linked list
+  porque:
+    es: También hay que recorrerla.
+    en: It also has to be gone through.
+- texto:
+    es: Un vector
+    en: An array
+  correcta: true
+  porque:
+    es: Se llega a una posición en un paso.
+    en: A position is reached in one step.
+pistas:
+- es: '¿Cómo se pide cada dato: por su sitio o por su vecino?'
+  en: 'How is each item asked for: by its position or by its neighbour?'
+explicacion:
+  es: Las listas ganan al insertar y borrar en medio; el vector, al llegar por posición.
+  en: Lists win when inserting and deleting in the middle; the array, when reaching a position.

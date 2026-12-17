@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- borrar-dado-el-nodo
+enunciado:
+  es: Ya se tiene un puntero al nodo que hay que borrar. ¿Cuánto cuesta quitarlo de una lista simple y
+    de una doble?
+  en: You already have a pointer to the node to delete. How much does it cost to remove it from a singly
+    and from a doubly linked list?
+opciones:
+- texto:
+    es: $O(1)$ en la simple y $O(n)$ en la doble
+    en: $O(1)$ in the single and $O(n)$ in the double
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: $O(n)$ en la simple y $O(1)$ en la doble
+    en: $O(n)$ in the single and $O(1)$ in the double
+  correcta: true
+  porque:
+    es: En la simple hay que buscar el anterior desde el principio.
+    en: In the single one you have to look for the previous one from the start.
+- texto:
+    es: $O(n)$ en las dos
+    en: $O(n)$ in both
+  porque:
+    es: En la doble, el anterior está en el nodo.
+    en: In the double one, the previous one is in the node.
+- texto:
+    es: $O(1)$ en las dos
+    en: $O(1)$ in both
+  porque:
+    es: En la simple, el nodo no sabe quién va delante.
+    en: In the single one, the node does not know who comes before it.
+pistas:
+- es: ¿Qué nodos hay que cambiar?
+  en: Which nodes have to be changed?
+explicacion:
+  es: Hay que cambiar el `sig` del anterior.
+  en: The `next` of the previous one has to be changed.

@@ -1,0 +1,33 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- lista-circular
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *poner(tNodo *ultimo, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n ==\
+    \ NULL) {\n    return ultimo;\n  }\n  n->dato = x;\n  if (ultimo == NULL) {\n    n->sig = n;\n  }\
+    \ else {\n    n->sig = ultimo->sig;\n    ultimo->sig = n;\n  }\n  return n;\n}\n\nvoid vaciar(tNodo\
+    \ *ultimo) {\n  tNodo *p;\n  if (ultimo != NULL) {\n    p = ultimo->sig;\n    ultimo->sig = NULL;\n\
+    \    while (p != NULL) {\n      ultimo = p;\n      p = p->sig;\n      free(ultimo);\n    }\n  }\n\
+    }\n\nint main(void) {\n  tNodo *u = NULL, *p;\n  int i;\n  for (i = 1; i <= 3; i++) {\n    u = poner(u,\
+    \ i);\n  }\n  p = u;\n  for (i = 0; i < 7; i++) {\n    p = p->sig;\n    printf(\"%d \", p->dato);\n\
+    \  }\n  printf(\"fin\\n\");\n  vaciar(u);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *put(tNode *last, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n == NULL)\
+    \ {\n    return last;\n  }\n  n->item = x;\n  if (last == NULL) {\n    n->next = n;\n  } else {\n\
+    \    n->next = last->next;\n    last->next = n;\n  }\n  return n;\n}\n\nvoid clear(tNode *last) {\n\
+    \  tNode *p;\n  if (last != NULL) {\n    p = last->next;\n    last->next = NULL;\n    while (p !=\
+    \ NULL) {\n      last = p;\n      p = p->next;\n      free(last);\n    }\n  }\n}\n\nint main(void)\
+    \ {\n  tNode *u = NULL, *p;\n  int i;\n  for (i = 1; i <= 3; i++) {\n    u = put(u, i);\n  }\n  p\
+    \ = u;\n  for (i = 0; i < 7; i++) {\n    p = p->next;\n    printf(\"%d \", p->item);\n  }\n  printf(\"\
+    end\\n\");\n  clear(u);\n  return 0;\n}\n"
+pistas:
+- es: '`p` empieza en el último. ¿Cuál es su siguiente?'
+  en: '`p` starts at the last one. Which one is its next?'
+explicacion:
+  es: 'Después del 3 va otra vez el 1: 7 pasos son dos vueltas y uno más.'
+  en: 'After 3 comes 1 again: 7 steps are two times round and one more.'

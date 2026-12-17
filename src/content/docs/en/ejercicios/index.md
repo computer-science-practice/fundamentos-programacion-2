@@ -29,3 +29,4 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 ## Building with abstract types
 
 9. [Abstract types and programs in several files](tema-9/) · [exam](tema-9/examen/)
+10. [Doubly linked lists](tema-10/) · [exam](tema-10/examen/)

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-circular
+- que-lista-elegir
+enunciado:
+  es: Un semáforo pasa por verde, ámbar y rojo, y vuelve a empezar. ¿Qué lista lo representa mejor?
+  en: A traffic light goes through green, amber and red, and starts again. Which list represents it best?
+opciones:
+- texto:
+    es: Una lista simple que acaba en `NULL`
+    en: A singly linked list ending in `NULL`
+  porque:
+    es: Habría que volver al principio a mano.
+    en: You would have to go back to the start by hand.
+- texto:
+    es: Una lista circular
+    en: A circular list
+  correcta: true
+  porque:
+    es: Después del último va el primero.
+    en: After the last one comes the first.
+- texto:
+    es: 'Dos listas: una por sentido'
+    en: 'Two lists: one for each way'
+  porque:
+    es: Solo se va hacia delante.
+    en: It only goes forward.
+- texto:
+    es: Una lista por cada color
+    en: One list for each colour
+  porque:
+    es: Cada color es un nodo.
+    en: Each colour is a node.
+pistas:
+- es: ¿Qué viene después del rojo?
+  en: What comes after red?
+explicacion:
+  es: Basta con un puntero que avance siempre.
+  en: A pointer that always moves forward is enough.
