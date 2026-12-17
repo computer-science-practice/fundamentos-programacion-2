@@ -1,0 +1,15 @@
+nombre: { es: "De recursividad final a bucle", en: "From tail recursion to a loop" }
+tipo: metodo
+definicion:
+  es: "Mientras no se llegue al caso base, los parámetros toman los valores que tendrían en la llamada siguiente. Al salir, se devuelve lo del caso base."
+  en: "While the base case is not reached, the parameters take the values they would have in the next call. On leaving, what the base case gives is returned."
+ejemplo:
+  es: "`return mcd(b, a % b);` pasa a `resto = a % b; a = b; b = resto;`"
+  en: "`return gcd(b, a % b);` becomes `rest = a % b; a = b; b = rest;`"
+relacionados:
+  - recursividad-final
+  - parametro-acumulador
+  - invariante-de-bucle
+errores:
+  - es: "Cambiar un parámetro antes de usar su valor viejo: con `a = b; b = a % b;`, `b` siempre acaba en 0."
+    en: "Changing a parameter before using its old value: with `a = b; b = a % b;`, `b` always ends up as 0."

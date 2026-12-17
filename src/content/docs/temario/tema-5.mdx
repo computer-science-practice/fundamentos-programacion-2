@@ -1,0 +1,188 @@
+---
+title: 'Tema 5. De la recursividad al bucle'
+description: Cómo convertir una función recursiva en un bucle según su clase. Recursividad final, parámetro acumulador, pila propia y cómo no calcular dos veces lo mismo.
+sidebar:
+  label: '5. De la recursividad al bucle'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Llamadas from '@computer-science-practice/toolkit/programming/components/Llamadas.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Bajas a un sótano muy hondo y en cada escalón dejas una miga de pan para saber volver. Si arriba no te espera nada por hacer, las migas sobran. Y si hay tareas pendientes en cada escalón, no puedes prescindir de ellas, pero puedes llevarlas apuntadas en una libreta.
+
+La recursividad deja una miga por llamada: la [[fundamentos-programacion/pila-de-llamadas|pila de llamadas]]. Con muchas llamadas, [[fundamentos-programacion/recursion-infinita|no caben]]. Por eso conviene saber pasar a un bucle, y cómo se hace depende de la clase que sea, como viste en el tema 4.
+
+## Si es final: casi copiar
+
+<Explica concepto="de-final-a-bucle">
+
+En una recursividad final no queda nada pendiente. La llamada nueva puede **ocupar el sitio** de la anterior: basta con cambiar los parámetros y volver a empezar. La receta tiene tres pasos:
+
+| Recursiva | Con bucle |
+|---|---|
+| `if (b == 0)`, el caso base | `while (b != 0)`, lo contrario |
+| `mcd(b, a % b)`, los nuevos argumentos | Dar esos valores a `a` y `b` |
+| `return a;`, lo que da el caso base | `return a;`, después del bucle |
+
+<Programa nombre="tema-5/mcd" />
+
+Con 84 y 30, las vueltas son las mismas que las llamadas del tema 4:
+
+| Vuelta | `a` | `b` | `a % b` |
+|---|---|---|---|
+| 1 | 84 | 30 | 24 |
+| 2 | 30 | 24 | 6 |
+| 3 | 24 | 6 | 0 |
+| Fin | 6 | 0 | |
+
+El peligro está en el **orden**. En una llamada, todos los argumentos se calculan con los valores viejos, a la vez. En un bucle se cambian de uno en uno. Con `a = b; b = a % b;`, al llegar a la segunda `a` ya es `b`, y el resto da siempre 0. Por eso está la variable `resto`.
+
+En pseudocódigo, los parámetros de una función no se pueden cambiar, así que primero se copian en `x` e `y`.
+
+</Explica>
+
+## Si no es final: un acumulador
+
+<Explica concepto="parametro-acumulador">
+
+El factorial no es final: al volver, hay que multiplicar. Pero ¿por qué esperar? Se puede multiplicar **a la ida** y llevar el resultado en un parámetro más, el **acumulador**:
+
+| Llamada | Ya multiplicado, `ac` |
+|---|---|
+| `conAcumulador(4, 1)` | 1 |
+| `conAcumulador(3, 4)` | 4 |
+| `conAcumulador(2, 12)` | 4 · 3 |
+| `conAcumulador(1, 24)` | 4 · 3 · 2 |
+| `conAcumulador(0, 24)` | 4 · 3 · 2 · 1 |
+
+Al llegar al caso base, el resultado ya está hecho y solo hay que devolverlo. Ahora **sí es final**, y se pasa a bucle con la receta de antes:
+
+<Programa nombre="tema-5/factorial" />
+
+El acumulador empieza en el valor del caso base: 1 para un producto, 0 para una suma.
+
+Entre una versión y otra hay algo que no cambia: `ac * n!` vale siempre lo mismo. Al principio es 1 · 4!, y al final, 24 · 0!. Ese es el [[invariante-de-bucle|invariante]] del bucle.
+
+¿Vale siempre? No. Al calcular a la ida, las cuentas se hacen en **otro orden**. Con sumas y productos de enteros da igual. Con restas, no: 10 − (5 − 2) es 7 y (10 − 5) − 2 es 3. Antes de usarlo, comprueba que cambiar el orden no cambia el resultado.
+
+</Explica>
+
+## Si lo pendiente importa: una pila
+
+<Explica concepto="pila-propia">
+
+Pasar un número a [[fundamentos-programacion/antes-y-despues|binario]] escribía las cifras a la vuelta, porque salen al revés. Aquí no se puede adelantar nada: la primera cifra que se escribe es la última que se calcula.
+
+Entonces hay que recordar. Las llamadas lo hacían por nosotros, y ahora se hace a mano con una [[fundamentos-programacion/pila|pila]]:
+
+<Programa nombre="tema-5/binario" />
+
+Tiene dos bucles, uno por cada mitad del viaje: la **ida** guarda y la **vuelta** saca. En medio, el caso base.
+
+Solo se guarda **lo que hace falta a la vuelta**, aquí una cifra. La pila de llamadas guarda mucho más en cada una.
+
+La pila propia sirve para **cualquier** recursividad, también la múltiple. Para las torres de Hanói, se apuntan tareas pendientes. Se saca una. Si es mover un solo disco, se hace. Si no, se cambia por las tres en las que se divide:
+
+<Programa nombre="tema-5/hanoi" />
+
+Las tres se apuntan **al revés**, porque de una pila sale primero lo último que entró.
+
+¿Ha merecido la pena? Compárala con la recursiva, que eran cuatro líneas. La pila propia se usa cuando puede haber tantas llamadas que la del ordenador se desborda. Si no, deja la recursiva.
+
+</Explica>
+
+## Si repite trabajo: guardarlo
+
+Con la recursividad múltiple suele haber un problema mayor que la memoria. Las formas de subir una escalera repiten los mismos casos muchas veces:
+
+| Escalones | Llamadas |
+|---|---|
+| 5 | 15 |
+| 10 | 177 |
+| 20 | 21 891 |
+| 30 | 2 692 537 |
+
+<Explica concepto="guardar-resultados">
+
+Solo hay 31 casos distintos, del 0 al 30. Se calculan millones de veces porque nadie los apunta. La solución es llevar una libreta: antes de calcular, se mira si ya está.
+
+<Programa nombre="tema-5/memoria" />
+
+<Llamadas nombre="tema-5/memoria" lenguaje="c" entrada="5" pie="formas(3) y formas(2) se calculan una vez. La segunda, se consultan." />
+
+Con 30 escalones, de 2 692 537 llamadas se pasa a **59**. La función es la misma, con un `if` y un vector.
+
+El 0 quiere decir "no lo sé todavía". Funciona porque ningún resultado es 0. Si pudiera serlo, habría que usar otra marca, como −1.
+
+Solo sirve si la función da **siempre lo mismo** para los mismos datos, y si los casos se repiten de verdad. En Hanói no ayudaría: cada movimiento hay que hacerlo.
+
+</Explica>
+
+<Explica concepto="de-pequeno-a-grande">
+
+Mira en qué orden se llena la libreta: primero el 2, después el 3, el 4… Siempre de pequeño a grande. Si se sabe el orden, **no hace falta la recursividad**: un bucle la llena directamente.
+
+Y si cada caso solo usa los dos anteriores, tampoco hace falta la libreta. Bastan dos variables:
+
+<Programa nombre="tema-5/subir" />
+
+Con 30 escalones son **29 vueltas**.
+
+</Explica>
+
+## El camino contrario
+
+<Explica concepto="de-bucle-a-recursiva">
+
+También se puede ir **del bucle a la recursividad**. Cada pieza tiene su pareja:
+
+| Bucle | Recursiva |
+|---|---|
+| Variables que cambian | Parámetros |
+| Valores iniciales | La primera llamada |
+| Condición para seguir | Lo contrario, el caso base |
+| Una vuelta | Una llamada |
+
+Así, este bucle y esta función hacen lo mismo:
+
+```c
+while (i < n) {
+  s = s + v[i];
+  i = i + 1;
+}
+```
+
+```c
+int sumar(const int v[], int n, int i, int s) {
+  if (i >= n) {
+    return s;
+  }
+  return sumar(v, n, i + 1, s + v[i]);
+}
+```
+
+En C casi nunca interesa. Ayuda a ver que las dos formas dicen lo mismo, y es lo normal en lenguajes que no tienen bucles, como [[logica/programacion-logica|Prolog]].
+
+</Explica>
+
+## Cuándo merece la pena
+
+| La función es | Qué hacer |
+|---|---|
+| Final | Bucle. Es igual de clara |
+| Lineal no final, y se puede adelantar el cálculo | Acumulador y bucle |
+| Lineal no final, y lo pendiente importa | Recursiva, o pila propia si los datos son muchos |
+| Múltiple, y repite casos | Guardar los resultados, o de pequeño a grande |
+| Múltiple, sin repetir | Recursiva |
+
+La última fila es importante. Si el problema se parte en trozos distintos y la profundidad es pequeña, la recursividad es la mejor solución, no algo que haya que arreglar.
+
+## Para practicar
+
+1. Convierte en bucle la función `simetrico` del tema 4. ¿Hace falta alguna variable auxiliar?
+2. Escribe con un acumulador una función que cuente las cifras de un número, y pásala a bucle.
+3. ¿Qué pasa en el programa de Hanói si las tres tareas se apuntan en el orden en que se hacen?
+4. Escribe con un bucle la lista al revés: una función que escriba los datos de una lista enlazada del último al primero. ¿Qué guarda la pila?
+5. `t(n) = t(n - 1) + t(n - 3)`, con `t(0) = t(1) = t(2) = 1`. Escríbela de pequeño a grande. ¿Cuántas variables necesitas?

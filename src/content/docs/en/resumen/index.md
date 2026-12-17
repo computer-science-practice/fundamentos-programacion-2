@@ -17,7 +17,7 @@ A condensed version of each topic, for revision.
 ## Recursion
 
 4. [Kinds of recursion](tema-4/)
-5. From recursion to loops
+5. [From recursion to loops](tema-5/)
 
 ## The cost of algorithms
 

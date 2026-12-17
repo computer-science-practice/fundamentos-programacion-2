@@ -1,0 +1,16 @@
+nombre: { es: "Parámetro acumulador", en: "Accumulator parameter" }
+tipo: metodo
+definicion:
+  es: "Parámetro que lleva el resultado calculado hasta ahora. Así no queda nada por hacer a la vuelta, y la función pasa a ser final."
+  en: "Parameter that carries the result calculated so far. That way nothing is left for the way back, and the function becomes tail recursive."
+ejemplo:
+  es: "`conAcumulador(n - 1, ac * n)`, en lugar de `n * factorial(n - 1)`."
+  en: "`withAccumulator(n - 1, acc * n)`, instead of `n * factorial(n - 1)`."
+relacionados:
+  - recursividad-final
+  - inmersion
+  - de-final-a-bucle
+  - { id: fundamentos-programacion/contador-y-acumulador, nombre: { es: "Contador y acumulador", en: "Counter and accumulator" } }
+errores:
+  - es: "Usarlo con operaciones en las que cambia el resultado según cómo se agrupan, como restar, sin comprobarlo."
+    en: "Using it with operations whose result depends on how they are grouped, such as subtraction, without checking."

@@ -1,0 +1,23 @@
+{ Pre: 0 ≤ n < 45 }
+{ Post: devuelve de cuántas formas se suben n escalones }
+function formas(n: integer): integer
+  var
+    i, nuevo, anterior, ultimo: integer;
+  end var
+  anterior := 1;
+  ultimo := 1;
+  for i := 2 to n do
+    nuevo := anterior + ultimo;
+    anterior := ultimo;
+    ultimo := nuevo;
+  end for
+  return ultimo;
+end function
+
+algorithm escalera
+  var
+    n: integer;
+  end var
+  n := readInteger();
+  writeInteger(formas(n));
+end algorithm

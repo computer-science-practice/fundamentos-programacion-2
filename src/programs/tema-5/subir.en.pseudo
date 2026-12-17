@@ -1,0 +1,23 @@
+{ Pre: 0 ≤ n < 45 }
+{ Post: returns in how many ways n steps are climbed }
+function ways(n: integer): integer
+  var
+    i, next, previous, last: integer;
+  end var
+  previous := 1;
+  last := 1;
+  for i := 2 to n do
+    next := previous + last;
+    previous := last;
+    last := next;
+  end for
+  return last;
+end function
+
+algorithm staircase
+  var
+    n: integer;
+  end var
+  n := readInteger();
+  writeInteger(ways(n));
+end algorithm

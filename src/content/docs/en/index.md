@@ -38,7 +38,7 @@ order.
 ### Recursion
 
 4. [Kinds of recursion](temario/tema-4/) · [summary](resumen/tema-4/)
-5. From recursion to loops
+5. [From recursion to loops](temario/tema-5/) · [summary](resumen/tema-5/)
 
 ### The cost of algorithms
 

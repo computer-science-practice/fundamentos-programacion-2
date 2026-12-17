@@ -1,0 +1,15 @@
+nombre: { es: "Pila propia", en: "Your own stack" }
+tipo: metodo
+definicion:
+  es: "Para quitar una recursividad que no es final, se guarda en una pila lo que las llamadas dejaban pendiente y se saca al revés de como entró."
+  en: "To remove a recursion that is not tail recursion, what the calls left pending is stored in a stack and taken out in reverse order."
+ejemplo:
+  es: "Pasar a binario: los restos se apilan y después se escriben del último al primero."
+  en: "Converting to binary: the remainders are pushed and then written from last to first."
+relacionados:
+  - de-final-a-bucle
+  - { id: fundamentos-programacion/pila-de-llamadas, nombre: { es: "Pila de llamadas", en: "Call stack" } }
+  - { id: fundamentos-programacion/pila, nombre: { es: "Pila", en: "Stack" } }
+errores:
+  - es: "Apilar las tareas en el orden en que se quieren hacer: salen al revés."
+    en: "Pushing the tasks in the order in which they should be done: they come out reversed."

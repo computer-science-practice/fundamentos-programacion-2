@@ -17,7 +17,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Recursividad
 
 4. [Clases de recursividad](tema-4/)
-5. De la recursividad al bucle
+5. [De la recursividad al bucle](tema-5/)
 
 ## El coste de los algoritmos
 

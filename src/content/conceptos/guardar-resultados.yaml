@@ -1,0 +1,15 @@
+nombre: { es: "Guardar los resultados", en: "Storing the results" }
+tipo: metodo
+definicion:
+  es: "Una función recursiva que repite casos los apunta la primera vez y después solo los consulta. Cada caso se calcula una vez."
+  en: "A recursive function that repeats cases writes them down the first time and then just looks them up. Each case is calculated once."
+ejemplo:
+  es: "`if (guardado[n] == 0) { guardado[n] = …; } return guardado[n];`"
+  en: "`if (stored[n] == 0) { stored[n] = …; } return stored[n];`"
+alias: { es: ["memoización"], en: ["memoization"] }
+relacionados:
+  - de-pequeno-a-grande
+  - { id: fundamentos-programacion/recursion-multiple, nombre: { es: "Varias llamadas recursivas", en: "Multiple recursive calls" } }
+errores:
+  - es: "Marcar \"no calculado\" con un valor que también puede ser un resultado."
+    en: "Marking \"not calculated\" with a value that can also be a result."

@@ -1,0 +1,12 @@
+nombre: { es: "De pequeño a grande", en: "From small to large" }
+tipo: metodo
+definicion:
+  es: "Calcular primero los casos más pequeños, con un bucle, y con ellos los siguientes. Es la versión sin recursividad de guardar los resultados."
+  en: "Calculating the smallest cases first, with a loop, and using them for the next ones. It is the version of storing the results without recursion."
+ejemplo:
+  es: "Para subir `n` escalones, se van calculando las formas de subir 2, 3, 4…"
+  en: "To climb `n` steps, the ways of climbing 2, 3, 4… are calculated in turn."
+alias: { es: ["tabulación"], en: ["tabulation"] }
+relacionados:
+  - guardar-resultados
+  - { id: fundamentos-programacion/recursion-o-bucle, nombre: { es: "Recursión o bucle", en: "Recursion or loop" } }

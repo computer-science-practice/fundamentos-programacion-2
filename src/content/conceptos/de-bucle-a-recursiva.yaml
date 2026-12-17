@@ -1,0 +1,8 @@
+nombre: { es: "De bucle a recursividad", en: "From a loop to recursion" }
+tipo: metodo
+definicion:
+  es: "Las variables que cambian en el bucle pasan a ser parámetros, la condición contraria es el caso base y una vuelta es una llamada."
+  en: "The variables that change in the loop become parameters, the opposite condition is the base case and one pass is one call."
+relacionados:
+  - de-final-a-bucle
+  - inmersion

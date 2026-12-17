@@ -1,0 +1,24 @@
+{ Pre: a ≥ 0, b ≥ 0 y no son 0 los dos }
+{ Post: devuelve el mayor número que divide a los dos }
+function mcd(a: integer, b: integer): integer
+  var
+    x, y, resto: integer;
+  end var
+  x := a;
+  y := b;
+  while y ≠ 0 do
+    resto := x mod y;
+    x := y;
+    y := resto;
+  end while
+  return x;
+end function
+
+algorithm divisor
+  var
+    a, b: integer;
+  end var
+  a := readInteger();
+  b := readInteger();
+  writeInteger(mcd(a, b));
+end algorithm
