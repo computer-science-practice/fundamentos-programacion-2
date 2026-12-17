@@ -1,0 +1,15 @@
+/* Estilos propios de Fundamentos de la Programación II. */
+
+/* Paleta: el rojo anaranjado de su logo (tono 12). Más claro en modo oscuro y más oscuro en modo claro,
+   para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(12, 45%, 15%);
+	--sl-color-accent: hsl(12, 80%, 55%);
+	--sl-color-accent-high: hsl(13, 95%, 80%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(14, 85%, 92%);
+	--sl-color-accent: hsl(12, 78%, 37%);
+	--sl-color-accent-high: hsl(12, 75%, 24%);
+}
