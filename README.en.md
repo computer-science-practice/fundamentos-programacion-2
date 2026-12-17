@@ -16,10 +16,10 @@ Website: https://computer-science-practice.github.io/fundamentos-programacion-2/
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, techniques, methods… |
 | Summary | A condensed version of each topic, for revision. |
+| Exercises | Interactive practice with hints and explanations, and one exam per topic. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
-time.
+Everything is in Spanish and English. Spanish is the reference version.
 
 ## Syllabus
 
