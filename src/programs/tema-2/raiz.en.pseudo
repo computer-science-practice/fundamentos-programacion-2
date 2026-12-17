@@ -1,0 +1,22 @@
+{ Pre: n ≥ 0 }
+{ Post: the result r satisfies r * r ≤ n < (r + 1) * (r + 1) }
+function integerRoot(n: integer): integer
+  var
+    r: integer;
+  end var
+  assert(n ≥ 0);
+  r := 0;
+  while (r + 1) * (r + 1) ≤ n do
+    r := r + 1;
+  end while
+  assert(r * r ≤ n and n < (r + 1) * (r + 1));
+  return r;
+end function
+
+algorithm root
+  var
+    x: integer;
+  end var
+  x := readInteger();
+  writeInteger(integerRoot(x));
+end algorithm

@@ -1,0 +1,13 @@
+nombre: { es: "Aserción", en: "Assertion" }
+tipo: definicion
+definicion:
+  es: "Afirmación sobre lo que valen las variables en un punto del programa. Ahí se cumple o no se cumple."
+  en: "Statement about what the variables are worth at one point of the program. There, it either holds or does not."
+ejemplo:
+  es: "Después de `if (a > b) { m = a; } else { m = b; }` se cumple que `m >= a` y `m >= b`."
+  en: "After `if (a > b) { m = a; } else { m = b; }` it holds that `m >= a` and `m >= b`."
+alias: { es: ["afirmación"], en: ["claim"] }
+relacionados: [estado-de-un-programa, assert]
+errores:
+  - es: "Olvidar que vale para un punto concreto: una línea más abajo puede haber dejado de cumplirse."
+    en: "Forgetting that it is about one specific point: one line further down it may no longer hold."

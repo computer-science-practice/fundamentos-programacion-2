@@ -1,0 +1,15 @@
+nombre: { es: "Valor al entrar", en: "Value on entry" }
+tipo: definicion
+definicion:
+  es: "Lo que valía un parámetro antes de que la función lo cambiara. En las condiciones se le da un nombre, para poder comparar el después con el antes."
+  en: "What a parameter was worth before the function changed it. Conditions give it a name, so that after can be compared with before."
+ejemplo:
+  es: "`Pre: *x = X, *y = Y` y `Post: *x = Y, *y = X`, para un intercambio."
+  en: "`Pre: *x = X, *y = Y` and `Post: *x = Y, *y = X`, for a swap."
+alias: { es: ["valor inicial"], en: ["initial value", "old value"] }
+relacionados:
+  - postcondicion
+  - { id: fundamentos-programacion/parametros-de-salida, nombre: { es: "Parámetros de entrada y de salida", en: "Input and output parameters" } }
+errores:
+  - es: "Escribir `*x = *x + 1` como postcondición: ningún número es igual a sí mismo más 1. Es `*x = X + 1`."
+    en: "Writing `*x = *x + 1` as a postcondition: no number equals itself plus 1. It is `*x = X + 1`."

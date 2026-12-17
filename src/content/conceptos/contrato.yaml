@@ -1,0 +1,10 @@
+nombre: { es: "Contrato de una función", en: "Contract of a function" }
+tipo: definicion
+definicion:
+  es: "El acuerdo que forman la precondición y la postcondición: si quien llama cumple la primera, la función garantiza la segunda. Si no la cumple, la función no promete nada."
+  en: "The agreement made up of the precondition and the postcondition: if the caller meets the first, the function guarantees the second. If not, the function promises nothing."
+ejemplo:
+  es: "Se llama a `media(v, 0)` y la precondición es `n > 0`: el fallo está en la llamada."
+  en: "`average(v, 0)` is called and the precondition is `n > 0`: the fault is in the call."
+alias: { es: ["diseño por contrato"], en: ["design by contract"] }
+relacionados: [precondicion, postcondicion, comprobar-o-exigir]

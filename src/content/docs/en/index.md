@@ -32,7 +32,7 @@ order.
 ### Design before programming
 
 1. [Pointers, memory and lists](temario/tema-1/) · [summary](resumen/tema-1/)
-2. Preconditions and postconditions
+2. [Preconditions and postconditions](temario/tema-2/) · [summary](resumen/tema-2/)
 3. Top-down design
 
 ### Recursion

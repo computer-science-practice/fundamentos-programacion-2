@@ -1,0 +1,16 @@
+nombre: { es: "Precondición", en: "Precondition" }
+tipo: definicion
+definicion:
+  es: "Lo que se tiene que cumplir justo antes de llamar a una función. Asegurarlo es tarea de quien la llama."
+  en: "What must hold just before calling a function. Making sure of it is the caller's job."
+ejemplo:
+  es: "Para la media de `n` datos: `Pre: n > 0`."
+  en: "For the average of `n` items: `Pre: n > 0`."
+alias: { es: ["Pre", "requisito"], en: ["Pre", "requirement"] }
+relacionados:
+  - postcondicion
+  - contrato
+  - { id: fundamentos-programacion/especificacion, nombre: { es: "Especificación de un problema", en: "Specification of a problem" } }
+errores:
+  - es: "Escribir lo que hace la función. Eso va en la postcondición."
+    en: "Writing what the function does. That goes in the postcondition."

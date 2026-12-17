@@ -1,0 +1,15 @@
+nombre: { es: "Condición más fuerte o más débil", en: "Stronger or weaker condition" }
+tipo: definicion
+definicion:
+  es: "Una condición es más fuerte que otra si siempre que se cumple la primera se cumple la segunda, y al revés no. La fuerte exige más; la débil deja pasar más casos."
+  en: "A condition is stronger than another if whenever the first holds so does the second, but not the other way round. The strong one demands more; the weak one lets more cases through."
+ejemplo:
+  es: "`n > 10` es más fuerte que `n > 0`."
+  en: "`n > 10` is stronger than `n > 0`."
+relacionados:
+  - precondicion
+  - postcondicion
+  - { id: logica/implicacion, nombre: { es: "Implicación", en: "Implication" } }
+errores:
+  - es: "Exigir en la precondición más de lo que hace falta: deja fuera datos con los que la función iría bien."
+    en: "Demanding more than needed in the precondition: it leaves out data the function would handle well."

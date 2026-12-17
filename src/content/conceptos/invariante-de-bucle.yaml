@@ -1,0 +1,15 @@
+nombre: { es: "Invariante de un bucle", en: "Loop invariant" }
+tipo: definicion
+definicion:
+  es: "Afirmación que se cumple antes de la primera vuelta y al acabar cada una. Al salir del bucle sigue siendo cierta y, junto con la condición de salida, da el resultado."
+  en: "Statement that holds before the first pass and at the end of each one. On leaving the loop it is still true and, together with the exit condition, gives the result."
+ejemplo:
+  es: "Al buscar el mayor, en la vuelta `i`: `m` es el mayor de las casillas que van de la 0 a la `i - 1`."
+  en: "When looking for the largest, on pass `i`: `m` is the largest of boxes 0 to `i - 1`."
+relacionados:
+  - asercion
+  - postcondicion
+  - { id: fundamentos-programacion/buscar-el-mayor, nombre: { es: "Buscar el mayor", en: "Finding the maximum" } }
+errores:
+  - es: "Elegir algo cierto que no ayuda, como `i >= 0`: al salir del bucle no dice nada del resultado."
+    en: "Choosing something true that does not help, such as `i >= 0`: on leaving the loop it says nothing about the result."

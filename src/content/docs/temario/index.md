@@ -11,7 +11,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 ## Diseñar antes de programar
 
 1. [Punteros, memoria y listas](tema-1/)
-2. Precondiciones y postcondiciones
+2. [Precondiciones y postcondiciones](tema-2/)
 3. Diseño descendente
 
 ## Recursividad

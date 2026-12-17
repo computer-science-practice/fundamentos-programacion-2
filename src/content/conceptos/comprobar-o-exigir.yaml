@@ -1,0 +1,16 @@
+nombre: { es: "Exigir o comprobar", en: "Demanding or checking" }
+tipo: regla
+definicion:
+  es: "Un caso que no se puede resolver se trata en un solo sitio: o lo prohíbe la precondición, y lo evita quien llama, o lo comprueba la función y avisa con su resultado."
+  en: "A case that cannot be solved is handled in a single place: either the precondition forbids it, and the caller avoids it, or the function checks it and reports it with its result."
+ejemplo:
+  es: "`double media(…)` con `Pre: n > 0`, o `bool media(…, double *m)`, que devuelve `false` si no hay datos."
+  en: "`double average(…)` with `Pre: n > 0`, or `bool average(…, double *m)`, which returns `false` if there are no items."
+relacionados:
+  - contrato
+  - precondicion
+  - { id: fundamentos-programacion/validar-datos, nombre: { es: "Validar los datos", en: "Validating data" } }
+  - { id: fundamentos-programacion/vacia-o-llena, nombre: { es: "Vacía o llena", en: "Empty or full" } }
+errores:
+  - es: "No decir quién lo hace: acaban comprobándolo los dos, o ninguno."
+    en: "Not saying who does it: both end up checking it, or neither."

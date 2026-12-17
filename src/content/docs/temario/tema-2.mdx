@@ -1,0 +1,281 @@
+---
+title: 'Tema 2. Precondiciones y postcondiciones'
+description: Decir con exactitud qué necesita y qué promete una función. Precondición, postcondición, contrato, cómo comprobarlos con assert e invariantes de bucle.
+sidebar:
+  label: '2. Precondiciones y postcondiciones'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '@computer-science-practice/toolkit/programming/components/Paralelo.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Una lavadora trae una etiqueta: "Máximo, 7 kilos". Si la respetas, la ropa sale limpia. Si metes 12 y no lava bien, no es culpa de la lavadora. Y para usarla no hace falta saber cómo gira el tambor: basta con la etiqueta.
+
+Las funciones necesitan la misma etiqueta. En Fundamentos ya escribías la [[fundamentos-programacion/especificacion|especificación]] de un problema: qué entra, qué sale y qué condiciones hay. Aquí se hace lo mismo con cada función, y con tanta exactitud que **el propio programa puede comprobarlo**.
+
+## Qué es cierto en cada punto
+
+<Explica concepto="estado-de-un-programa">
+
+El **estado** de un programa es lo que valen todas sus variables en un momento. Es una fila de la [[fundamentos-programacion/tabla-de-seguimiento|tabla de seguimiento]]. Cada instrucción parte de un estado y deja otro:
+
+| Instrucción | `x` | `y` |
+|---|---|---|
+| `x = 3;` | 3 | ? |
+| `y = x + 1;` | 3 | 4 |
+| `x = y * 2;` | 8 | 4 |
+
+</Explica>
+
+<Explica concepto="asercion">
+
+Casi nunca se sabe el estado exacto, porque depende de los datos. Pero sí se pueden decir cosas de él. Una **aserción** es una afirmación sobre las variables en un punto del programa:
+
+```c
+if (a > b) {
+  m = a;
+} else {
+  m = b;
+}
+/* m >= a y m >= b */
+```
+
+No sabemos cuánto vale `m`, pero lo que dice el comentario se cumple siempre, con cualquier `a` y cualquier `b`.
+
+Una aserción pertenece a un **punto**. Si la línea siguiente es `m = 0;`, puede dejar de ser cierta.
+
+</Explica>
+
+## La etiqueta de una función
+
+Hay dos puntos que importan más que los demás: justo antes de llamar a una función y justo después.
+
+<Explica concepto="precondicion">
+
+La **precondición** es lo que se tiene que cumplir **antes**. Se escribe encima de la función, con la palabra `Pre`:
+
+```c
+/* Pre: n > 0 */
+double media(const double v[], int n);
+```
+
+Dice cuándo se puede usar. La media de cero datos no existe, y esta función no se hace cargo de ese caso.
+
+Si la función acepta cualquier dato, se dice: `Pre: ninguna`. Así se sabe que no es un olvido.
+
+</Explica>
+
+<Explica concepto="postcondicion">
+
+La **postcondición** es lo que se cumple **después**, con la palabra `Post`:
+
+```c
+/* Pre: n >= 0 */
+/* Post: el resultado r cumple r * r <= n < (r + 1) * (r + 1) */
+int raizEntera(int n);
+```
+
+Es la raíz cuadrada sin decimales: la de 10 es 3, porque 3 · 3 = 9 no se pasa de 10 y 4 · 4 = 16 sí.
+
+Fíjate en que no dice **cómo** se calcula. Se puede hacer con un bucle, con una búsqueda binaria o de otra forma. Si se cambia por otra más rápida que cumpla la misma postcondición, nadie que la use tiene que tocar nada.
+
+</Explica>
+
+<Explica concepto="contrato">
+
+Las dos juntas son un **contrato**. Reparte el trabajo:
+
+| | Quien llama | La función |
+|---|---|---|
+| Precondición | Tiene que asegurarla | Puede darla por cierta |
+| Postcondición | Puede darla por cierta | Tiene que conseguirla |
+
+También dice de quién es un fallo:
+
+- Si la precondición **no** se cumplía, el error está en la llamada. La función no prometía nada: puede dar cualquier cosa o interrumpirse.
+- Si se cumplía y la postcondición no, el error está dentro de la función.
+
+En un programa de cien funciones, eso ahorra muchas horas. No hay que mirarlas todas: se busca la primera que no ha cumplido su parte.
+
+</Explica>
+
+## Escribirlas bien
+
+<Explica concepto="valor-al-entrar">
+
+Si una función **cambia** un parámetro, hay que comparar el después con el antes. Para eso se da un nombre al valor que tenía al entrar, normalmente con una mayúscula:
+
+```c
+/* Pre: *x = X, *y = Y */
+/* Post: *x = Y, *y = X */
+void intercambiar(int *x, int *y);
+```
+
+`X` e `Y` no son variables del programa. Solo existen en el comentario, para poder nombrar lo que había.
+
+Sin ese nombre salen frases sin sentido. "`*x = *x + 1`" es una buena instrucción, pero como postcondición afirma que un número es igual a sí mismo más 1. Lo correcto es "`*x = X + 1`".
+
+</Explica>
+
+<Explica concepto="postcondicion-completa">
+
+¿Qué tiene que prometer una función que da el mayor de un vector? Un primer intento:
+
+> Post: ningún dato de `v` es mayor que el resultado.
+
+Parece bien, pero esta función la cumple casi siempre:
+
+```c
+int mayor(const int v[], int n) {
+  return 1000000;
+}
+```
+
+Falta la otra mitad: que el resultado **esté en el vector**.
+
+Esa es la prueba que hay que hacer. Intenta cumplir tu postcondición **haciendo trampa**. Si lo consigues, está incompleta.
+
+Con las funciones que ordenan pasa algo parecido. "El vector queda ordenado" lo cumple quien lo llena de ceros. Hay que añadir que **los datos son los mismos que al entrar**, en otro orden.
+
+</Explica>
+
+Muchas de estas condiciones hablan de todos los datos, "**para todo** `i`…", o de alguno, "**existe** un `i`…". Son los cuantificadores de [[logica/cuantificador-universal|Lógica]]. Para decir un trozo de vector se usa una forma corta: `v[0..n - 1]` son las casillas de la 0 a la `n - 1`.
+
+Ojo con el vector vacío. "Para todo" se cumple, porque no hay ningún dato que falle. "Existe" no, porque no hay ninguno. Por eso el mayor necesita la precondición `n > 0`: con cero datos no hay ningún resultado que cumpla la postcondición.
+
+<Explica concepto="condicion-fuerte">
+
+Una condición es **más fuerte** que otra si cada vez que se cumple la primera se cumple también la segunda, y al revés no. `n > 10` es más fuerte que `n > 0`: todo número mayor que 10 es mayor que 0, pero el 5 cumple solo la segunda. La otra es **más débil**.
+
+Esto ayuda a elegir:
+
+- **La precondición, lo más débil posible.** Cuanto menos exija, más veces servirá la función. No pidas `n > 10` si funciona desde 1.
+- **La postcondición, tan fuerte como haga falta.** Cuanto más prometa, más puede hacer con ella quien la llama.
+
+Y sirve para encadenar funciones. Supón que el resultado `r` de `raizEntera(n)` se va a usar como cantidad de datos en `media(v, r)`, que pide `r > 0`. ¿Vale siempre? No: con `n = 0`, `r` es 0. Lo que sabes antes de una llamada tiene que bastar para su precondición. Aquí basta con saber que `n >= 1`.
+
+</Explica>
+
+## Que lo compruebe el programa
+
+<Explica concepto="assert">
+
+Un comentario no se ejecuta. `assert` sí: recibe una condición y, si no se cumple, **para el programa** y dice cuál es y en qué línea está. Si se cumple, no pasa nada.
+
+<Paralelo nombre="tema-2/raiz" grupos="0:3 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:2" />
+
+El primero comprueba la precondición, y va al principio. El segundo, la postcondición, y va justo antes del `return`.
+
+Pruébalo aquí. Con los datos que vienen todo va bien. Cambia el 10 por un −4 y ejecútalo:
+
+<Programa nombre="tema-2/raiz" />
+
+Se para en el primer `assert`. Sin él, el programa habría escrito un 0 como si nada, y el fallo se habría visto mucho después, o nunca.
+
+En C está en `<assert.h>`. Tres consejos:
+
+- **Es para errores de programación, no para los datos.** Si una persona escribe un −4, no es un fallo del programa. Eso se [[fundamentos-programacion/validar-datos|valida]] con un `if` y se le pide otro número, **antes** de llamar a la función.
+- **Dentro, solo preguntas.** Nada que cambie algo. Los `assert` se pueden desactivar al compilar, definiendo `NDEBUG`, y lo que haya dentro deja de hacerse.
+- **Una comprobación en cada uno.** Con `assert(n > 0 && x > 0)` no se sabe a la primera cuál de las dos ha fallado.
+
+</Explica>
+
+Para comprobar una postcondición que habla del valor al entrar, hay que guardarlo antes de cambiarlo. Aquí, en `s`:
+
+<Programa nombre="tema-2/gastar" />
+
+Y si la condición no cabe en una línea, se escribe una [[fundamentos-programacion/funcion-booleana|función booleana]] que la compruebe. La **mediana** es el dato del centro, pero solo si están ordenados:
+
+<Programa nombre="tema-2/mediana" />
+
+Cambia el 25 por un 70 y mira qué pasa. El último `assert` avisa de que la llamada está mal. Sin él saldría 70, que no es la mediana.
+
+Esa comprobación tiene un precio: recorre el vector entero para una función que solo mira una casilla. Mientras se desarrolla el programa, compensa. Es uno de los motivos por los que se pueden desactivar.
+
+<Explica concepto="comprobar-o-exigir">
+
+¿Y si no hay datos para la media? Hay dos contratos posibles, y los dos son buenos:
+
+```c
+/* Pre: n > 0 */
+/* Post: devuelve la media de v[0..n - 1] */
+double media(const double v[], int n);
+```
+
+```c
+/* Pre: n >= 0 */
+/* Post: si n > 0, *m es la media de v[0..n - 1] y devuelve true;
+   si n = 0, *m no cambia y devuelve false */
+bool media(const double v[], int n, double *m);
+```
+
+El primero **exige**: quien llama evita el caso. El segundo **comprueba**: la función lo detecta y avisa.
+
+| Mejor exigir | Mejor comprobar |
+|---|---|
+| Quien llama puede saberlo antes con facilidad | Solo se sabe al intentarlo, como si hay memoria |
+| Es una función interna, la usas tú | La usarán otras personas, o recibe datos de fuera |
+
+Lo que no vale es dejarlo sin decir. Entonces lo comprueban los dos, que es trabajo repetido, o ninguno, que es peor.
+
+</Explica>
+
+## Dentro de un bucle
+
+<Explica concepto="invariante-de-bucle">
+
+Las instrucciones de un bucle se repiten, y las variables cambian en cada vuelta. Para entenderlo se busca lo que **no** cambia: una afirmación que es cierta antes de empezar y al acabar cada vuelta. Es el **invariante**.
+
+En la raíz entera es `r * r <= n`. Esto pasa con `n = 10`:
+
+| Vuelta | `r` | `r * r` | `(r + 1) * (r + 1)` | ¿Sigue? |
+|---|---|---|---|---|
+| Antes de empezar | 0 | 0 | 1 | Sí |
+| 1 | 1 | 1 | 4 | Sí |
+| 2 | 2 | 4 | 9 | Sí |
+| 3 | 3 | 9 | 16 | No: 16 es mayor que 10 |
+
+La tercera columna nunca pasa de 10. Para estar seguros con cualquier `n`, se miran tres momentos:
+
+1. **Antes de empezar.** `r` es 0, y 0 ≤ `n` por la precondición.
+2. **En cada vuelta.** Solo se entra si `(r + 1) * (r + 1) <= n`. Al sumar 1 a `r`, eso es justo `r * r <= n` con el nuevo valor.
+3. **Al salir.** El invariante sigue siendo cierto y la condición del bucle es falsa, es decir, `n < (r + 1) * (r + 1)`. Las dos cosas juntas **son la postcondición**.
+
+No hemos probado unos cuantos números. Hemos visto que sale bien con todos.
+
+Queda una pregunta aparte: si el bucle **acaba**. El invariante no lo dice. Aquí sí, porque `r` crece en cada vuelta y en algún momento su cuadrado se pasa de `n`.
+
+El invariante es útil aunque no hagas toda la demostración. Escrito en un comentario, explica el bucle mejor que cualquier otra frase:
+
+<Programa nombre="tema-2/mayor" />
+
+Al salir, `i` vale `n`, y el invariante dice que `m` es el mayor de `v[0..n - 1]`: todos.
+
+En el tema 1 ya usaste uno sin llamarlo así. Al [[invertir-una-lista|dar la vuelta a una lista]], `hecho` era siempre la parte girada y `p`, lo que faltaba.
+
+</Explica>
+
+## Hasta dónde llega el contrato
+
+La `raizEntera` de C esconde una trampa. Los [[fundamentos-programacion/limites-de-los-tipos|enteros tienen un máximo]], algo más de dos mil millones. Con un `n` cercano a ese máximo, `(r + 1) * (r + 1)` no cabe en un `int`, y el resultado ya no es de fiar.
+
+O sea, que la precondición `n >= 0` deja pasar números con los que la función no cumple. Una que sí vale es, por ejemplo, `0 <= n <= 1000000000`. Al escribir una precondición, piensa también en lo que cabe en cada tipo.
+
+## De las condiciones a las pruebas
+
+El contrato dice qué hay que probar sin mirar el código:
+
+- **Los límites de la precondición.** En `raizEntera`, el 0.
+- **Donde cambia el resultado.** 15 y 16: uno da 3 y el otro, 4.
+- **Cada caso que distinga la postcondición.** En la media que comprueba, uno con `n > 0` y otro con `n = 0`.
+
+Lo que no cumple la precondición no es un caso de prueba del resultado: no hay ninguno correcto que comparar.
+
+## Para practicar
+
+1. Escribe la precondición y la postcondición de una función que recibe unos minutos y da las horas y los minutos que son. Comprueba que nadie puede hacer trampa devolviendo 0 horas y todos los minutos.
+2. Ordena de más fuerte a más débil: `x > 5`, `x >= 5`, `x = 8`.
+3. Una función quita los datos repetidos de un vector. ¿Qué le falta a "Post: en `v` no hay dos datos iguales"?
+4. Escribe las dos versiones de una función que busca un dato en una lista y da su posición: una que exija que esté y otra que lo compruebe.
+5. Este bucle suma un vector: `s = 0; for (i = 0; i < n; i++) { s = s + v[i]; }`. ¿Cuál es su invariante? Comprueba los tres momentos.

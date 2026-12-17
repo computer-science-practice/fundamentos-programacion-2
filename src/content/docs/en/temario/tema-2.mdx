@@ -1,0 +1,281 @@
+---
+title: 'Topic 2. Preconditions and postconditions'
+description: Saying exactly what a function needs and what it promises. Precondition, postcondition, contract, how to check them with assert, and loop invariants.
+sidebar:
+  label: '2. Preconditions and postconditions'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Paralelo from '@computer-science-practice/toolkit/programming/components/Paralelo.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+A washing machine comes with a label: "Maximum, 7 kilos". If you respect it, the clothes come out clean. If you put in 12 and it does not wash well, it is not the machine's fault. And to use it you do not need to know how the drum turns: the label is enough.
+
+Functions need the same label. In Programming Fundamentals you already wrote the [[fundamentos-programacion/especificacion|specification]] of a problem: what goes in, what comes out and what conditions there are. Here the same is done with each function, and so precisely that **the program itself can check it**.
+
+## What is true at each point
+
+<Explica concepto="estado-de-un-programa">
+
+The **state** of a program is what all its variables are worth at a given moment. It is one row of the [[fundamentos-programacion/tabla-de-seguimiento|trace table]]. Each statement starts from one state and leaves another:
+
+| Statement | `x` | `y` |
+|---|---|---|
+| `x = 3;` | 3 | ? |
+| `y = x + 1;` | 3 | 4 |
+| `x = y * 2;` | 8 | 4 |
+
+</Explica>
+
+<Explica concepto="asercion">
+
+The exact state is hardly ever known, because it depends on the data. But things can be said about it. An **assertion** is a statement about the variables at one point of the program:
+
+```c
+if (a > b) {
+  m = a;
+} else {
+  m = b;
+}
+/* m >= a and m >= b */
+```
+
+We do not know how much `m` is worth, but what the comment says always holds, with any `a` and any `b`.
+
+An assertion belongs to a **point**. If the next line is `m = 0;`, it may stop being true.
+
+</Explica>
+
+## The label of a function
+
+Two points matter more than the others: just before calling a function and just after.
+
+<Explica concepto="precondicion">
+
+The **precondition** is what must hold **before**. It is written above the function, with the word `Pre`:
+
+```c
+/* Pre: n > 0 */
+double average(const double v[], int n);
+```
+
+It says when the function can be used. The average of zero items does not exist, and this function does not deal with that case.
+
+If the function accepts any data, say so: `Pre: none`. That way it is clear that it was not forgotten.
+
+</Explica>
+
+<Explica concepto="postcondicion">
+
+The **postcondition** is what holds **after**, with the word `Post`:
+
+```c
+/* Pre: n >= 0 */
+/* Post: the result r satisfies r * r <= n < (r + 1) * (r + 1) */
+int integerRoot(int n);
+```
+
+It is the square root without decimals: that of 10 is 3, because 3 · 3 = 9 does not go over 10 and 4 · 4 = 16 does.
+
+Notice that it does not say **how** it is calculated. It can be done with a loop, with a binary search or in some other way. If it is replaced by a faster one that meets the same postcondition, nobody who uses it has to touch anything.
+
+</Explica>
+
+<Explica concepto="contrato">
+
+Together, the two are a **contract**. It shares out the work:
+
+| | The caller | The function |
+|---|---|---|
+| Precondition | Has to make sure of it | Can take it for granted |
+| Postcondition | Can take it for granted | Has to achieve it |
+
+It also says whose fault a failure is:
+
+- If the precondition did **not** hold, the error is in the call. The function promised nothing: it may give anything or crash.
+- If it did hold and the postcondition does not, the error is inside the function.
+
+In a program with a hundred functions, that saves many hours. You do not have to look at all of them: you look for the first one that did not do its part.
+
+</Explica>
+
+## Writing them well
+
+<Explica concepto="valor-al-entrar">
+
+If a function **changes** a parameter, after has to be compared with before. To do that, the value it had on entry is given a name, usually a capital letter:
+
+```c
+/* Pre: *x = X, *y = Y */
+/* Post: *x = Y, *y = X */
+void swap(int *x, int *y);
+```
+
+`X` and `Y` are not variables of the program. They only exist in the comment, so that what was there can be named.
+
+Without that name you get sentences that make no sense. "`*x = *x + 1`" is a good statement in a program, but as a postcondition it claims that a number equals itself plus 1. The right way is "`*x = X + 1`".
+
+</Explica>
+
+<Explica concepto="postcondicion-completa">
+
+What does a function that gives the largest item of an array have to promise? A first attempt:
+
+> Post: no item of `v` is larger than the result.
+
+It looks right, but this function meets it almost always:
+
+```c
+int largest(const int v[], int n) {
+  return 1000000;
+}
+```
+
+The other half is missing: the result **has to be in the array**.
+
+That is the test to do. Try to meet your postcondition by **cheating**. If you manage to, it is incomplete.
+
+Something similar happens with functions that sort. "The array is left sorted" is met by whoever fills it with zeros. You have to add that **the items are the same as on entry**, in another order.
+
+</Explica>
+
+Many of these conditions talk about all the items, "**for all** `i`…", or about some item, "**there exists** an `i`…". They are the quantifiers from [[logica/cuantificador-universal|Logic]]. To refer to a piece of an array there is a short form: `v[0..n - 1]` means boxes 0 to `n - 1`.
+
+Watch out for the empty array. "For all" holds, because there is no item that fails. "There exists" does not, because there are none. That is why the largest item needs the precondition `n > 0`: with zero items there is no result that meets the postcondition.
+
+<Explica concepto="condicion-fuerte">
+
+A condition is **stronger** than another if every time the first holds so does the second, and not the other way round. `n > 10` is stronger than `n > 0`: every number larger than 10 is larger than 0, but 5 only satisfies the second. The other one is **weaker**.
+
+This helps you choose:
+
+- **The precondition, as weak as possible.** The less it demands, the more often the function will be useful. Do not ask for `n > 10` if it works from 1.
+- **The postcondition, as strong as needed.** The more it promises, the more the caller can do with it.
+
+And it is useful for chaining functions. Suppose the result `r` of `integerRoot(n)` is going to be used as the number of items in `average(v, r)`, which asks for `r > 0`. Is that always fine? No: with `n = 0`, `r` is 0. What you know before a call has to be enough for its precondition. Here it is enough to know that `n >= 1`.
+
+</Explica>
+
+## Letting the program check it
+
+<Explica concepto="assert">
+
+A comment is not executed. `assert` is: it receives a condition and, if it does not hold, it **stops the program** and says which one it is and on which line. If it holds, nothing happens.
+
+<Paralelo nombre="tema-2/raiz" grupos="0:3 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:2" />
+
+The first one checks the precondition, and goes at the beginning. The second one, the postcondition, and goes just before the `return`.
+
+Try it here. With the data provided everything goes well. Change the 10 to −4 and run it:
+
+<Programa nombre="tema-2/raiz" />
+
+It stops at the first `assert`. Without it, the program would have written a 0 as if nothing had happened, and the mistake would have shown up much later, or never.
+
+In C it is in `<assert.h>`. Three pieces of advice:
+
+- **It is for programming errors, not for data.** If a person types −4, that is not a bug in the program. It is [[fundamentos-programacion/validar-datos|validated]] with an `if` and another number is requested, **before** calling the function.
+- **Inside, only questions.** Nothing that changes anything. Asserts can be turned off when compiling, by defining `NDEBUG`, and whatever is inside is no longer done.
+- **One check in each.** With `assert(n > 0 && x > 0)` you cannot tell at first sight which of the two failed.
+
+</Explica>
+
+To check a postcondition that talks about the value on entry, you have to store it before changing it. Here, in `s`:
+
+<Programa nombre="tema-2/gastar" />
+
+And if the condition does not fit on one line, write a [[fundamentos-programacion/funcion-booleana|Boolean function]] that checks it. The **median** is the item in the middle, but only if they are sorted:
+
+<Programa nombre="tema-2/mediana" />
+
+Change the 25 to 70 and see what happens. The last `assert` warns that the call is wrong. Without it you would get 70, which is not the median.
+
+That check has a price: it goes through the whole array for a function that only looks at one box. While the program is being developed, it is worth it. It is one of the reasons why they can be turned off.
+
+<Explica concepto="comprobar-o-exigir">
+
+And if there are no items to average? There are two possible contracts, and both are good:
+
+```c
+/* Pre: n > 0 */
+/* Post: returns the average of v[0..n - 1] */
+double average(const double v[], int n);
+```
+
+```c
+/* Pre: n >= 0 */
+/* Post: if n > 0, *m is the average of v[0..n - 1] and it returns true;
+   if n = 0, *m does not change and it returns false */
+bool average(const double v[], int n, double *m);
+```
+
+The first one **demands**: the caller avoids the case. The second one **checks**: the function detects it and reports it.
+
+| Better to demand | Better to check |
+|---|---|
+| The caller can easily know beforehand | It is only known by trying, such as whether there is memory |
+| It is an internal function, used by you | Other people will use it, or it receives data from outside |
+
+What is not acceptable is leaving it unsaid. Then both check it, which is repeated work, or neither does, which is worse.
+
+</Explica>
+
+## Inside a loop
+
+<Explica concepto="invariante-de-bucle">
+
+The statements of a loop are repeated, and the variables change on each pass. To understand it, look for what does **not** change: a statement that is true before starting and at the end of each pass. It is the **invariant**.
+
+In the integer root it is `r * r <= n`. This is what happens with `n = 10`:
+
+| Pass | `r` | `r * r` | `(r + 1) * (r + 1)` | Go on? |
+|---|---|---|---|---|
+| Before starting | 0 | 0 | 1 | Yes |
+| 1 | 1 | 1 | 4 | Yes |
+| 2 | 2 | 4 | 9 | Yes |
+| 3 | 3 | 9 | 16 | No: 16 is larger than 10 |
+
+The third column never goes over 10. To be sure with any `n`, look at three moments:
+
+1. **Before starting.** `r` is 0, and 0 ≤ `n` by the precondition.
+2. **On each pass.** The loop is only entered if `(r + 1) * (r + 1) <= n`. After adding 1 to `r`, that is exactly `r * r <= n` with the new value.
+3. **On leaving.** The invariant is still true and the condition of the loop is false, that is, `n < (r + 1) * (r + 1)`. The two together **are the postcondition**.
+
+We have not tried a few numbers. We have seen that it works for all of them.
+
+There is a separate question left: whether the loop **ends**. The invariant does not say so. Here it does, because `r` grows on each pass and at some moment its square goes over `n`.
+
+The invariant is useful even if you do not do the whole proof. Written in a comment, it explains the loop better than any other sentence:
+
+<Programa nombre="tema-2/mayor" />
+
+On leaving, `i` is `n`, and the invariant says that `m` is the largest of `v[0..n - 1]`: all of them.
+
+In topic 1 you already used one without calling it that. When [[invertir-una-lista|reversing a list]], `done` was always the reversed part and `p`, what was left.
+
+</Explica>
+
+## How far the contract goes
+
+The C version of `integerRoot` hides a trap. [[fundamentos-programacion/limites-de-los-tipos|Integers have a maximum]], a little over two thousand million. With an `n` close to that maximum, `(r + 1) * (r + 1)` does not fit in an `int`, and the result can no longer be trusted.
+
+In other words, the precondition `n >= 0` lets through numbers for which the function does not do its part. One that does work is, for example, `0 <= n <= 1000000000`. When you write a precondition, think too about what fits in each type.
+
+## From conditions to tests
+
+The contract tells you what to test without looking at the code:
+
+- **The limits of the precondition.** In `integerRoot`, 0.
+- **Where the result changes.** 15 and 16: one gives 3 and the other, 4.
+- **Each case the postcondition tells apart.** In the average that checks, one with `n > 0` and another with `n = 0`.
+
+What does not meet the precondition is not a test case for the result: there is no correct one to compare with.
+
+## Practice
+
+1. Write the precondition and the postcondition of a function that receives some minutes and gives the hours and minutes they are. Check that nobody can cheat by returning 0 hours and all the minutes.
+2. Put in order from strongest to weakest: `x > 5`, `x >= 5`, `x = 8`.
+3. A function removes the repeated items from an array. What is missing in "Post: in `v` no two items are equal"?
+4. Write the two versions of a function that searches for an item in a list and gives its position: one that demands that it is there and another that checks it.
+5. This loop adds up an array: `s = 0; for (i = 0; i < n; i++) { s = s + v[i]; }`. What is its invariant? Check the three moments.

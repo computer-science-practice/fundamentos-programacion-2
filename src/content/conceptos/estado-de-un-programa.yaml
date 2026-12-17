@@ -1,0 +1,12 @@
+nombre: { es: "Estado de un programa", en: "State of a program" }
+tipo: definicion
+definicion:
+  es: "Lo que valen todas las variables en un momento dado. Cada instrucción lleva de un estado a otro."
+  en: "What all the variables are worth at a given moment. Each statement leads from one state to another."
+ejemplo:
+  es: "Con `x = 3; y = x + 1;`, el estado final es `x` = 3, `y` = 4."
+  en: "With `x = 3; y = x + 1;`, the final state is `x` = 3, `y` = 4."
+relacionados:
+  - { id: fundamentos-programacion/variable, nombre: { es: "Variable", en: "Variable" } }
+  - { id: fundamentos-programacion/tabla-de-seguimiento, nombre: { es: "Tabla de seguimiento", en: "Trace table" } }
+  - asercion

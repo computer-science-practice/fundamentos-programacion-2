@@ -1,0 +1,12 @@
+nombre: { es: "Postcondición completa", en: "Complete postcondition" }
+tipo: regla
+definicion:
+  es: "Una postcondición está completa si ninguna función absurda la cumple. Para saberlo, se busca un resultado malo que la respete."
+  en: "A postcondition is complete if no absurd function satisfies it. To find out, look for a bad result that respects it."
+ejemplo:
+  es: "\"Ningún dato es mayor que `m`\" la cumple `m = 1000000`. Falta decir que `m` está en el vector."
+  en: "\"No item is larger than `m`\" is satisfied by `m = 1000000`. It must also say that `m` is in the array."
+relacionados: [postcondicion, condicion-fuerte]
+errores:
+  - es: "Al ordenar, pedir solo que quede ordenado: un vector lleno de ceros también lo está. Tienen que ser los mismos datos."
+    en: "When sorting, asking only for it to be sorted: an array full of zeros is too. The items must be the same ones."

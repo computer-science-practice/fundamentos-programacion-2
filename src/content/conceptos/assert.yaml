@@ -1,0 +1,18 @@
+nombre: { es: "assert", en: "assert" }
+tipo: definicion
+definicion:
+  es: "Instrucción que comprueba una condición mientras el programa funciona. Si se cumple, no hace nada; si no, para el programa y dice dónde."
+  en: "Statement that checks a condition while the program runs. If it holds, nothing happens; if not, it stops the program and says where."
+ejemplo:
+  es: "`assert(n > 0);`, con `#include <assert.h>`."
+  en: "`assert(n > 0);`, with `#include <assert.h>`."
+alias: { es: ["comprobar una condición"], en: ["check a condition"] }
+relacionados:
+  - asercion
+  - comprobar-o-exigir
+  - { id: fundamentos-programacion/tipos-de-error, nombre: { es: "Tipos de error", en: "Types of error" } }
+errores:
+  - es: "Usarlo con lo que escribe una persona: un dato mal escrito no es un fallo del programa. Eso se valida con un `if`."
+    en: "Using it on what a person types: a mistyped value is not a bug in the program. That is validated with an `if`."
+  - es: "Meter dentro algo que el programa necesita, como `assert(leer(&x));`: al desactivar los `assert`, deja de hacerse."
+    en: "Putting inside something the program needs, such as `assert(read(&x));`: when asserts are turned off, it is no longer done."

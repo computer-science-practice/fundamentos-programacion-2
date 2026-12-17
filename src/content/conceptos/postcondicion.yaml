@@ -1,0 +1,13 @@
+nombre: { es: "Postcondición", en: "Postcondition" }
+tipo: definicion
+definicion:
+  es: "Lo que se cumple al terminar una función, si al empezar se cumplía la precondición. Conseguirlo es tarea de la función."
+  en: "What holds when a function ends, if the precondition held when it started. Achieving it is the function's job."
+ejemplo:
+  es: "Para la raíz entera `r` de `n`: `Post: r * r <= n < (r + 1) * (r + 1)`."
+  en: "For the integer square root `r` of `n`: `Post: r * r <= n < (r + 1) * (r + 1)`."
+alias: { es: ["Post"], en: ["Post"] }
+relacionados: [precondicion, contrato, postcondicion-completa]
+errores:
+  - es: "Contar los pasos, como \"recorre el vector con un bucle\". Se dice qué queda conseguido, no cómo."
+    en: "Telling the steps, such as \"goes through the array with a loop\". It says what has been achieved, not how."
