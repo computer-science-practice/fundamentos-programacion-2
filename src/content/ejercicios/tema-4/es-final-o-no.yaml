@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recursividad-final
+enunciado:
+  es: ¿Cuál de estas líneas es una recursividad final?
+  en: Which of these lines is tail recursion?
+opciones:
+- texto:
+    es: La línea `return 1 + largo(p->sig);`
+    en: The line `return 1 + length(p->next);`
+  porque:
+    es: Falta sumar 1.
+    en: Adding 1 is left.
+- texto:
+    es: La línea `return busca(v, i + 1, x);`
+    en: The line `return find(v, i + 1, x);`
+  correcta: true
+  porque:
+    es: Lo que da la llamada es ya el resultado.
+    en: What the call gives is already the result.
+- texto:
+    es: La línea `return n * fact(n - 1);`
+    en: The line `return n * fact(n - 1);`
+  porque:
+    es: Falta multiplicar.
+    en: Multiplying is left.
+- texto:
+    es: La línea `return f(n - 1) + f(n - 2);`
+    en: The line `return f(n - 1) + f(n - 2);`
+  porque:
+    es: Falta sumar las dos.
+    en: Adding the two is left.
+pistas:
+- es: ¿Qué queda por hacer cuando vuelve la llamada?
+  en: What is left to do when the call returns?
+explicacion:
+  es: No importa que sea la última línea, sino que no quede nada pendiente.
+  en: It does not matter that it is the last line, but that nothing is left pending.

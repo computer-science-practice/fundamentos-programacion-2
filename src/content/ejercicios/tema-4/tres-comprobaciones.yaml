@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- comprobar-una-recursiva
+enunciado:
+  es: Para comprobar `suma(v, n)`, ya se ha visto que el caso base está bien y que la llamada `suma(v,
+    n - 1)` cumple la precondición. ¿Qué falta?
+  en: To check `sum(v, n)`, it has already been seen that the base case is right and that the call `sum(v,
+    n - 1)` meets the precondition. What is left?
+opciones:
+- texto:
+    es: Que, si la llamada da lo correcto, el resultado también
+    en: That, if the call gives the right thing, so does the result
+  correcta: true
+  porque:
+    es: Es el paso de `n - 1` a `n`.
+    en: It is the step from `n - 1` to `n`.
+- texto:
+    es: Que el vector no está ordenado antes de hacer la primera llamada
+    en: That the array is not sorted before making the first call
+  porque:
+    es: El orden no influye.
+    en: The order makes no difference.
+- texto:
+    es: Que el caso base se usa al menos dos veces en cada ejecución
+    en: That the base case is used at least twice in each run
+  porque:
+    es: Se llega una vez.
+    en: It is reached once.
+- texto:
+    es: Seguir todas las llamadas con un vector grande y contarlas
+    en: Follow all the calls with a large array and count them
+  porque:
+    es: 'No hace falta: basta con un paso.'
+    en: 'There is no need: one step is enough.'
+pistas:
+- es: Da por buena la llamada y mira lo que se hace con ella.
+  en: Take the call as right and look at what is done with it.
+explicacion:
+  es: Es el principio de inducción.
+  en: It is the principle of induction.

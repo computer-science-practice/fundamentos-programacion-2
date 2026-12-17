@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recursividad-mutua
+enunciado:
+  es: '`a` llama a `b`, y `b` llama a `a`. ¿Qué clase de recursividad es?'
+  en: '`a` calls `b`, and `b` calls `a`. What kind of recursion is it?'
+opciones:
+- texto:
+    es: 'Ninguna: son funciones normales'
+    en: 'None: they are ordinary functions'
+  porque:
+    es: Al volver a `a` hay recursividad.
+    en: On coming back to `a` there is recursion.
+- texto:
+    es: Mutua
+    en: Mutual
+  correcta: true
+  porque:
+    es: Se llaman en círculo.
+    en: They call each other in a circle.
+- texto:
+    es: Directa
+    en: Direct
+  porque:
+    es: Ninguna se llama a sí misma.
+    en: Neither calls itself.
+- texto:
+    es: Anidada
+    en: Nested
+  porque:
+    es: Sería con una llamada dentro del argumento de otra.
+    en: That would be with a call inside the argument of another.
+pistas:
+- es: ¿Se llama alguna a sí misma sin pasar por la otra?
+  en: Does either call itself without going through the other?
+explicacion:
+  es: También hace falta un caso base en alguna de las dos.
+  en: A base case is also needed in one of the two.

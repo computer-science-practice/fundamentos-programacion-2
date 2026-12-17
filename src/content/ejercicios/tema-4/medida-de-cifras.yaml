@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- medida-que-baja
+enunciado:
+  es: '`cifras(n)` se llama con `n / 10` hasta que `n < 10`. ¿Qué medida baja?'
+  en: '`digits(n)` calls itself with `n / 10` until `n < 10`. Which measure goes down?'
+opciones:
+- texto:
+    es: El número 10
+    en: The number 10
+  porque:
+    es: No cambia nunca.
+    en: It never changes.
+- texto:
+    es: El número de llamadas hechas
+    en: The number of calls made
+  porque:
+    es: Ese sube.
+    en: That goes up.
+- texto:
+    es: El propio `n`
+    en: '`n` itself'
+  correcta: true
+  porque:
+    es: Entre 10 siempre es más pequeño, si `n >= 10`.
+    en: Divided by 10 it is always smaller, if `n >= 10`.
+- texto:
+    es: El resultado
+    en: The result
+  porque:
+    es: Se calcula a la vuelta.
+    en: It is worked out on the way back.
+pistas:
+- es: ¿Qué cambia en cada llamada?
+  en: What changes in each call?
+explicacion:
+  es: Es un entero, nunca es negativo y baja siempre.
+  en: It is an integer, it is never negative and it always goes down.

@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- comprobar-una-recursiva
+- recursividad-mutua
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga 1 si `n` es par y 0 si no.
+  en: This program has a mistake. Find it and fix it so that it says 1 if `n` is even and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool impar(int n);\n\nbool par(int n) {\n  if (n ==\
+    \ 0) {\n    return true;\n  }\n  return impar(n - 2);\n}\n\nbool impar(int n) {\n  if (n == 0) {\n\
+    \    return false;\n  }\n  return par(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n\
+    \  printf(\"%d\\n\", par(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isOdd(int n);\n\nbool isEven(int n) {\n  if (n\
+    \ == 0) {\n    return true;\n  }\n  return isOdd(n - 2);\n}\n\nbool isOdd(int n) {\n  if (n == 0)\
+    \ {\n    return false;\n  }\n  return isEven(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"\
+    %d\", &n);\n  printf(\"%d\\n\", isEven(n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool impar(int n);\n\nbool par(int n) {\n  if (n ==\
+    \ 0) {\n    return true;\n  }\n  return impar(n - 1);\n}\n\nbool impar(int n) {\n  if (n == 0) {\n\
+    \    return false;\n  }\n  return par(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n\
+    \  printf(\"%d\\n\", par(n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isOdd(int n);\n\nbool isEven(int n) {\n  if (n\
+    \ == 0) {\n    return true;\n  }\n  return isOdd(n - 1);\n}\n\nbool isOdd(int n) {\n  if (n == 0)\
+    \ {\n    return false;\n  }\n  return isEven(n - 1);\n}\n\nint main(void) {\n  int n;\n  scanf(\"\
+    %d\", &n);\n  printf(\"%d\\n\", isEven(n));\n  return 0;\n}\n"
+casos:
+- '4'
+- '0'
+- '7'
+- '1'
+pistas:
+- es: 'Comprueba un paso: ¿cuándo es par `n`, sabiendo si otro número es impar?'
+  en: 'Check one step: when is `n` even, knowing whether another number is odd?'
+explicacion:
+  es: '`n` es par si `n - 1` es impar. Además, restando 2 se puede saltar el 0.'
+  en: '`n` is even if `n - 1` is odd. Besides, by subtracting 2 the 0 may be skipped.'

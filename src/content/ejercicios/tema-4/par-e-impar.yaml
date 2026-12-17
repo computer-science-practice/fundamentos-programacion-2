@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- recursividad-mutua
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool impar(int n);\n\nbool par(int n) {\n  if (n ==\
+    \ 0) {\n    return true;\n  }\n  return impar(n - 1);\n}\n\nbool impar(int n) {\n  if (n == 0) {\n\
+    \    return false;\n  }\n  return par(n - 1);\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", par(4),\
+    \ par(3), impar(0));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isOdd(int n);\n\nbool isEven(int n) {\n  if (n\
+    \ == 0) {\n    return true;\n  }\n  return isOdd(n - 1);\n}\n\nbool isOdd(int n) {\n  if (n == 0)\
+    \ {\n    return false;\n  }\n  return isEven(n - 1);\n}\n\nint main(void) {\n  printf(\"%d %d %d\\\
+    n\", isEven(4), isEven(3), isOdd(0));\n  return 0;\n}\n"
+pistas:
+- es: Se van pasando el número, cada vez uno menos.
+  en: They pass each other the number, one less each time.
+explicacion:
+  es: par(4) → impar(3) → par(2) → impar(1) → par(0), que es verdadero.
+  en: isEven(4) → isOdd(3) → isEven(2) → isOdd(1) → isEven(0), which is true.

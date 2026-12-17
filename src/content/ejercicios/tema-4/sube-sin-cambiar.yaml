@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- recursividad-final
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint mcd(int a, int b) {\n  printf(\"%d %d\\n\", a, b);\n  if (b == 0) {\n \
+    \   return a;\n  }\n  return mcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", mcd(30, 12));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint gcd(int a, int b) {\n  printf(\"%d %d\\n\", a, b);\n  if (b == 0) {\n \
+    \   return a;\n  }\n  return gcd(b, a % b);\n}\n\nint main(void) {\n  printf(\"%d\\n\", gcd(30, 12));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Cada llamada se queda con el segundo y con el resto.
+  en: Each call keeps the second one and the remainder.
+explicacion:
+  es: 30 entre 12 deja 6, y 12 entre 6 deja 0. El 6 sube sin cambiar.
+  en: 30 divided by 12 leaves 6, and 12 divided by 6 leaves 0. The 6 goes up unchanged.

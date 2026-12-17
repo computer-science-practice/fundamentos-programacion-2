@@ -1,0 +1,39 @@
+tipo: completar
+dificultad: media
+conceptos:
+- inmersion
+enunciado:
+  es: Completa el programa para que diga 1 si el número está en el vector y 0 si no.
+  en: Complete the program so that it says 1 if the number is in the array and 0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool estaDesde(const int v[], int n, int i, int x)\
+    \ {\n  if (____) {\n    return false;\n  }\n  if (v[i] == x) {\n    return true;\n  }\n  return ____;\n\
+    }\n\nbool esta(const int v[], int n, int x) {\n  return ____;\n}\n\nint main(void) {\n  int v[4] =\
+    \ {5, 2, 8, 1};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", esta(v, 4, x));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool isInFrom(const int v[], int n, int i, int x) {\n\
+    \  if (____) {\n    return false;\n  }\n  if (v[i] == x) {\n    return true;\n  }\n  return ____;\n\
+    }\n\nbool isIn(const int v[], int n, int x) {\n  return ____;\n}\n\nint main(void) {\n  int v[4] =\
+    \ {5, 2, 8, 1};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", isIn(v, 4, x));\n  return 0;\n\
+    }\n"
+huecos:
+  es:
+  - i == n
+  - estaDesde(v, n, i + 1, x)
+  - estaDesde(v, n, 0, x)
+  en:
+  - i == n
+  - isInFrom(v, n, i + 1, x)
+  - isInFrom(v, n, 0, x)
+casos:
+- '8'
+- '5'
+- '1'
+- '7'
+pistas:
+- es: '`i` es la primera casilla que falta por mirar.'
+  en: '`i` is the first box still to be looked at.'
+explicacion:
+  es: La primera función solo pone en marcha la segunda, desde la casilla 0.
+  en: The first function only starts the second one, from box 0.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recursividad-lineal
+enunciado:
+  es: La búsqueda binaria recursiva tiene dos llamadas escritas. ¿Por qué es lineal?
+  en: Recursive binary search has two calls written in it. Why is it linear?
+opciones:
+- texto:
+    es: Porque las dos son finales
+    en: Because both are tail calls
+  porque:
+    es: Es otra pregunta.
+    en: That is another question.
+- texto:
+    es: 'No lo es: es múltiple'
+    en: 'It is not: it is multiple'
+  porque:
+    es: Lo sería si se ejecutaran las dos.
+    en: It would be if both were run.
+- texto:
+    es: Porque el vector está ordenado
+    en: Because the array is sorted
+  porque:
+    es: Eso hace que funcione, no que sea lineal.
+    en: That makes it work, not linear.
+- texto:
+    es: Porque en cada paso se ejecuta solo una
+    en: Because only one is run in each step
+  correcta: true
+  porque:
+    es: Están en ramas distintas de un `if`.
+    en: They are in different branches of an `if`.
+pistas:
+- es: Dibuja las llamadas al buscar un número.
+  en: Draw the calls when searching for a number.
+explicacion:
+  es: Se cuentan las que se ejecutan, no las que se escriben.
+  en: You count those that are run, not those that are written.

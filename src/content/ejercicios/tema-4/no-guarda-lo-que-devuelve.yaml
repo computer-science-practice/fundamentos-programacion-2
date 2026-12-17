@@ -1,0 +1,62 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- recursividad-con-listas
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que quite el número de la lista, si está.
+  en: This program has a mistake. Find it and fix it so that it removes the number from the list, if it
+    is there.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *quitar(tNodo *p, int x) {\n  tNodo *resto;\n  if (p == NULL) {\n    return NULL;\n\
+    \  }\n  if (p->dato == x) {\n    resto = p->sig;\n    free(p);\n    return resto;\n  }\n  quitar(p->sig,\
+    \ x);\n  return p;\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int i, x;\n  for (i = 5; i >= 1;\
+    \ i--) {\n    l = meter(l, i);\n  }\n  scanf(\"%d\", &x);\n  l = quitar(l, x);\n  ver(l);\n  vaciar(l);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *removeOne(tNode *p, int x) {\n  tNode *rest;\n  if (p == NULL) {\n    return NULL;\n\
+    \  }\n  if (p->item == x) {\n    rest = p->next;\n    free(p);\n    return rest;\n  }\n  removeOne(p->next,\
+    \ x);\n  return p;\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int i, x;\n  for (i = 5; i >= 1;\
+    \ i--) {\n    l = add(l, i);\n  }\n  scanf(\"%d\", &x);\n  l = removeOne(l, x);\n  show(l);\n  clear(l);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *quitar(tNodo *p, int x) {\n  tNodo *resto;\n  if (p == NULL) {\n    return NULL;\n\
+    \  }\n  if (p->dato == x) {\n    resto = p->sig;\n    free(p);\n    return resto;\n  }\n  p->sig =\
+    \ quitar(p->sig, x);\n  return p;\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int i, x;\n  for (i\
+    \ = 5; i >= 1; i--) {\n    l = meter(l, i);\n  }\n  scanf(\"%d\", &x);\n  l = quitar(l, x);\n  ver(l);\n\
+    \  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *removeOne(tNode *p, int x) {\n  tNode *rest;\n  if (p == NULL) {\n    return NULL;\n\
+    \  }\n  if (p->item == x) {\n    rest = p->next;\n    free(p);\n    return rest;\n  }\n  p->next =\
+    \ removeOne(p->next, x);\n  return p;\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int i, x;\n  for\
+    \ (i = 5; i >= 1; i--) {\n    l = add(l, i);\n  }\n  scanf(\"%d\", &x);\n  l = removeOne(l, x);\n\
+    \  show(l);\n  clear(l);\n  return 0;\n}\n"
+casos:
+- '3'
+- '1'
+- '5'
+- '9'
+pistas:
+- es: La llamada devuelve el principio de la parte de detrás. ¿Quién lo guarda?
+  en: The call returns the start of the part behind. Who keeps it?
+explicacion:
+  es: Si no se guarda en `p->sig`, el nodo anterior sigue apuntando al que se ha liberado.
+  en: If it is not kept in `p->next`, the previous node still points to the one that has been freed.

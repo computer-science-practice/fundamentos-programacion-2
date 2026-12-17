@@ -1,0 +1,32 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- recursividad-lineal
+enunciado:
+  es: Completa el programa para que calcule `x` elevado a `n`.
+  en: Complete the program so that it works out `x` to the power `n`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint potencia(int x, int n) {\n  if (____) {\n    return 1;\n  }\n  return x\
+    \ * ____;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", potencia(x,\
+    \ n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint power(int x, int n) {\n  if (____) {\n    return 1;\n  }\n  return x *\
+    \ ____;\n}\n\nint main(void) {\n  int x, n;\n  scanf(\"%d %d\", &x, &n);\n  printf(\"%d\\n\", power(x,\
+    \ n));\n  return 0;\n}\n"
+huecos:
+  es:
+  - n == 0
+  - potencia(x, n - 1)
+  en:
+  - n == 0
+  - power(x, n - 1)
+casos:
+- 3 4
+- 5 0
+- 2 10
+pistas:
+- es: '`x` elevado a `n` es `x` por…'
+  en: '`x` to the power `n` is `x` times…'
+explicacion:
+  es: El caso base es `n` = 0, que da 1, y cada llamada multiplica una vez.
+  en: The base case is `n` = 0, which gives 1, and each call multiplies once.

@@ -1,0 +1,25 @@
+tipo: salida
+dificultad: media
+conceptos:
+- inmersion
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool simetrico(const char s[], int i, int j) {\n  if\
+    \ (i >= j) {\n    printf(\"fin \");\n    return true;\n  }\n  printf(\"%c%c \", s[i], s[j]);\n  if\
+    \ (s[i] != s[j]) {\n    return false;\n  }\n  return simetrico(s, i + 1, j - 1);\n}\n\nint main(void)\
+    \ {\n  printf(\"%d\\n\", simetrico(\"RADAR\", 0, 4));\n  printf(\"%d\\n\", simetrico(\"ROTAR\", 0,\
+    \ 4));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool mirrored(const char s[], int i, int j) {\n  if\
+    \ (i >= j) {\n    printf(\"end \");\n    return true;\n  }\n  printf(\"%c%c \", s[i], s[j]);\n  if\
+    \ (s[i] != s[j]) {\n    return false;\n  }\n  return mirrored(s, i + 1, j - 1);\n}\n\nint main(void)\
+    \ {\n  printf(\"%d\\n\", mirrored(\"RADAR\", 0, 4));\n  printf(\"%d\\n\", mirrored(\"ROTAR\", 0, 4));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: Compara los extremos y se mete hacia dentro.
+  en: It compares the ends and moves inwards.
+explicacion:
+  es: En la primera se juntan `i` y `j` en la D. En la segunda, O y A son distintas y ya no sigue.
+  en: In the first, `i` and `j` meet at the D. In the second, O and A are different and it goes no further.

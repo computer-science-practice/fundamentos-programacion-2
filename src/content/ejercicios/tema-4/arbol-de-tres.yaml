@@ -1,0 +1,26 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- recursividad-lineal
+- comprobar-una-recursiva
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint doble(int n, int *veces) {\n  *veces = *veces + 1;\n  if (n <= 1) {\n \
+    \   return 1;\n  }\n  return doble(n - 1, veces) + doble(n - 1, veces);\n}\n\nint lineal(int n, int\
+    \ *veces) {\n  *veces = *veces + 1;\n  if (n <= 1) {\n    return 1;\n  }\n  return 2 * lineal(n -\
+    \ 1, veces);\n}\n\nint main(void) {\n  int a = 0, b = 0, x, y;\n  x = doble(4, &a);\n  y = lineal(4,\
+    \ &b);\n  printf(\"%d %d\\n\", x, y);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint twice(int n, int *times) {\n  *times = *times + 1;\n  if (n <= 1) {\n \
+    \   return 1;\n  }\n  return twice(n - 1, times) + twice(n - 1, times);\n}\n\nint linear(int n, int\
+    \ *times) {\n  *times = *times + 1;\n  if (n <= 1) {\n    return 1;\n  }\n  return 2 * linear(n -\
+    \ 1, times);\n}\n\nint main(void) {\n  int a = 0, b = 0, x, y;\n  x = twice(4, &a);\n  y = linear(4,\
+    \ &b);\n  printf(\"%d %d\\n\", x, y);\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+pistas:
+- es: Las dos dan lo mismo. Cuenta las llamadas de cada una.
+  en: Both give the same. Count the calls of each.
+explicacion:
+  es: La primera hace un árbol, 1 + 2 + 4 + 8 = 15 llamadas. La segunda, una fila de 4.
+  en: The first makes a tree, 1 + 2 + 4 + 8 = 15 calls. The second, a row of 4.

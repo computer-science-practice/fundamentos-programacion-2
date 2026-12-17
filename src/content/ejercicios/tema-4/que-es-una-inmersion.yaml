@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inmersion
+enunciado:
+  es: ¿Por qué `esCapicua(s)` llama a otra función, `simetrico(s, i, j)`?
+  en: Why does `isPalindrome(s)` call another function, `mirrored(s, i, j)`?
+opciones:
+- texto:
+    es: Porque le faltan parámetros para llamarse
+    en: Because it lacks parameters to call itself
+  correcta: true
+  porque:
+    es: Sin `i` y `j` no puede hablar de "lo de en medio".
+    en: Without `i` and `j` it cannot talk about "the middle part".
+- texto:
+    es: Porque C no deja que se llame a sí misma
+    en: Because C does not let it call itself
+  porque:
+    es: Sí la deja.
+    en: It does let it.
+- texto:
+    es: Porque una función no puede devolver un `bool`
+    en: Because a function cannot return a `bool`
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque así gasta menos memoria
+    en: Because it uses less memory that way
+  porque:
+    es: Hace una llamada más.
+    en: It makes one more call.
+pistas:
+- es: ¿Cómo se diría "la palabra sin la primera ni la última letra"?
+  en: How would you say "the word without the first and last letters"?
+explicacion:
+  es: La de fuera solo hace la primera llamada, con los extremos.
+  en: The outer one only makes the first call, with the ends.

@@ -1,0 +1,34 @@
+tipo: completar
+dificultad: baja
+conceptos:
+- recursividad-mutua
+enunciado:
+  es: Completa el programa para que escriba `n` signos, alternando `+` y `-`.
+  en: Complete the program so that it writes `n` signs, alternating `+` and `-`.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid sumar(int n);\n\nvoid restar(int n) {\n  if (n > 0) {\n    printf(\"-\"\
+    );\n    ____;\n  }\n}\n\nvoid sumar(int n) {\n  if (n > 0) {\n    printf(\"+\");\n    ____;\n  }\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  sumar(n);\n  printf(\"\\n%d\\n\", n);\n \
+    \ return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid plus(int n);\n\nvoid minus(int n) {\n  if (n > 0) {\n    printf(\"-\"\
+    );\n    ____;\n  }\n}\n\nvoid plus(int n) {\n  if (n > 0) {\n    printf(\"+\");\n    ____;\n  }\n\
+    }\n\nint main(void) {\n  int n;\n  scanf(\"%d\", &n);\n  plus(n);\n  printf(\"\\n%d\\n\", n);\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - sumar(n - 1)
+  - restar(n - 1)
+  en:
+  - plus(n - 1)
+  - minus(n - 1)
+casos:
+- '5'
+- '1'
+- '4'
+pistas:
+- es: Cada una pone su signo y le pasa el resto a la otra.
+  en: Each one writes its sign and passes the rest to the other.
+explicacion:
+  es: Se llaman en círculo, y `n` baja en cada llamada.
+  en: They call each other in a circle, and `n` goes down in each call.

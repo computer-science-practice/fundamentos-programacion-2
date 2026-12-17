@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- medida-que-baja
+enunciado:
+  es: '`f(a, b)` se llama unas veces con `f(a - 1, b)` y otras con `f(a, b - 1)`. ¿Qué medida sirve?'
+  en: '`f(a, b)` calls itself sometimes with `f(a - 1, b)` and sometimes with `f(a, b - 1)`. Which measure
+    works?'
+opciones:
+- texto:
+    es: No hay ninguna
+    en: There is none
+  porque:
+    es: Una combinación de las dos sirve.
+    en: A combination of the two works.
+- texto:
+    es: Solo `a`
+    en: Only `a`
+  porque:
+    es: En el segundo caso no baja.
+    en: It does not go down in the second case.
+- texto:
+    es: La resta `a - b`
+    en: The difference `a - b`
+  porque:
+    es: En el segundo caso sube.
+    en: It goes up in the second case.
+- texto:
+    es: La suma `a + b`
+    en: The sum `a + b`
+  correcta: true
+  porque:
+    es: Baja 1 en los dos casos.
+    en: It goes down by 1 in both cases.
+pistas:
+- es: Busca algo que baje pase lo que pase.
+  en: Look for something that goes down whatever happens.
+explicacion:
+  es: La medida puede ser una cuenta con varios parámetros.
+  en: The measure can be a calculation with several parameters.

@@ -1,0 +1,49 @@
+tipo: completar
+dificultad: media
+conceptos:
+- recursividad-con-listas
+enunciado:
+  es: Completa el programa para que guarde los números ordenados.
+  en: Complete the program so that it stores the numbers sorted.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\ntNodo *insertar(tNodo *p, int x) {\n  if (p == NULL || x <= p->dato) {\n    return ____;\n\
+    \  }\n  p->sig = ____;\n  return ____;\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int x;\n  scanf(\"\
+    %d\", &x);\n  while (x != 0) {\n    l = insertar(l, x);\n    scanf(\"%d\", &x);\n  }\n  ver(l);\n\
+    \  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\ntNode *insert(tNode *p, int x) {\n  if (p == NULL || x <= p->item) {\n    return ____;\n\
+    \  }\n  p->next = ____;\n  return ____;\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int x;\n  scanf(\"\
+    %d\", &x);\n  while (x != 0) {\n    l = insert(l, x);\n    scanf(\"%d\", &x);\n  }\n  show(l);\n \
+    \ clear(l);\n  return 0;\n}\n"
+huecos:
+  es:
+  - meter(p, x)
+  - insertar(p->sig, x)
+  - p
+  en:
+  - add(p, x)
+  - insert(p->next, x)
+  - p
+casos:
+- 5 2 7 5 0
+- 1 2 3 0
+- '0'
+- 3 2 1 0
+pistas:
+- es: La función devuelve el principio de la lista con `x` en su sitio.
+  en: The function returns the start of the list with `x` in its place.
+explicacion:
+  es: Si va delante, el principio es el nodo nuevo. Si no, sigue siendo `p`, y lo de detrás lo arregla
+    la llamada.
+  en: If it goes in front, the start is the new node. If not, it is still `p`, and the call fixes what
+    is behind.

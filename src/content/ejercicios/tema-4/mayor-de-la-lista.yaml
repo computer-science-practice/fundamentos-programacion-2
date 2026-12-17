@@ -1,0 +1,27 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recursividad-con-listas
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n} tNodo;\n\nint maximo(const\
+    \ tNodo *p) {\n  int m;\n  if (p->sig == NULL) {\n    return p->dato;\n  }\n  m = maximo(p->sig);\n\
+    \  if (p->dato > m) {\n    m = p->dato;\n  }\n  printf(\"%d \", m);\n  return m;\n}\n\nint main(void)\
+    \ {\n  tNodo c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  b.dato = 45;\n  printf(\"%d\\n\", maximo(&a));\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\ntypedef struct node {\n  int item;\n  struct node *next;\n} tNode;\n\nint maximum(const\
+    \ tNode *p) {\n  int m;\n  if (p->next == NULL) {\n    return p->item;\n  }\n  m = maximum(p->next);\n\
+    \  if (p->item > m) {\n    m = p->item;\n  }\n  printf(\"%d \", m);\n  return m;\n}\n\nint main(void)\
+    \ {\n  tNode c = {30, NULL}, b = {20, &c}, a = {10, &b};\n  b.item = 45;\n  printf(\"%d\\n\", maximum(&a));\n\
+    \  return 0;\n}\n"
+pistas:
+- es: El caso base es la lista de un solo nodo.
+  en: The base case is the list with a single node.
+explicacion:
+  es: El último da 30. Al volver por el 45, el mayor pasa a 45, y por el 10 no cambia. Cada vuelta escribe
+    el que lleva.
+  en: The last one gives 30. On returning past 45, the largest becomes 45, and past 10 it does not change.
+    Each return writes the one so far.

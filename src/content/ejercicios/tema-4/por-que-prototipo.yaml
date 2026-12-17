@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recursividad-mutua
+enunciado:
+  es: En C, ¿por qué dos funciones que se llaman entre sí necesitan un prototipo?
+  en: In C, why do two functions that call each other need a prototype?
+opciones:
+- texto:
+    es: Porque gastan más memoria
+    en: Because they use more memory
+  porque:
+    es: El prototipo no cambia eso.
+    en: The prototype does not change that.
+- texto:
+    es: Porque una usa a la otra antes de que esté escrita
+    en: Because one uses the other before it is written
+  correcta: true
+  porque:
+    es: Las dos no pueden ir primero.
+    en: They cannot both go first.
+- texto:
+    es: Porque devuelven el mismo tipo
+    en: Because they return the same type
+  porque:
+    es: No influye.
+    en: It makes no difference.
+- texto:
+    es: Porque no tienen caso base
+    en: Because they have no base case
+  porque:
+    es: Lo necesitan igual.
+    en: They need it just the same.
+pistas:
+- es: ¿Cuál escribirías arriba?
+  en: Which one would you write at the top?
+explicacion:
+  es: El prototipo dice cómo se llama y qué recibe, y el cuerpo va más abajo.
+  en: The prototype says what it is called and what it receives, and the body goes further down.

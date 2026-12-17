@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recursividad-con-listas
+- recursividad-final
+enunciado:
+  es: 'Dos funciones recorren una lista de un millón de nodos: una con recursividad que no es final y
+    otra con un bucle. ¿Qué problema puede tener la primera?'
+  en: 'Two functions go through a list of a million nodes: one with recursion that is not tail recursion
+    and another with a loop. What problem can the first have?'
+opciones:
+- texto:
+    es: Que cambie el orden de la lista
+    en: That it changes the order of the list
+  porque:
+    es: Recorrer no cambia nada.
+    en: Going through it changes nothing.
+- texto:
+    es: Que se desborde la pila de llamadas
+    en: That the call stack overflows
+  correcta: true
+  porque:
+    es: Queda una llamada pendiente por nodo.
+    en: One call is left pending per node.
+- texto:
+    es: Que se salte algún nodo
+    en: That it skips some node
+  porque:
+    es: Los recorre todos.
+    en: It goes through them all.
+- texto:
+    es: Que no acabe nunca
+    en: That it never ends
+  porque:
+    es: Los nodos que quedan bajan siempre.
+    en: The nodes left always go down.
+pistas:
+- es: ¿Cuántas llamadas están abiertas al llegar al final?
+  en: How many calls are open on reaching the end?
+explicacion:
+  es: Para listas largas, mejor un bucle.
+  en: For long lists, a loop is better.

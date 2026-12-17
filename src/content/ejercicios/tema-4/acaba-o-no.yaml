@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- medida-que-baja
+enunciado:
+  es: '`f(n)` acaba si `n == 0` y, si no, se llama con `n - 2`. ¿Cuál es la precondición más débil que
+    asegura que acaba?'
+  en: '`f(n)` ends if `n == 0` and, if not, calls itself with `n - 2`. What is the weakest precondition
+    that ensures it ends?'
+opciones:
+- texto:
+    es: Que `n` no sea negativo
+    en: That `n` is not negative
+  porque:
+    es: Los impares se saltan el 0.
+    en: Odd numbers skip 0.
+- texto:
+    es: Que `n` sea mayor que 0
+    en: That `n` is greater than 0
+  porque:
+    es: Con 3 pasa de 1 a −1.
+    en: With 3 it goes from 1 to −1.
+- texto:
+    es: Que `n` sea 0
+    en: That `n` is 0
+  porque:
+    es: Asegura que acaba, pero es demasiado fuerte.
+    en: It ensures that it ends, but it is too strong.
+- texto:
+    es: Que `n` sea par y no negativo
+    en: That `n` is even and not negative
+  correcta: true
+  porque:
+    es: Así llega justo a 0.
+    en: That way it reaches exactly 0.
+pistas:
+- es: Prueba con 4 y con 3.
+  en: Try with 4 and with 3.
+explicacion:
+  es: Cambiando el caso base a `n <= 1` bastaría con `n >= 0`.
+  en: Changing the base case to `n <= 1`, `n >= 0` would be enough.

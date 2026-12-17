@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- recursividad-lineal
+- recursividad-final
+enunciado:
+  es: Una función hace `f(n - 1); printf("%d", n); f(n - 1);` si `n > 0`. ¿Cómo es?
+  en: A function does `f(n - 1); printf("%d", n); f(n - 1);` if `n > 0`. What kind is it?
+opciones:
+- texto:
+    es: Lineal y mutua
+    en: Linear and mutual
+  porque:
+    es: No interviene otra función.
+    en: No other function is involved.
+- texto:
+    es: Múltiple y anidada
+    en: Multiple and nested
+  porque:
+    es: Ninguna llamada está en el argumento de otra.
+    en: No call is in the argument of another.
+- texto:
+    es: Múltiple y directa
+    en: Multiple and direct
+  correcta: true
+  porque:
+    es: Se llama dos veces a sí misma.
+    en: It calls itself twice.
+- texto:
+    es: Lineal y final
+    en: Linear and tail
+  porque:
+    es: Se ejecutan las dos llamadas.
+    en: Both calls are run.
+pistas:
+- es: ¿Cuántas llamadas hace cada llamada? ¿A quién?
+  en: How many calls does each call make? To whom?
+explicacion:
+  es: Las llamadas forman un árbol, no una fila.
+  en: The calls form a tree, not a row.

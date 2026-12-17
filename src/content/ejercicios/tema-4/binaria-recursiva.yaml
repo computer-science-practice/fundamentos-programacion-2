@@ -1,0 +1,42 @@
+tipo: completar
+dificultad: alta
+conceptos:
+- inmersion
+- medida-que-baja
+enunciado:
+  es: Completa el programa para que diga en qué casilla está el número, o −1.
+  en: Complete the program so that it says which box the number is in, or −1.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint lugar(const int v[], int ini, int fin, int x) {\n  int m = (ini + fin)\
+    \ / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m] < x)\
+    \ {\n    return lugar(v, ____, x);\n  }\n  return lugar(v, ____, x);\n}\n\nint main(void) {\n  int\
+    \ v[7] = {2, 4, 5, 8, 11, 13, 20};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", lugar(v, 0,\
+    \ 6, x));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint place(const int v[], int start, int end, int x) {\n  int m = (start + end)\
+    \ / 2;\n  if (____) {\n    return -1;\n  }\n  if (v[m] == x) {\n    return m;\n  }\n  if (v[m] < x)\
+    \ {\n    return place(v, ____, x);\n  }\n  return place(v, ____, x);\n}\n\nint main(void) {\n  int\
+    \ v[7] = {2, 4, 5, 8, 11, 13, 20};\n  int x;\n  scanf(\"%d\", &x);\n  printf(\"%d\\n\", place(v, 0,\
+    \ 6, x));\n  return 0;\n}\n"
+huecos:
+  es:
+  - ini > fin
+  - m + 1, fin
+  - ini, m - 1
+  en:
+  - start > end
+  - m + 1, end
+  - start, m - 1
+casos:
+- '11'
+- '2'
+- '20'
+- '9'
+- '1'
+- '30'
+pistas:
+- es: 'La casilla `m` ya se ha mirado: no hace falta volver a mirarla.'
+  en: 'Box `m` has already been looked at: there is no need to look at it again.'
+explicacion:
+  es: Al dejar fuera `m`, el trozo es siempre más pequeño. Si no, con dos casillas podría no acabar nunca.
+  en: By leaving `m` out, the part is always smaller. Otherwise, with two boxes it might never end.

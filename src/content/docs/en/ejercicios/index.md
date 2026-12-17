@@ -14,3 +14,7 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 1. [Pointers, memory and lists](tema-1/) · [exam](tema-1/examen/)
 2. [Preconditions and postconditions](tema-2/) · [exam](tema-2/examen/)
 3. [Top-down design](tema-3/) · [exam](tema-3/examen/)
+
+## Recursion
+
+4. [Kinds of recursion](tema-4/) · [exam](tema-4/examen/)

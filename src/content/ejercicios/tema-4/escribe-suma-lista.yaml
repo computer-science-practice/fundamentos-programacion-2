@@ -1,0 +1,55 @@
+tipo: escribir
+dificultad: baja
+conceptos:
+- recursividad-con-listas
+enunciado:
+  es: Escribe con recursividad la función `sumar`, que suma los datos de una lista. `main` ya está hecho.
+  en: Write with recursion the function `addUp`, which adds up the items of a list. `main` is already
+    done.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nint sumar(const tNodo *p) {\n  /* escribe aquí */\n}\n\nint main(void) {\n  tNodo *l =\
+    \ NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    l = meter(l, x);\n    scanf(\"%d\"\
+    , &x);\n  }\n  printf(\"%d\\n\", sumar(l));\n  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nint addUp(const tNode *p) {\n  /* write here */\n}\n\nint main(void) {\n  tNode *l = NULL;\n\
+    \  int x;\n  scanf(\"%d\", &x);\n  while (x != 0) {\n    l = add(l, x);\n    scanf(\"%d\", &x);\n\
+    \  }\n  printf(\"%d\\n\", addUp(l));\n  clear(l);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct nodo {\n  int dato;\n  struct nodo *sig;\n\
+    } tNodo;\n\ntNodo *meter(tNodo *l, int x) {\n  tNodo *n = malloc(sizeof(tNodo));\n  if (n != NULL)\
+    \ {\n    n->dato = x;\n    n->sig = l;\n  }\n  return n;\n}\n\nvoid ver(const tNodo *l) {\n  while\
+    \ (l != NULL) {\n    printf(\"%d \", l->dato);\n    l = l->sig;\n  }\n  printf(\"fin\\n\");\n}\n\n\
+    void vaciar(tNodo *l) {\n  tNodo *p;\n  while (l != NULL) {\n    p = l;\n    l = l->sig;\n    free(p);\n\
+    \  }\n}\n\nint sumar(const tNodo *p) {\n  if (p == NULL) {\n    return 0;\n  }\n  return p->dato +\
+    \ sumar(p->sig);\n}\n\nint main(void) {\n  tNodo *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while\
+    \ (x != 0) {\n    l = meter(l, x);\n    scanf(\"%d\", &x);\n  }\n  printf(\"%d\\n\", sumar(l));\n\
+    \  vaciar(l);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct node {\n  int item;\n  struct node *next;\n\
+    } tNode;\n\ntNode *add(tNode *l, int x) {\n  tNode *n = malloc(sizeof(tNode));\n  if (n != NULL) {\n\
+    \    n->item = x;\n    n->next = l;\n  }\n  return n;\n}\n\nvoid show(const tNode *l) {\n  while (l\
+    \ != NULL) {\n    printf(\"%d \", l->item);\n    l = l->next;\n  }\n  printf(\"end\\n\");\n}\n\nvoid\
+    \ clear(tNode *l) {\n  tNode *p;\n  while (l != NULL) {\n    p = l;\n    l = l->next;\n    free(p);\n\
+    \  }\n}\n\nint addUp(const tNode *p) {\n  if (p == NULL) {\n    return 0;\n  }\n  return p->item +\
+    \ addUp(p->next);\n}\n\nint main(void) {\n  tNode *l = NULL;\n  int x;\n  scanf(\"%d\", &x);\n  while\
+    \ (x != 0) {\n    l = add(l, x);\n    scanf(\"%d\", &x);\n  }\n  printf(\"%d\\n\", addUp(l));\n  clear(l);\n\
+    \  return 0;\n}\n"
+casos:
+- 4 5 6 0
+- '0'
+- -3 3 1 0
+pistas:
+- es: ¿Cuánto suma una lista vacía?
+  en: What does an empty list add up to?
+explicacion:
+  es: El primer dato más la suma del resto.
+  en: The first item plus the sum of the rest.

@@ -1,0 +1,21 @@
+tipo: salida
+dificultad: media
+conceptos:
+- recursividad-mutua
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid pong(int n);\n\nvoid ping(int n) {\n  if (n > 0) {\n    printf(\"A%d \"\
+    , n);\n    pong(n - 1);\n  }\n}\n\nvoid pong(int n) {\n  if (n > 0) {\n    printf(\"B%d \", n);\n\
+    \    ping(n / 2);\n  }\n}\n\nint main(void) {\n  ping(10);\n  printf(\"fin\\n\");\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid pong(int n);\n\nvoid ping(int n) {\n  if (n > 0) {\n    printf(\"A%d \"\
+    , n);\n    pong(n - 1);\n  }\n}\n\nvoid pong(int n) {\n  if (n > 0) {\n    printf(\"B%d \", n);\n\
+    \    ping(n / 2);\n  }\n}\n\nint main(void) {\n  ping(10);\n  printf(\"end\\n\");\n  return 0;\n}\n"
+pistas:
+- es: Una resta 1 y la otra parte por 2.
+  en: One subtracts 1 and the other halves.
+explicacion:
+  es: 10, 9, 4, 3, 1 y 0. Con 0 ninguna escribe.
+  en: 10, 9, 4, 3, 1 and 0. With 0 neither writes.

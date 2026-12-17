@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recursividad-con-listas
+enunciado:
+  es: En una función recursiva que recorre una lista con `p`, ¿cuál es el caso base habitual?
+  en: In a recursive function that goes through a list with `p`, what is the usual base case?
+opciones:
+- texto:
+    es: Que `p` sea el primer nodo
+    en: That `p` is the first node
+  porque:
+    es: Por ahí se empieza.
+    en: That is where you start.
+- texto:
+    es: Que `p->dato` sea 0
+    en: That `p->item` is 0
+  porque:
+    es: El 0 puede ser un dato.
+    en: 0 may be an item.
+- texto:
+    es: Que `p` sea `NULL`
+    en: That `p` is `NULL`
+  correcta: true
+  porque:
+    es: Es la lista vacía.
+    en: It is the empty list.
+- texto:
+    es: Que queden dos nodos
+    en: That two nodes are left
+  porque:
+    es: Fallaría con listas más cortas.
+    en: It would fail with shorter lists.
+pistas:
+- es: ¿Cuál es la lista más pequeña que hay?
+  en: What is the smallest list there is?
+explicacion:
+  es: Y la llamada se hace con `p->sig`.
+  en: And the call is made with `p->next`.

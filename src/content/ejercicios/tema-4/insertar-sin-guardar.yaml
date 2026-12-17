@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recursividad-con-listas
+enunciado:
+  es: Se usa `insertar(lista, 1);` sin guardar lo que devuelve, con una lista ordenada que empieza por
+    4. ¿Qué pasa?
+  en: '`insert(list, 1);` is used without keeping what it returns, with a sorted list that starts with
+    4. What happens?'
+opciones:
+- texto:
+    es: El 1 queda detrás del 4
+    en: The 1 is left after the 4
+  porque:
+    es: Va delante.
+    en: It goes in front.
+- texto:
+    es: '`lista` sigue empezando por el 4 y el 1 se pierde'
+    en: '`list` still starts with 4 and the 1 is lost'
+  correcta: true
+  porque:
+    es: El principio nuevo no se ha guardado.
+    en: The new start has not been kept.
+- texto:
+    es: '`lista` empieza por el 1'
+    en: '`list` starts with 1'
+  porque:
+    es: La función recibe una copia del puntero.
+    en: The function receives a copy of the pointer.
+- texto:
+    es: La lista queda vacía
+    en: The list is left empty
+  porque:
+    es: Los nodos que había no cambian.
+    en: The nodes there were do not change.
+pistas:
+- es: ¿Quién sabe dónde está el nodo del 1?
+  en: Who knows where the node with 1 is?
+explicacion:
+  es: Con un 6 parecería que funciona, porque el principio no cambia. Por eso es un error difícil de ver.
+  en: With a 6 it would seem to work, because the start does not change. That is why it is a hard mistake
+    to see.

@@ -1,0 +1,38 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- comprobar-una-recursiva
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que cuente cuántas veces aparece la cifra
+    `c` en `n`, que es mayor que 0.
+  en: This program has a mistake. Find it and fix it so that it counts how many times the digit `c` appears
+    in `n`, which is greater than 0.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint cuantos(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
+    \ 10 == c) {\n    return 1 + cuantos(n / 10, c);\n  }\n  return 1 + cuantos(n / 10, c);\n}\n\nint\
+    \ main(void) {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", cuantos(n, c));\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nint howMany(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
+    \ 10 == c) {\n    return 1 + howMany(n / 10, c);\n  }\n  return 1 + howMany(n / 10, c);\n}\n\nint\
+    \ main(void) {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", howMany(n, c));\n  return\
+    \ 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint cuantos(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
+    \ 10 == c) {\n    return 1 + cuantos(n / 10, c);\n  }\n  return cuantos(n / 10, c);\n}\n\nint main(void)\
+    \ {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", cuantos(n, c));\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\nint howMany(int n, int c) {\n  if (n == 0) {\n    return 0;\n  }\n  if (n %\
+    \ 10 == c) {\n    return 1 + howMany(n / 10, c);\n  }\n  return howMany(n / 10, c);\n}\n\nint main(void)\
+    \ {\n  int n, c;\n  scanf(\"%d %d\", &n, &c);\n  printf(\"%d\\n\", howMany(n, c));\n  return 0;\n\
+    }\n"
+casos:
+- 5254 5
+- 111 1
+- 908 3
+pistas:
+- es: Supón que la llamada está bien. ¿Está bien el resultado en los dos casos?
+  en: Assume the call is right. Is the result right in both cases?
+explicacion:
+  es: Si la última cifra no es `c`, hay las mismas que en el resto del número.
+  en: If the last digit is not `c`, there are as many as in the rest of the number.

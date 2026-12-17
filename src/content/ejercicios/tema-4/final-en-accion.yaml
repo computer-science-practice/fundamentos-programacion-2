@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recursividad-final
+enunciado:
+  es: ¿Cuándo es final la recursividad de una función `void`?
+  en: When is the recursion of a `void` function tail recursion?
+opciones:
+- texto:
+    es: Cuando no hay nada que hacer después de la llamada
+    en: When there is nothing to do after the call
+  correcta: true
+  porque:
+    es: Al volver, la función acaba.
+    en: On returning, the function ends.
+- texto:
+    es: Cuando no tiene parámetros
+    en: When it has no parameters
+  porque:
+    es: No tiene que ver.
+    en: That has nothing to do with it.
+- texto:
+    es: Nunca, porque no devuelve nada
+    en: Never, because it returns nothing
+  porque:
+    es: Importa lo que queda por hacer.
+    en: What matters is what is left to do.
+- texto:
+    es: Cuando escribe algo después de la llamada
+    en: When it writes something after the call
+  porque:
+    es: Entonces queda algo pendiente.
+    en: Then something is left pending.
+pistas:
+- es: Mira si hay instrucciones detrás.
+  en: See whether there are instructions after it.
+explicacion:
+  es: Recorrer una lista escribiendo antes de llamar es final; escribiendo después, no.
+  en: Going through a list writing before the call is tail recursion; writing after it is not.

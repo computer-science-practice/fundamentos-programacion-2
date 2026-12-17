@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comprobar-una-recursiva
+- precondicion
+enunciado:
+  es: '`media(v, n)` tiene `Pre: n > 0` y se llama con `media(v, n - 1)` sin ningún caso base para `n`
+    = 1. ¿Qué comprobación falla?'
+  en: '`average(v, n)` has `Pre: n > 0` and calls itself with `average(v, n - 1)` without any base case
+    for `n` = 1. Which check fails?'
+opciones:
+- texto:
+    es: Que el resultado sea correcto si lo es la llamada
+    en: That the result is right if the call is
+  porque:
+    es: Esa puede estar bien.
+    en: That one may be fine.
+- texto:
+    es: Que el caso base cumpla la postcondición
+    en: That the base case meets the postcondition
+  porque:
+    es: No hay caso base que mirar.
+    en: There is no base case to look at.
+- texto:
+    es: 'Ninguna: está bien'
+    en: 'None: it is fine'
+  porque:
+    es: Con un dato ya se rompe.
+    en: With one item it already breaks.
+- texto:
+    es: Que la llamada cumpla la precondición
+    en: That the call meets the precondition
+  correcta: true
+  porque:
+    es: Con `n` = 1 llama con 0.
+    en: With `n` = 1 it calls with 0.
+pistas:
+- es: Prueba con `n` = 1.
+  en: Try with `n` = 1.
+explicacion:
+  es: La función se usaría mal a sí misma. Hace falta el caso `n` = 1, que devuelve `v[0]`.
+  en: The function would be misusing itself. The case `n` = 1, which returns `v[0]`, is needed.
