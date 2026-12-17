@@ -1,0 +1,10 @@
+nombre: { es: "Qué lista elegir", en: "Which list to choose" }
+tipo: regla
+definicion:
+  es: "Simple si solo se va hacia delante. Doble si hay que volver atrás o borrar un nodo que ya se tiene. Vector si se llega a los datos por su posición."
+  en: "Singly linked if you only go forwards. Doubly linked if you have to go back or delete a node you already have. Array if you reach the items by their position."
+relacionados:
+  - lista-doble
+  - cursor-de-una-lista
+  - { id: fundamentos-programacion/lista-o-vector, nombre: { es: "Lista o vector", en: "List or array" } }
+  - ordenes-habituales

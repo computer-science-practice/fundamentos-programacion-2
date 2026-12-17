@@ -1,0 +1,14 @@
+nombre: { es: "Lista doblemente enlazada", en: "Doubly linked list" }
+tipo: definicion
+definicion:
+  es: "Lista en la que cada nodo apunta al siguiente y al anterior. Se guarda dónde están el primero y el último, y se recorre en los dos sentidos."
+  en: "List in which each node points to the next one and to the previous one. It stores where the first and the last are, and can be gone through in both directions."
+ejemplo:
+  es: "`typedef struct nodo { int dato; struct nodo *sig; struct nodo *ant; } tNodo;`"
+  en: "`typedef struct node { int item; struct node *next; struct node *prev; } tNode;`"
+alias: { es: ["lista doble"], en: ["double list"] }
+relacionados:
+  - ida-y-vuelta
+  - insertar-en-una-lista-doble
+  - borrar-dado-el-nodo
+  - { id: fundamentos-programacion/lista-enlazada, nombre: { es: "Lista enlazada", en: "Linked list" } }

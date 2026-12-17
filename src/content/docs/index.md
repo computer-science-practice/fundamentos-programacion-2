@@ -49,5 +49,5 @@ orden.
 ### Construir con tipos abstractos
 
 9. [Tipos abstractos y programas en varios archivos](temario/tema-9/) · [resumen](resumen/tema-9/)
-10. Listas dobles
+10. [Listas dobles](temario/tema-10/) · [resumen](resumen/tema-10/)
 11. Estructuras dentro de estructuras

@@ -28,5 +28,5 @@ A condensed version of each topic, for revision.
 ## Building with abstract types
 
 9. [Abstract types and programs in several files](tema-9/)
-10. Doubly linked lists
+10. [Doubly linked lists](tema-10/)
 11. Structures inside structures

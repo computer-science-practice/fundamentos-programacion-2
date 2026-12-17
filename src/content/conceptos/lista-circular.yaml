@@ -1,0 +1,14 @@
+nombre: { es: "Lista circular", en: "Circular list" }
+tipo: definicion
+definicion:
+  es: "Lista en la que el último nodo apunta al primero en lugar de a `NULL`. No tiene final: el recorrido acaba al volver a donde empezó."
+  en: "List in which the last node points to the first one instead of to `NULL`. It has no end: the traversal finishes on returning to where it started."
+ejemplo:
+  es: "Los turnos de un juego de mesa: después del último jugador va otra vez el primero."
+  en: "The turns in a board game: after the last player comes the first one again."
+relacionados:
+  - nodo-base
+  - { id: fundamentos-programacion/recorrer-una-lista, nombre: { es: "Recorrer una lista", en: "Traversing a list" } }
+errores:
+  - es: "Recorrerla hasta encontrar `NULL`: no aparece nunca."
+    en: "Going through it until `NULL` is found: it never appears."

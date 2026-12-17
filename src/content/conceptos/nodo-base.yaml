@@ -1,0 +1,18 @@
+nombre: { es: "Nodo base", en: "Base node" }
+tipo: metodo
+definicion:
+  es: "Un nodo de más, sin dato, que está siempre. Une el final con el principio, y así todos los nodos tienen vecino a los dos lados y desaparecen los casos especiales."
+  en: "An extra node, without an item, that is always there. It joins the end to the start, so every node has a neighbour on both sides and the special cases disappear."
+ejemplo:
+  es: "Lista vacía: la base apunta a sí misma, `base.ant == &base` y `base.sig == &base`."
+  en: "Empty list: the base points to itself, `base.prev == &base` and `base.next == &base`."
+alias: { es: ["nodo centinela"], en: ["sentinel node", "dummy node"] }
+relacionados:
+  - lista-circular
+  - insertar-en-una-lista-doble
+  - { id: fundamentos-programacion/centinela, nombre: { es: "Valor centinela", en: "Sentinel value" } }
+errores:
+  - es: "Tratar la base como un dato más al escribir o contar."
+    en: "Treating the base as one more item when writing or counting."
+  - es: "Copiar la lista con `=`: las flechas de los nodos siguen yendo a la base vieja."
+    en: "Copying the list with `=`: the arrows of the nodes still go to the old base."

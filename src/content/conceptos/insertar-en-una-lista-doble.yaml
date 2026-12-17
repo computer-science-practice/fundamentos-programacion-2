@@ -1,0 +1,16 @@
+nombre: { es: "Insertar en una lista doble", en: "Inserting into a doubly linked list" }
+tipo: metodo
+definicion:
+  es: "Son cuatro flechas. Primero, las dos del nodo nuevo; después, la de ida del anterior y la de vuelta del siguiente. Si alguno de los dos no existe, cambia el principio o el final de la lista."
+  en: "There are four arrows. First, the two of the new node; then the forward one of the previous node and the backward one of the next. If either of the two does not exist, the start or the end of the list changes."
+ejemplo:
+  es: "`n->ant = p; n->sig = p->sig; n->ant->sig = n; n->sig->ant = n;`"
+  en: "`n->prev = p; n->next = p->next; n->prev->next = n; n->next->prev = n;`"
+relacionados:
+  - lista-doble
+  - ida-y-vuelta
+  - nodo-base
+  - { id: fundamentos-programacion/insertar-en-una-lista, nombre: { es: "Añadir en medio", en: "Inserting in the middle" } }
+errores:
+  - es: "Cambiar `p->sig` antes de haberlo copiado en `n->sig`: se pierde el resto de la lista."
+    en: "Changing `p->next` before copying it into `n->next`: the rest of the list is lost."

@@ -1,0 +1,16 @@
+nombre: { es: "Cursor de una lista", en: "Cursor of a list" }
+tipo: definicion
+definicion:
+  es: "Un puntero, guardado en la lista, al sitio en el que se está trabajando. Insertar, borrar o moverse uno desde ahí es $O(1)$."
+  en: "A pointer, stored in the list, to the place where you are working. Inserting, deleting or moving by one from there is $O(1)$."
+ejemplo:
+  es: "El cursor de un editor de texto, o la canción que suena en una lista de reproducción."
+  en: "The cursor of a text editor, or the song that is playing in a playlist."
+alias: { es: ["punto de interés"], en: ["point of interest"] }
+relacionados:
+  - lista-doble
+  - borrar-dado-el-nodo
+  - que-lista-elegir
+errores:
+  - es: "Borrar el nodo del cursor sin moverlo antes: se queda apuntando a memoria liberada."
+    en: "Deleting the node of the cursor without moving it first: it is left pointing to freed memory."

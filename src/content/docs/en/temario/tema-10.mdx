@@ -1,0 +1,170 @@
+---
+title: 'Topic 10. Doubly linked lists'
+description: Lists in which each node knows the next one and the previous one. Inserting and deleting without going through the list, circular lists, the base node that removes the special cases and the cursor.
+sidebar:
+  label: '10. Doubly linked lists'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '@computer-science-practice/toolkit/programming/components/Memoria.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+In a line of people, each one only sees the back of the one in front. If someone leaves, the person behind has to notice, but the one leaving does not even know who that is: they cannot see them. In a ring of people holding hands, each one gives one hand to the person on their left and the other to the person on their right. If someone leaves, they join the hands of their two neighbours and that is it.
+
+The [[fundamentos-programacion/lista-enlazada|linked list]] you know is the line. This one is the ring.
+
+## Two arrows per node
+
+<Explica concepto="lista-doble">
+
+In a singly linked list, deleting a node forces you to look for the previous one from the start, because its arrow has to change. And to go through it backwards you need a [[pila-propia|stack]], or a recursive function.
+
+Both things are fixed by storing **another arrow** in each node:
+
+```c
+typedef struct node {
+  int item;
+  struct node *next;
+  struct node *prev;
+} tNode;
+```
+
+The list stores where the **first** one is and where the **last** one is. So you can start from either of the two sides.
+
+<Programa nombre="tema-10/doble" />
+
+Before the first `show`, memory looks like this:
+
+<Memoria nombre="tema-10/doble" lenguaje="c" linea={77} pie="Each node points to its two neighbours. At the ends, NULL." />
+
+</Explica>
+
+<Explica concepto="ida-y-vuelta">
+
+Each link is written twice, as the way forward of one node and the way back of the other. The two have to say the same. That is the [[invariante-de-la-representacion|invariant]]:
+
+- If `p` has a next one, `p->next->prev` is `p`.
+- The `prev` of the first one is `NULL`, and so is the `next` of the last one.
+- Either `first` and `last` are both `NULL`, because it is empty, or neither of them is.
+
+The most common mistake is to fix only the way forward. `show` writes the list perfectly, and nobody finds out until someone goes through it backwards. That is why, when testing a doubly linked list, you have to write it **in both directions**.
+
+</Explica>
+
+## Inserting and deleting
+
+<Explica concepto="insertar-en-una-lista-doble">
+
+To put a node between two others you have to give a value to **four arrows**. The order that does not fail:
+
+1. The two of the **new** node. The list has not been touched yet, so nothing can be lost.
+2. The forward one of its previous node and the backward one of its next node.
+
+<Memoria nombre="tema-10/doble" lenguaje="c" linea={27} vez={3} pie="5 is inserted after 3. It already has its two arrows, and the list does not yet know that it exists." />
+
+What if there is no previous one, because it goes at the start? Then what changes is `first`. And if there is no next one? `last` changes. Those are the two `if` statements of the function, one for each side, and they cover the four cases: in the middle, at the start, at the end and in an empty list.
+
+</Explica>
+
+<Explica concepto="borrar-dado-el-nodo">
+
+To take out a node, **its neighbours are joined**: the way forward of the previous one jumps to the next one, and the way back of the next one, to the previous one. That is two arrows. The ones of the node that leaves do not matter, because it is freed.
+
+There is no loop. If you already have the pointer to the node, it is $O(1)$. In a singly linked list it is $O(n)$, because you have to look for the previous one.
+
+But **having the pointer** is the key. If what you know is the item, you have to find it first, and that is still $O(n)$.
+
+</Explica>
+
+## No start and no end
+
+<Explica concepto="lista-circular">
+
+In a **circular list**, the last one points to the first one. It is useful for things that go round and round: the turns in a game, a playlist that repeats.
+
+There is no `NULL`, so the usual traversal would never end. You have to stop **on returning to the start**, and check it after moving forward, because otherwise you would not take a single step:
+
+```c
+if (first != NULL) {
+  p = first;
+  do {
+    printf("%d ", p->item);
+    p = p->next;
+  } while (p != first);
+}
+```
+
+It can be singly or doubly linked. The doubly linked one is the complete ring: everybody has someone on each side.
+
+</Explica>
+
+<Explica concepto="nodo-base">
+
+The `if` statements when inserting and taking out are there because of the ends. What if there were no ends?
+
+The trick is to add a node that **is always there** and stores no item, the **base node**. The list is circular and goes through it: its next one is the first, and its previous one, the last. When it is empty, the base points to itself.
+
+<Programa nombre="tema-10/centinela" />
+
+<Memoria nombre="tema-10/centinela" lenguaje="c" linea={54} pie="The base closes the circle. Its item is not used." />
+
+Compare `insertAfter` and `takeOut` with the previous ones: **all the cases have disappeared**. Each node always has two real neighbours. The four arrows are changed without asking anything, and the list does not even have to be passed.
+
+- Inserting at the start is inserting after the base.
+- Inserting at the end is inserting after `base.prev`.
+- The traversal ends on returning to the base.
+
+It costs one extra node per list. In return there is half the code and there are fewer places to make a mistake.
+
+There is one detail: the nodes at the ends point to the base, which is **inside** the variable `l`. If `l` is copied with `=`, the nodes still point to the old base. A list like this is always passed with a pointer.
+
+</Explica>
+
+## Working in one place
+
+<Explica concepto="cursor-de-una-lista">
+
+When you write in an editor, almost everything happens **around the cursor**: you type a letter, you erase the previous one, you go left. With an array, each letter in the middle means moving all the ones after it. With a doubly linked list that remembers where the cursor is, each of those things is $O(1)$.
+
+<Programa nombre="tema-10/editor" />
+
+`<` and `>` move the cursor and `-` erases. Typing `csa`, going back twice and typing `a` gives `casa`.
+
+Notice three things:
+
+- The cursor is **between** two letters. What is stored is the node on its left, and if it is at the start of the text, that node is the base. That is why there are no special cases here either.
+- `erase` moves the cursor **before** freeing the node. The other way round, it would point to memory that no longer belongs to it.
+- To jump to letter 500 you have to go through all of them. The list is good for moving one by one, not for jumping.
+
+</Explica>
+
+## Which list to choose
+
+<Explica concepto="que-lista-elegir">
+
+| Operation | Array | Singly linked | Doubly linked |
+|---|---|---|---|
+| Going to position $i$ | $O(1)$ | $O(n)$ | $O(n)$ |
+| Inserting at the start | $O(n)$ | $O(1)$ | $O(1)$ |
+| Inserting at the end | $O(1)$, if it fits | $O(n)$, or $O(1)$ if the last one is stored | $O(1)$ |
+| Taking out the last one | $O(1)$ | $O(n)$ | $O(1)$ |
+| Taking out a node you already have | $O(n)$ | $O(n)$ | $O(1)$ |
+| Going through it backwards | $O(n)$ | $O(n)$, with a stack | $O(n)$ |
+| Extra memory per item | None | One arrow | Two arrows |
+
+- **You only go forwards**: singly linked. It is smaller and has half as many arrows to look after.
+- **You have to go back, take out from the end or delete nodes you already have**: doubly linked, with a base node.
+- **You reach the items by their number, or you need binary search**: array.
+
+And the lesson of topic 9: if the list is an [[tipo-opaco|opaque]] type, you can start with the singly linked one and change it later.
+
+</Explica>
+
+## Practice
+
+1. Write a function that checks the invariant of a doubly linked list: that the way forward and the way back match.
+2. Add to the list with a base node a function that looks for an item and returns its node, or `NULL` if it is not there.
+3. Reverse a doubly linked list by changing the arrows. What has to be done with each node?
+4. Add two keys to the editor, one that takes the cursor to the start and another to the end. How much do they cost?
+5. Make a queue with a doubly linked list with a base node. Which operations become a single line?

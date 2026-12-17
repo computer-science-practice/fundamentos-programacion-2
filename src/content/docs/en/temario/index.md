@@ -28,5 +28,5 @@ A full explanation of each topic in the subject. Topics are published one at a t
 ## Building with abstract types
 
 9. [Abstract types and programs in several files](tema-9/)
-10. Doubly linked lists
+10. [Doubly linked lists](tema-10/)
 11. Structures inside structures

@@ -1,0 +1,170 @@
+---
+title: 'Tema 10. Listas dobles'
+description: Listas en las que cada nodo conoce al siguiente y al anterior. Insertar y borrar sin recorrer, listas circulares, el nodo base que quita los casos especiales y el cursor.
+sidebar:
+  label: '10. Listas dobles'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Memoria from '@computer-science-practice/toolkit/programming/components/Memoria.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+En una fila de personas, cada una ve solo la espalda de la de delante. Si alguien se va, quien iba detrás tiene que darse cuenta, pero el que se marcha no sabe ni quién es: no lo ve. En un corro, cada persona da una mano a la de su izquierda y otra a la de su derecha. Si alguien se va, une las manos de sus dos vecinos y ya está.
+
+La [[fundamentos-programacion/lista-enlazada|lista enlazada]] que conoces es la fila. Esta es el corro.
+
+## Dos flechas por nodo
+
+<Explica concepto="lista-doble">
+
+En una lista simple, borrar un nodo obliga a buscar el anterior desde el principio, porque hay que cambiar su flecha. Y para recorrerla al revés hace falta una [[pila-propia|pila]], o una función recursiva.
+
+Las dos cosas se arreglan guardando en cada nodo **otra flecha**:
+
+```c
+typedef struct nodo {
+  int dato;
+  struct nodo *sig;
+  struct nodo *ant;
+} tNodo;
+```
+
+La lista guarda dónde está el **primero** y dónde el **último**. Así se puede empezar por cualquiera de los dos lados.
+
+<Programa nombre="tema-10/doble" />
+
+Antes del primer `escribir`, la memoria está así:
+
+<Memoria nombre="tema-10/doble" lenguaje="c" linea={77} pie="Cada nodo apunta a sus dos vecinos. En los extremos, NULL." />
+
+</Explica>
+
+<Explica concepto="ida-y-vuelta">
+
+Cada enlace está escrito dos veces, en la ida de un nodo y en la vuelta del otro. Las dos tienen que decir lo mismo. Ese es el [[invariante-de-la-representacion|invariante]]:
+
+- Si `p` tiene siguiente, `p->sig->ant` es `p`.
+- El `ant` del primero es `NULL`, y el `sig` del último, también.
+- O `primero` y `ultimo` son los dos `NULL`, porque está vacía, o no lo es ninguno.
+
+El fallo más común es arreglar solo la ida. `escribir` saca la lista perfecta, y nadie se entera hasta que alguien la recorre al revés. Por eso, al probar una lista doble hay que escribirla **en los dos sentidos**.
+
+</Explica>
+
+## Insertar y borrar
+
+<Explica concepto="insertar-en-una-lista-doble">
+
+Para meter un nodo entre dos hay que dar valor a **cuatro flechas**. El orden que no falla:
+
+1. Las dos del nodo **nuevo**. Todavía no se ha tocado la lista, así que no se puede perder nada.
+2. La de ida de su anterior y la de vuelta de su siguiente.
+
+<Memoria nombre="tema-10/doble" lenguaje="c" linea={27} vez={3} pie="Se inserta el 5 detrás del 3. Ya tiene sus dos flechas, y la lista aún no sabe que existe." />
+
+¿Y si no hay anterior, porque va al principio? Entonces lo que cambia es `primero`. ¿Y si no hay siguiente? Cambia `ultimo`. Son los dos `if` de la función, uno por cada lado, y cubren los cuatro casos: en medio, al principio, al final y en una lista vacía.
+
+</Explica>
+
+<Explica concepto="borrar-dado-el-nodo">
+
+Para quitar un nodo se **unen sus vecinos**: la ida del anterior salta al siguiente, y la vuelta del siguiente, al anterior. Son dos flechas. Las del nodo que se va no importan, porque se libera.
+
+No hay ningún bucle. Si ya se tiene el puntero al nodo, es $O(1)$. En una lista simple es $O(n)$, porque hay que buscar el anterior.
+
+Eso sí, **tener el puntero** es la clave. Si lo que se sabe es el dato, primero hay que encontrarlo, y eso sigue siendo $O(n)$.
+
+</Explica>
+
+## Sin principio ni final
+
+<Explica concepto="lista-circular">
+
+En una **lista circular**, el último apunta al primero. Sirve para lo que da vueltas: los turnos de un juego, una lista de canciones que se repite.
+
+No hay ningún `NULL`, así que el recorrido de siempre no acabaría. Hay que parar **al volver al principio**, y mirarlo después de avanzar, porque si no, no se daría ni un paso:
+
+```c
+if (primero != NULL) {
+  p = primero;
+  do {
+    printf("%d ", p->dato);
+    p = p->sig;
+  } while (p != primero);
+}
+```
+
+Puede ser simple o doble. La doble es el corro completo: todos tienen a alguien a cada lado.
+
+</Explica>
+
+<Explica concepto="nodo-base">
+
+Los `if` de insertar y de quitar están ahí por los extremos. ¿Y si no hubiera extremos?
+
+El truco es añadir un nodo que **está siempre** y no guarda ningún dato, el **nodo base**. La lista es circular y pasa por él: su siguiente es el primero, y su anterior, el último. Cuando está vacía, la base se apunta a sí misma.
+
+<Programa nombre="tema-10/centinela" />
+
+<Memoria nombre="tema-10/centinela" lenguaje="c" linea={54} pie="La base cierra el círculo. Su dato no se usa." />
+
+Compara `insertarDetras` y `quitar` con las de antes: **han desaparecido todos los casos**. Cada nodo tiene siempre dos vecinos de verdad. Las cuatro flechas se cambian sin preguntar nada, y tampoco hace falta pasar la lista.
+
+- Insertar al principio es insertar detrás de la base.
+- Insertar al final es insertar detrás de `base.ant`.
+- El recorrido acaba al volver a la base.
+
+Cuesta un nodo de más por lista. A cambio hay la mitad de código y menos sitios donde equivocarse.
+
+Hay un detalle: los nodos de los extremos apuntan a la base, que está **dentro** de la variable `l`. Si se copia `l` con `=`, los nodos siguen apuntando a la base vieja. Una lista así se pasa siempre con un puntero.
+
+</Explica>
+
+## Trabajar en un sitio
+
+<Explica concepto="cursor-de-una-lista">
+
+Al escribir en un editor, casi todo pasa **alrededor del cursor**: se teclea una letra, se borra la anterior, se va a la izquierda. Con un vector, cada letra en medio obliga a mover todas las de detrás. Con una lista doble que recuerda dónde está el cursor, cada una de esas cosas es $O(1)$.
+
+<Programa nombre="tema-10/editor" />
+
+`<` y `>` mueven el cursor y `-` borra. Al teclear `csa`, volver dos veces y teclear `a` queda `casa`.
+
+Fíjate en tres cosas:
+
+- El cursor está **entre** dos letras. Se guarda el nodo que queda a su izquierda, y si está al principio del texto, ese nodo es la base. Por eso tampoco hay casos especiales.
+- `borrar` mueve el cursor **antes** de liberar el nodo. Al revés, apuntaría a memoria que ya no es suya.
+- Para saltar a la letra 500 hay que pasar por todas. La lista es buena para moverse de uno en uno, no para dar saltos.
+
+</Explica>
+
+## Qué lista elegir
+
+<Explica concepto="que-lista-elegir">
+
+| Operación | Vector | Lista simple | Lista doble |
+|---|---|---|---|
+| Ir a la posición $i$ | $O(1)$ | $O(n)$ | $O(n)$ |
+| Insertar al principio | $O(n)$ | $O(1)$ | $O(1)$ |
+| Insertar al final | $O(1)$, si cabe | $O(n)$, o $O(1)$ si se guarda el último | $O(1)$ |
+| Quitar el último | $O(1)$ | $O(n)$ | $O(1)$ |
+| Quitar un nodo que ya se tiene | $O(n)$ | $O(n)$ | $O(1)$ |
+| Recorrer al revés | $O(n)$ | $O(n)$, con una pila | $O(n)$ |
+| Memoria de más por dato | Ninguna | Una flecha | Dos flechas |
+
+- **Solo se va hacia delante**: simple. Es más pequeña y tiene la mitad de flechas que cuidar.
+- **Hay que volver atrás, quitar por el final o borrar nodos que ya se tienen**: doble, con nodo base.
+- **Se llega a los datos por su número, o hay que hacer búsqueda binaria**: vector.
+
+Y la lección del tema 9: si la lista es un tipo [[tipo-opaco|opaco]], se puede empezar con la simple y cambiarla después.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una función que compruebe el invariante de una lista doble: que la ida y la vuelta coinciden.
+2. Añade a la lista con nodo base una función que busque un dato y devuelva su nodo, o `NULL` si no está.
+3. Da la vuelta a una lista doble cambiando las flechas. ¿Qué hay que hacer con cada nodo?
+4. Añade al editor dos teclas, una que lleve el cursor al principio y otra al final. ¿Cuánto cuestan?
+5. Haz una cola con una lista doble con nodo base. ¿Qué operaciones se quedan en una línea?

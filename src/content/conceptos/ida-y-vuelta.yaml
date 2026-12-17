@@ -1,0 +1,14 @@
+nombre: { es: "Invariante de la lista doble", en: "Invariant of the doubly linked list" }
+tipo: regla
+definicion:
+  es: "Si de un nodo se va al siguiente y se vuelve al anterior, se llega al mismo nodo. El primero no tiene anterior y el último no tiene siguiente."
+  en: "If you go from a node to the next one and back to the previous one, you reach the same node. The first one has no previous one and the last one has no next one."
+ejemplo:
+  es: "`p->sig->ant == p`, siempre que `p->sig` no sea `NULL`."
+  en: "`p->next->prev == p`, as long as `p->next` is not `NULL`."
+relacionados:
+  - lista-doble
+  - invariante-de-la-representacion
+errores:
+  - es: "Cambiar las flechas de ida y olvidar las de vuelta: al derecho se ve bien, y al revés, no."
+    en: "Changing the forward arrows and forgetting the backward ones: forwards it looks fine, and backwards it does not."

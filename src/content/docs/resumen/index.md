@@ -28,5 +28,5 @@ Versión condensada de cada tema, pensada para repasar.
 ## Construir con tipos abstractos
 
 9. [Tipos abstractos y programas en varios archivos](tema-9/)
-10. Listas dobles
+10. [Listas dobles](tema-10/)
 11. Estructuras dentro de estructuras

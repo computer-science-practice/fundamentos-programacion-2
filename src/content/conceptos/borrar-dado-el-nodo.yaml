@@ -1,0 +1,15 @@
+nombre: { es: "Borrar un nodo sin recorrer la lista", en: "Deleting a node without going through the list" }
+tipo: metodo
+definicion:
+  es: "En una lista doble, el nodo sabe quién es su anterior. Se unen sus dos vecinos y se libera: es $O(1)$."
+  en: "In a doubly linked list, the node knows which one is its previous one. Its two neighbours are joined and it is freed: it is $O(1)$."
+ejemplo:
+  es: "`p->ant->sig = p->sig; p->sig->ant = p->ant; free(p);`"
+  en: "`p->prev->next = p->next; p->next->prev = p->prev; free(p);`"
+relacionados:
+  - lista-doble
+  - ida-y-vuelta
+  - { id: fundamentos-programacion/borrar-un-nodo, nombre: { es: "Quitar un nodo", en: "Removing a node" } }
+errores:
+  - es: "Recorrer la lista con `p = p->sig` después de `free(p)`. El siguiente se guarda antes."
+    en: "Going on through the list with `p = p->next` after `free(p)`. The next one has to be saved first."
