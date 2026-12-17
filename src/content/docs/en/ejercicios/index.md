@@ -19,3 +19,7 @@ you say what a program shows or fill in its gaps, and it is run to check your an
 
 4. [Kinds of recursion](tema-4/) · [exam](tema-4/examen/)
 5. [From recursion to loops](tema-5/) · [exam](tema-5/examen/)
+
+## The cost of algorithms
+
+6. [How long a program takes](tema-6/) · [exam](tema-6/examen/)

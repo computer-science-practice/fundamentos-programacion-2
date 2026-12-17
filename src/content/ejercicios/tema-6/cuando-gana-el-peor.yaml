@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- como-crece-un-coste
+enunciado:
+  es: Un programa da $50n$ pasos y otro, $n^2$. ¿Con qué tamaños da menos pasos el segundo?
+  en: One program takes $50n$ steps and another, $n^2$. For which sizes does the second take fewer steps?
+opciones:
+- texto:
+    es: Con menos de 50 datos
+    en: With fewer than 50 items
+  correcta: true
+  porque:
+    es: A los 50 empatan, con 2500 pasos.
+    en: At 50 they tie, with 2500 steps.
+- texto:
+    es: Siempre
+    en: Always
+  porque:
+    es: Con 100 datos da 10 000 contra 5000.
+    en: With 100 items it takes 10,000 against 5000.
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Con 10 datos da 100 contra 500.
+    en: With 10 items it takes 100 against 500.
+- texto:
+    es: Con más de 50 datos
+    en: With more than 50 items
+  porque:
+    es: Ahí el cuadrado ya es mayor.
+    en: There the square is already larger.
+pistas:
+- es: ¿Con qué `n` empatan?
+  en: For which `n` do they tie?
+explicacion:
+  es: El orden dice quién gana cuando los datos crecen, no con pocos.
+  en: The order says who wins when the data grow, not with a few.

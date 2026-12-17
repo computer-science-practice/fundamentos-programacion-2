@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-del-coste
+enunciado:
+  es: Un `if` tiene una rama de $O(1)$ y otra de $O(n)$. ¿Qué orden se le da en el peor caso?
+  en: An `if` has one branch of $O(1)$ and another of $O(n)$. What order is it given in the worst case?
+opciones:
+- texto:
+    es: La mitad de las dos, $O(n/2)$
+    en: Half of the two, $O(n/2)$
+  porque:
+    es: No es una media.
+    en: It is not an average.
+- texto:
+    es: El de la más barata, $O(1)$
+    en: That of the cheaper one, $O(1)$
+  porque:
+    es: Ese sería el mejor caso.
+    en: That would be the best case.
+- texto:
+    es: El producto de las dos, $O(n^2)$
+    en: The product of the two, $O(n^2)$
+  porque:
+    es: Solo se ejecuta una.
+    en: Only one is run.
+- texto:
+    es: El de la rama más cara, $O(n)$
+    en: That of the dearer branch, $O(n)$
+  correcta: true
+  porque:
+    es: En el peor caso se va por ahí.
+    en: In the worst case it goes that way.
+pistas:
+- es: ¿Se ejecutan las dos ramas?
+  en: Are both branches run?
+explicacion:
+  es: Y se añade lo que cueste la condición.
+  en: And the cost of the condition is added.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ordenes-habituales
+enunciado:
+  es: En una hora, un programa $O(n^2)$ puede tratar 10 000 datos. ¿Cuántos tratará en una hora un ordenador
+    cuatro veces más rápido?
+  en: In one hour, an $O(n^2)$ program can handle 10,000 items. How many will a computer four times faster
+    handle in one hour?
+opciones:
+- texto:
+    es: Unos 20 000
+    en: About 20,000
+  correcta: true
+  porque:
+    es: El doble de datos son 4 veces más pasos.
+    en: Twice the items is 4 times more steps.
+- texto:
+    es: Unos 10 002
+    en: About 10,002
+  porque:
+    es: Eso, si fuera exponencial.
+    en: That is if it were exponential.
+- texto:
+    es: Unos 160 000
+    en: About 160,000
+  porque:
+    es: Serían 256 veces más pasos.
+    en: It would be 256 times more steps.
+- texto:
+    es: Unos 40 000
+    en: About 40,000
+  porque:
+    es: Eso, si fuera lineal.
+    en: That is if it were linear.
+pistas:
+- es: ¿Cuántos datos más dan cuatro veces más pasos?
+  en: How many more items give four times more steps?
+explicacion:
+  es: Mejorar el algoritmo suele dar más que cambiar de ordenador.
+  en: Improving the algorithm usually gives more than changing computer.

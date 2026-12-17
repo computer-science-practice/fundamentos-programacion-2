@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tamano-de-los-datos
+enunciado:
+  es: Una función cuenta las mayúsculas de un texto. ¿Cuál es el tamaño, `n`?
+  en: A function counts the capital letters of a text. What is the size, `n`?
+opciones:
+- texto:
+    es: La cantidad de mayúsculas
+    en: The number of capital letters
+  porque:
+    es: Ese es el resultado.
+    en: That is the result.
+- texto:
+    es: El tamaño del vector, aunque sobre sitio
+    en: The size of the array, even if there is room to spare
+  porque:
+    es: Se para en el `\0`.
+    en: It stops at the `\0`.
+- texto:
+    es: Las 26 letras del alfabeto
+    en: The 26 letters of the alphabet
+  porque:
+    es: Es siempre lo mismo.
+    en: It is always the same.
+- texto:
+    es: La longitud del texto
+    en: The length of the text
+  correcta: true
+  porque:
+    es: Es lo que hay que recorrer.
+    en: It is what has to be gone through.
+pistas:
+- es: ¿De qué depende que haya más o menos trabajo?
+  en: What does having more or less work depend on?
+explicacion:
+  es: Antes de contar, hay que decir qué es `n`.
+  en: Before counting, you have to say what `n` is.

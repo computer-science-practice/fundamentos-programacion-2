@@ -1,0 +1,45 @@
+tipo: corregir
+dificultad: media
+conceptos:
+- mejor-y-peor-caso
+- bucles-anidados-y-coste
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que diga 1 si hay dos datos iguales y
+    0 si no.
+  en: This program has a mistake. Find it and fix it so that it says 1 if there are two equal items and
+    0 if not.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repetidos(const int v[], int n) {\n  int i, j;\n\
+    \  for (i = 0; i < n; i++) {\n    for (j = i + 1; j < n; j++) {\n      if (v[i] == v[j]) {\n     \
+    \   return true;\n      }\n      return false;\n    }\n  }\n  return false;\n}\n\nint main(void) {\n\
+    \  int v[5];\n  int i;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"%d\\\
+    n\", repetidos(v, 5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repeats(const int v[], int n) {\n  int i, j;\n\
+    \  for (i = 0; i < n; i++) {\n    for (j = i + 1; j < n; j++) {\n      if (v[i] == v[j]) {\n     \
+    \   return true;\n      }\n      return false;\n    }\n  }\n  return false;\n}\n\nint main(void) {\n\
+    \  int v[5];\n  int i;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"%d\\\
+    n\", repeats(v, 5));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repetidos(const int v[], int n) {\n  int i, j;\n\
+    \  for (i = 0; i < n; i++) {\n    for (j = i + 1; j < n; j++) {\n      if (v[i] == v[j]) {\n     \
+    \   return true;\n      }\n    }\n  }\n  return false;\n}\n\nint main(void) {\n  int v[5];\n  int\
+    \ i;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"%d\\n\", repetidos(v,\
+    \ 5));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repeats(const int v[], int n) {\n  int i, j;\n\
+    \  for (i = 0; i < n; i++) {\n    for (j = i + 1; j < n; j++) {\n      if (v[i] == v[j]) {\n     \
+    \   return true;\n      }\n    }\n  }\n  return false;\n}\n\nint main(void) {\n  int v[5];\n  int\
+    \ i;\n  for (i = 0; i < 5; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n  printf(\"%d\\n\", repeats(v,\
+    \ 5));\n  return 0;\n}\n"
+casos:
+- 1 3 4 2 3
+- 1 2 3 4 5
+- 7 7 1 2 3
+pistas:
+- es: ¿Cuántas parejas llega a comparar?
+  en: How many pairs does it get to compare?
+explicacion:
+  es: 'Con que una pareja sea distinta no basta para decir que no hay repetidos: hay que probarlas todas.
+    Por eso el peor caso es cuadrático.'
+  en: 'One different pair is not enough to say there are no repeats: they all have to be tried. That is
+    why the worst case is quadratic.'

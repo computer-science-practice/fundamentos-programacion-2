@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-un-coste
+- como-crece-un-coste
+enunciado:
+  es: ¿Qué orden tiene $T(n) = 4n^2 + 100n + 7$?
+  en: What is the order of $T(n) = 4n^2 + 100n + 7$?
+opciones:
+- texto:
+    es: Es $O(n^2)$, cuadrático
+    en: It is $O(n^2)$, quadratic
+  correcta: true
+  porque:
+    es: Manda el término que más crece.
+    en: The term that grows most is in charge.
+- texto:
+    es: Es $O(4n^2 + 100n)$, quitando solo el 7
+    en: It is $O(4n^2 + 100n)$, removing only the 7
+  porque:
+    es: Se quita también lo demás.
+    en: The rest is removed too.
+- texto:
+    es: Es $O(1)$, porque acaba en un número
+    en: It is $O(1)$, because it ends in a number
+  porque:
+    es: Crece con los datos.
+    en: It grows with the data.
+- texto:
+    es: Es $O(n)$, porque el 100 es mayor que el 4
+    en: It is $O(n)$, because 100 is greater than 4
+  porque:
+    es: Los números que multiplican no deciden.
+    en: The numbers that multiply do not decide.
+pistas:
+- es: Con un millón de datos, ¿qué término pesa más?
+  en: With a million items, which term weighs more?
+explicacion:
+  es: Se quitan los términos pequeños y los números que multiplican.
+  en: The small terms and the numbers that multiply are removed.

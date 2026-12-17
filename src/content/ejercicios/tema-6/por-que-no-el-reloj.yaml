@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- medir-o-contar
+enunciado:
+  es: ¿Por qué se cuentan pasos en lugar de medir segundos?
+  en: Why are steps counted instead of measuring seconds?
+opciones:
+- texto:
+    es: Porque los segundos no cambian con los datos
+    en: Because the seconds do not change with the data
+  porque:
+    es: Claro que cambian.
+    en: Of course they change.
+- texto:
+    es: Porque los pasos son siempre menos
+    en: Because the steps are always fewer
+  porque:
+    es: Suelen ser muchísimos.
+    en: There are usually a great many.
+- texto:
+    es: Porque los segundos dependen del ordenador
+    en: Because the seconds depend on the computer
+  correcta: true
+  porque:
+    es: Los pasos dependen solo del programa y los datos.
+    en: The steps depend only on the program and the data.
+- texto:
+    es: Porque un ordenador no puede medir el tiempo
+    en: Because a computer cannot measure time
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿Qué pasa si ejecutas lo mismo en otro ordenador?
+  en: What happens if you run the same thing on another computer?
+explicacion:
+  es: Medir sigue sirviendo al final, para comprobar.
+  en: Measuring is still useful at the end, to check.

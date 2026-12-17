@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-de-los-datos
+- bucles-anidados-y-coste
+enunciado:
+  es: Una matriz tiene $f$ filas y $c$ columnas. Una función suma cada fila y, después, recorre las $f$
+    sumas para buscar la mayor. ¿Cuál es su coste?
+  en: A matrix has $f$ rows and $c$ columns. A function adds up each row and then goes through the $f$
+    sums to find the largest. What is its cost?
+opciones:
+- texto:
+    es: De orden $f^2$
+    en: Of order $f^2$
+  porque:
+    es: Solo si fuera cuadrada.
+    en: Only if it were square.
+- texto:
+    es: De orden $f + c$
+    en: Of order $f + c$
+  porque:
+    es: Hay que leer todas las casillas.
+    en: Every box has to be read.
+- texto:
+    es: De orden $f \cdot c \cdot f$
+    en: Of order $f \cdot c \cdot f$
+  porque:
+    es: La búsqueda va después, no dentro.
+    en: The search goes after, not inside.
+- texto:
+    es: De orden $f \cdot c$
+    en: Of order $f \cdot c$
+  correcta: true
+  porque:
+    es: Recorrer las $f$ sumas pesa menos.
+    en: Going through the $f$ sums weighs less.
+pistas:
+- es: ¿Van las dos partes seguidas o anidadas?
+  en: Do the two parts go one after the other or nested?
+explicacion:
+  es: $f \cdot c + f$, y se queda con el mayor.
+  en: $f \cdot c + f$, and you keep the larger one.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-de-coste
+enunciado:
+  es: Sumar un vector cuesta $T(n) = 3n + 4$ pasos. ¿Cuántos da con 200 datos?
+  en: Adding up an array costs $T(n) = 3n + 4$ steps. How many does it take with 200 items?
+opciones:
+- texto:
+    es: Da 604 pasos
+    en: It takes 604 steps
+  correcta: true
+  porque:
+    es: 3 · 200 + 4.
+    en: 3 · 200 + 4.
+- texto:
+    es: Da 204 pasos
+    en: It takes 204 steps
+  porque:
+    es: Cada dato cuesta 3 pasos, no uno.
+    en: Each item costs 3 steps, not one.
+- texto:
+    es: Da 1400 pasos
+    en: It takes 1400 steps
+  porque:
+    es: El 4 no se multiplica por los datos.
+    en: The 4 is not multiplied by the items.
+- texto:
+    es: Da 600 pasos
+    en: It takes 600 steps
+  porque:
+    es: Faltan los 4 que se dan siempre.
+    en: The 4 that are always taken are missing.
+pistas:
+- es: Cambia $n$ por la cantidad de datos.
+  en: Replace $n$ with the number of items.
+explicacion:
+  es: La función de coste da los pasos sin ejecutar nada.
+  en: The cost function gives the steps without running anything.

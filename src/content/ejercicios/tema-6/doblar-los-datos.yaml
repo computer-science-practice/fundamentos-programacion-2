@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: media
+conceptos:
+- dividir-por-dos
+- como-crece-un-coste
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint vueltas(int n) {\n  int c = 0;\n  while (n > 0) {\n    n = n / 2;\n   \
+    \ c++;\n  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d \", vueltas(50));\n  printf(\"%d \"\
+    , vueltas(100));\n  printf(\"%d\\n\", vueltas(800));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint loops(int n) {\n  int c = 0;\n  while (n > 0) {\n    n = n / 2;\n    c++;\n\
+    \  }\n  return c;\n}\n\nint main(void) {\n  printf(\"%d \", loops(50));\n  printf(\"%d \", loops(100));\n\
+    \  printf(\"%d\\n\", loops(800));\n  return 0;\n}\n"
+pistas:
+- es: Al doblar los datos, ¿cuántas vueltas más hay?
+  en: On doubling the data, how many more iterations are there?
+explicacion:
+  es: '50, 25, 12, 6, 3, 1, 0: seis. Con el doble, una más. De 100 a 800 se dobla tres veces: tres más.'
+  en: '50, 25, 12, 6, 3, 1, 0: six. With twice as many, one more. From 100 to 800 it doubles three times:
+    three more.'

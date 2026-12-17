@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-coste
+- como-crece-un-coste
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(const int v[], int n) {\n  int i, j, s = 0;\n  for (i = 0; i < 5 * n; i++) {\n    s = s\
+      \ + i;\n  }\n  for (i = 0; i < n; i++) {\n    for (j = n; j > 1; j = j / 2) {\n      s = s + v[i];\n\
+      \    }\n  }\n  return s;\n}\n"
+    en: "int f(const int v[], int n) {\n  int i, j, s = 0;\n  for (i = 0; i < 5 * n; i++) {\n    s = s\
+      \ + i;\n  }\n  for (i = 0; i < n; i++) {\n    for (j = n; j > 1; j = j / 2) {\n      s = s + v[i];\n\
+      \    }\n  }\n  return s;\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Al doblar `n`, los pasos no se doblan.
+    en: On doubling `n`, the steps do not double.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: Calcula cada parte por separado y quédate con la mayor.
+  en: Work out each part separately and keep the larger one.
+explicacion:
+  es: 'El primero es $O(n)$. En el segundo, $n$ vueltas con un bucle logarítmico dentro: $n \log n$, que
+    crece más.'
+  en: 'The first is $O(n)$. In the second, $n$ iterations with a logarithmic loop inside: $n \log n$,
+    which grows more.'

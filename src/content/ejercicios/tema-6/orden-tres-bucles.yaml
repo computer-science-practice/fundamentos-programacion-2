@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucles-anidados-y-coste
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(const int v[], int n) {\n  int i, j, k, s = 0;\n  for (i = 0; i < n; i++) {\n    for (j\
+      \ = 0; j < n; j++) {\n      for (k = 0; k < n; k++) {\n        s = s + v[k];\n      }\n    }\n \
+      \ }\n  return s;\n}\n"
+    en: "int f(const int v[], int n) {\n  int i, j, k, s = 0;\n  for (i = 0; i < n; i++) {\n    for (j\
+      \ = 0; j < n; j++) {\n      for (k = 0; k < n; k++) {\n        s = s + v[k];\n      }\n    }\n \
+      \ }\n  return s;\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Al doblar `n`, los pasos no se doblan.
+    en: On doubling `n`, the steps do not double.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Cúbico, $O(n^3)$
+    en: Cubic, $O(n^3)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: ¿Cuántas veces se ejecuta la suma?
+  en: How many times is the addition run?
+explicacion:
+  es: $n$ por $n$ por $n$.
+  en: $n$ times $n$ times $n$.

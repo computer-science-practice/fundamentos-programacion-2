@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-de-coste
+- como-crece-un-coste
+enunciado:
+  es: Ana cuenta $T(n) = 3n + 4$ pasos en una función y Leo, $T(n) = 5n + 2$ en la misma, porque cada
+    uno llama "paso" a algo distinto. ¿Importa?
+  en: Ana counts $T(n) = 3n + 4$ steps in a function and Leo, $T(n) = 5n + 2$ in the same one, because
+    each calls something different a "step". Does it matter?
+opciones:
+- texto:
+    es: 'Sí: una de las dos está mal'
+    en: 'Yes: one of the two is wrong'
+  porque:
+    es: Depende de qué se cuente como paso.
+    en: It depends on what counts as a step.
+- texto:
+    es: No, si hay pocos datos
+    en: No, if there are few items
+  porque:
+    es: Tampoco importa con muchos.
+    en: It does not matter with many either.
+- texto:
+    es: 'Sí: la de Leo tiene otro orden'
+    en: 'Yes: Leo''s has another order'
+  porque:
+    es: El 5 no cambia el orden.
+    en: The 5 does not change the order.
+- texto:
+    es: 'No: las dos crecen igual'
+    en: 'No: both grow in the same way'
+  correcta: true
+  porque:
+    es: Las dos son lineales.
+    en: Both are linear.
+pistas:
+- es: ¿Qué pasa con cada una al doblar los datos?
+  en: What happens to each one on doubling the data?
+explicacion:
+  es: Cambian los números, pero sigue siendo un número por $n$ más otro número.
+  en: The numbers change, but it is still a number times $n$ plus another number.

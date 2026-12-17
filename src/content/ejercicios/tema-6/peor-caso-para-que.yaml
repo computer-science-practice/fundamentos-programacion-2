@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mejor-y-peor-caso
+enunciado:
+  es: ¿Por qué se suele estudiar el peor caso?
+  en: Why is the worst case usually studied?
+opciones:
+- texto:
+    es: Porque es el único que se puede calcular
+    en: Because it is the only one that can be worked out
+  porque:
+    es: Los otros también se pueden.
+    en: The others can be too.
+- texto:
+    es: Porque tiene más datos
+    en: Because it has more data
+  porque:
+    es: Los casos se comparan con el mismo tamaño.
+    en: The cases are compared at the same size.
+- texto:
+    es: Porque es el que sale más veces
+    en: Because it is the one that comes up most often
+  porque:
+    es: Puede ser muy raro.
+    en: It may be very rare.
+- texto:
+    es: Porque garantiza que nunca tardará más
+    en: Because it guarantees that it will never take longer
+  correcta: true
+  porque:
+    es: Es un techo para todos los datos.
+    en: It is a ceiling for all data.
+pistas:
+- es: ¿Qué puedes prometer si lo conoces?
+  en: What can you promise if you know it?
+explicacion:
+  es: El medio es más realista, pero hay que saber cómo son los datos.
+  en: The average is more realistic, but you need to know what the data are like.

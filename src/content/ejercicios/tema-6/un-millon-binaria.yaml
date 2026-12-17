@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dividir-por-dos
+enunciado:
+  es: ¿Cuántas vueltas da, como mucho, la búsqueda binaria con un millón de datos?
+  en: How many iterations does binary search do, at most, with a million items?
+opciones:
+- texto:
+    es: Unas 20
+    en: About 20
+  correcta: true
+  porque:
+    es: $2^{20}$ es algo más de un millón.
+    en: $2^{20}$ is a little over a million.
+- texto:
+    es: Unas 1000
+    en: About 1000
+  porque:
+    es: Con 10 ya se llega a mil datos.
+    en: With 10 you already reach a thousand items.
+- texto:
+    es: Un millón
+    en: A million
+  porque:
+    es: Eso es la búsqueda lineal.
+    en: That is linear search.
+- texto:
+    es: Unas 500 000
+    en: About 500,000
+  porque:
+    es: Eso es mirar la mitad de los datos.
+    en: That is looking at half the items.
+pistas:
+- es: Con 1000 datos son 10. Un millón es mil veces mil.
+  en: With 1000 items it is 10. A million is a thousand times a thousand.
+explicacion:
+  es: Mil veces más datos son solo otras 10 vueltas.
+  en: A thousand times more items is only another 10 iterations.

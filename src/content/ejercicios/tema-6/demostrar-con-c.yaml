@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-un-coste
+enunciado:
+  es: Para demostrar que $n^2 + 5n$ es $O(n^2)$ se toma $c = 2$. ¿Cuál es el menor $n_0$ que sirve, con
+    $n_0 \ge 1$?
+  en: To prove that $n^2 + 5n$ is $O(n^2)$, $c = 2$ is taken. What is the smallest $n_0$ that works, with
+    $n_0 \ge 1$?
+opciones:
+- texto:
+    es: 'El 1: se cumple siempre'
+    en: '1: it always holds'
+  porque:
+    es: Con 1 son 6 y 2.
+    en: With 1 it is 6 and 2.
+- texto:
+    es: El 2, igual que $c$
+    en: 2, the same as $c$
+  porque:
+    es: Con 2 son 14 y 8.
+    en: With 2 it is 14 and 8.
+- texto:
+    es: 'El 10: antes no se cumple'
+    en: '10: it does not hold before'
+  porque:
+    es: Con 5 ya se cumple.
+    en: With 5 it already holds.
+- texto:
+    es: 'El 5: desde ahí, $5n \le n^2$'
+    en: '5: from there on, $5n \le n^2$'
+  correcta: true
+  porque:
+    es: Con 5 son 50 y 50.
+    en: With 5 it is 50 and 50.
+pistas:
+- es: Escribe $n^2 + 5n \le 2n^2$ y simplifica.
+  en: Write $n^2 + 5n \le 2n^2$ and simplify.
+explicacion:
+  es: 'Con $c = 6$ valdría desde $n_0 = 1$: hay muchas parejas posibles.'
+  en: 'With $c = 6$ it would work from $n_0 = 1$: there are many possible pairs.'

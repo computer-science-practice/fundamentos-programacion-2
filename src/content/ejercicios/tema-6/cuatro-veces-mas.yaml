@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenes-habituales
+enunciado:
+  es: Un programa cuadrático tarda 3 segundos con 1000 datos. ¿Cuánto tardará, más o menos, con 4000?
+  en: A quadratic program takes 3 seconds with 1000 items. How long will it take, more or less, with 4000?
+opciones:
+- texto:
+    es: Unos 192 segundos
+    en: About 192 seconds
+  porque:
+    es: 'Eso, si fuera cúbico: 64 veces más.'
+    en: 'That is if it were cubic: 64 times more.'
+- texto:
+    es: Unos 12 segundos
+    en: About 12 seconds
+  porque:
+    es: Eso, si fuera lineal.
+    en: That is if it were linear.
+- texto:
+    es: Unos 48 segundos
+    en: About 48 seconds
+  correcta: true
+  porque:
+    es: 4 veces más datos, 16 veces más pasos.
+    en: 4 times more items, 16 times more steps.
+- texto:
+    es: Unos 6 segundos
+    en: About 6 seconds
+  porque:
+    es: Ni siquiera uno lineal.
+    en: Not even a linear one.
+pistas:
+- es: ¿Por cuánto se multiplica al doblar? ¿Y al doblar otra vez?
+  en: By how much is it multiplied on doubling? And on doubling again?
+explicacion:
+  es: $4^2 = 16$ y 3 · 16 = 48.
+  en: $4^2 = 16$ and 3 · 16 = 48.

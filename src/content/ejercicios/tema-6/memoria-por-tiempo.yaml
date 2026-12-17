@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- coste-en-memoria
+enunciado:
+  es: ¿Cuánta memoria **de más** usa una función que ordena un vector de $n$ datos copiándolos en otro
+    vector?
+  en: How much **extra** memory does a function use that sorts an array of $n$ items by copying them into
+    another array?
+opciones:
+- texto:
+    es: 'De orden $n^2$: son dos vectores'
+    en: 'Of order $n^2$: there are two arrays'
+  porque:
+    es: Dos vectores son $2n$, no $n^2$.
+    en: Two arrays are $2n$, not $n^2$.
+- texto:
+    es: 'Ninguna: los vectores no ocupan'
+    en: 'None: arrays take up no room'
+  porque:
+    es: Cada casilla ocupa.
+    en: Each box takes up room.
+- texto:
+    es: 'De orden $n$: otro vector igual de largo'
+    en: 'Of order $n$: another array of the same length'
+  correcta: true
+  porque:
+    es: Crece con los datos.
+    en: It grows with the data.
+- texto:
+    es: 'De orden constante: los datos ya estaban'
+    en: 'Of constant order: the items were already there'
+  porque:
+    es: El segundo vector no estaba.
+    en: The second array was not.
+pistas:
+- es: No se cuentan los datos de entrada, solo lo que se añade.
+  en: The input data are not counted, only what is added.
+explicacion:
+  es: A veces compensa gastar memoria para tardar menos.
+  en: Sometimes it pays to use memory to take less time.

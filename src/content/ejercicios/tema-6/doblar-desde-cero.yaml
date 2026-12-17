@@ -1,0 +1,30 @@
+tipo: corregir
+dificultad: baja
+conceptos:
+- dividir-por-dos
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que cuente cuántas vueltas hacen falta
+    para pasar de 1 a `n` doblando.
+  en: This program has a mistake. Find it and fix it so that it counts how many iterations are needed
+    to go from 1 to `n` by doubling.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, n, c = 0;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i = i * 2) {\n    c++;\n  }\n  printf(\"%d\\n\", c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, n, c = 0;\n  scanf(\"%d\", &n);\n  for (i = 0;\
+    \ i < n; i = i * 2) {\n    c++;\n  }\n  printf(\"%d\\n\", c);\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, n, c = 0;\n  scanf(\"%d\", &n);\n  for (i = 1;\
+    \ i < n; i = i * 2) {\n    c++;\n  }\n  printf(\"%d\\n\", c);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, n, c = 0;\n  scanf(\"%d\", &n);\n  for (i = 1;\
+    \ i < n; i = i * 2) {\n    c++;\n  }\n  printf(\"%d\\n\", c);\n  return 0;\n}\n"
+casos:
+- '100'
+- '1'
+- '64'
+pistas:
+- es: ¿Cuánto es 0 por 2?
+  en: What is 0 times 2?
+explicacion:
+  es: Empezando en 0 no avanza nunca.
+  en: Starting at 0 it never moves on.

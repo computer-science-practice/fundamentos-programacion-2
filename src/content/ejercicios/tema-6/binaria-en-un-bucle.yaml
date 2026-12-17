@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-escondido
+- dividir-por-dos
+enunciado:
+  es: Para cada uno de los $n$ datos de un vector se hace una búsqueda binaria en otro de $n$ datos. ¿Qué
+    orden tiene?
+  en: For each of the $n$ items of one array, a binary search is done in another of $n$ items. What is
+    the order?
+opciones:
+- texto:
+    es: Es $O(n^2)$, por ser dos vectores
+    en: It is $O(n^2)$, because there are two arrays
+  porque:
+    es: Lo sería con búsqueda lineal.
+    en: It would be with linear search.
+- texto:
+    es: Es $O(\log n)$, por la búsqueda
+    en: It is $O(\log n)$, because of the search
+  porque:
+    es: Se hacen $n$ búsquedas.
+    en: $n$ searches are done.
+- texto:
+    es: Es $O(n + \log n)$, o sea, lineal
+    en: It is $O(n + \log n)$, that is, linear
+  porque:
+    es: Se multiplican, no se suman.
+    en: They are multiplied, not added.
+- texto:
+    es: Es $O(n \log n)$, casi lineal
+    en: It is $O(n \log n)$, almost linear
+  correcta: true
+  porque:
+    es: $n$ vueltas de coste $\log n$.
+    en: $n$ iterations of cost $\log n$.
+pistas:
+- es: ¿Cuánto cuesta cada vuelta?
+  en: How much does each iteration cost?
+explicacion:
+  es: Con un millón de datos, unos 20 millones de pasos en lugar de un billón.
+  en: With a million items, about 20 million steps instead of a million million.

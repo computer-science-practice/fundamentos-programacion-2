@@ -1,0 +1,44 @@
+tipo: escribir
+dificultad: alta
+conceptos:
+- mejor-y-peor-caso
+- reglas-del-coste
+enunciado:
+  es: El vector está **ordenado**. Escribe la función `repetidos`, que dice si hay dos datos iguales,
+    en $O(n)$. Con 400 datos, la versión que compara todas las parejas pasa del límite de pasos.
+  en: The array is **sorted**. Write the function `repeats`, which says whether there are two equal items,
+    in $O(n)$. With 400 items, the version that compares every pair goes over the step limit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repetidos(const int v[], int n) {\n  /* escribe\
+    \ aquí */\n}\n\nint main(void) {\n  int v[400];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n  for\
+    \ (i = 0; i < n; i++) {\n    v[i] = 2 * i;\n  }\n  if (x > 0) {\n    v[x] = v[x - 1];\n  }\n  printf(\"\
+    %d\\n\", repetidos(v, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repeats(const int v[], int n) {\n  /* write here\
+    \ */\n}\n\nint main(void) {\n  int v[400];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n  for (i\
+    \ = 0; i < n; i++) {\n    v[i] = 2 * i;\n  }\n  if (x > 0) {\n    v[x] = v[x - 1];\n  }\n  printf(\"\
+    %d\\n\", repeats(v, n));\n  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repetidos(const int v[], int n) {\n  int i;\n\
+    \  for (i = 0; i < n - 1; i++) {\n    if (v[i] == v[i + 1]) {\n      return true;\n    }\n  }\n  return\
+    \ false;\n}\n\nint main(void) {\n  int v[400];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n  for\
+    \ (i = 0; i < n; i++) {\n    v[i] = 2 * i;\n  }\n  if (x > 0) {\n    v[x] = v[x - 1];\n  }\n  printf(\"\
+    %d\\n\", repetidos(v, n));\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n#include <stdbool.h>\n\nbool repeats(const int v[], int n) {\n  int i;\n  for\
+    \ (i = 0; i < n - 1; i++) {\n    if (v[i] == v[i + 1]) {\n      return true;\n    }\n  }\n  return\
+    \ false;\n}\n\nint main(void) {\n  int v[400];\n  int i, n, x;\n  scanf(\"%d %d\", &n, &x);\n  for\
+    \ (i = 0; i < n; i++) {\n    v[i] = 2 * i;\n  }\n  if (x > 0) {\n    v[x] = v[x - 1];\n  }\n  printf(\"\
+    %d\\n\", repeats(v, n));\n  return 0;\n}\n"
+casos:
+- 5 2
+- 400 0
+- 400 399
+- 1 0
+pistas:
+- es: Si está ordenado, ¿dónde están los iguales?
+  en: If it is sorted, where are the equal ones?
+explicacion:
+  es: 'Los iguales están seguidos, así que basta con comparar cada uno con el siguiente: $O(n)$ en lugar
+    de $O(n^2)$.'
+  en: 'The equal ones are next to each other, so comparing each one with the next is enough: $O(n)$ instead
+    of $O(n^2)$.'

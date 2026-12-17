@@ -1,0 +1,41 @@
+tipo: corregir
+dificultad: alta
+conceptos:
+- coste-escondido
+enunciado:
+  es: Este programa tiene un error. Encuéntralo y arréglalo para que cuente las letras `a` sin pasarse
+    del límite de pasos.
+  en: This program has a mistake. Find it and fix it so that it counts the letters `a` without going over
+    the step limit.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint largo(const char t[]) {\n  int i = 0;\n  while (t[i] != '\\0') {\n    i++;\n\
+    \  }\n  return i;\n}\n\nint main(void) {\n  char t[601];\n  int i, n, total = 0;\n  scanf(\"%d\",\
+    \ &n);\n  for (i = 0; i < n; i++) {\n    t[i] = 'a';\n  }\n  t[n] = '\\0';\n  for (i = 0; i < largo(t);\
+    \ i++) {\n    if (t[i] == 'a') {\n      total++;\n    }\n  }\n  printf(\"%d\\n\", total);\n  return\
+    \ 0;\n}\n"
+  en: "#include <stdio.h>\nint length(const char t[]) {\n  int i = 0;\n  while (t[i] != '\\0') {\n   \
+    \ i++;\n  }\n  return i;\n}\n\nint main(void) {\n  char t[601];\n  int i, n, total = 0;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    t[i] = 'a';\n  }\n  t[n] = '\\0';\n  for (i = 0; i <\
+    \ length(t); i++) {\n    if (t[i] == 'a') {\n      total++;\n    }\n  }\n  printf(\"%d\\n\", total);\n\
+    \  return 0;\n}\n"
+solucion:
+  es: "#include <stdio.h>\nint largo(const char t[]) {\n  int i = 0;\n  while (t[i] != '\\0') {\n    i++;\n\
+    \  }\n  return i;\n}\n\nint main(void) {\n  char t[601];\n  int i, n, total = 0, l;\n  scanf(\"%d\"\
+    , &n);\n  for (i = 0; i < n; i++) {\n    t[i] = 'a';\n  }\n  t[n] = '\\0';\n  l = largo(t);\n  for\
+    \ (i = 0; i < l; i++) {\n    if (t[i] == 'a') {\n      total++;\n    }\n  }\n  printf(\"%d\\n\", total);\n\
+    \  return 0;\n}\n"
+  en: "#include <stdio.h>\nint length(const char t[]) {\n  int i = 0;\n  while (t[i] != '\\0') {\n   \
+    \ i++;\n  }\n  return i;\n}\n\nint main(void) {\n  char t[601];\n  int i, n, total = 0, l;\n  scanf(\"\
+    %d\", &n);\n  for (i = 0; i < n; i++) {\n    t[i] = 'a';\n  }\n  t[n] = '\\0';\n  l = length(t);\n\
+    \  for (i = 0; i < l; i++) {\n    if (t[i] == 'a') {\n      total++;\n    }\n  }\n  printf(\"%d\\\
+    n\", total);\n  return 0;\n}\n"
+casos:
+- '600'
+- '3'
+pistas:
+- es: El resultado sería correcto, pero da demasiados pasos. ¿Qué se repite sin necesidad?
+  en: The result would be right, but it takes too many steps. What is repeated needlessly?
+explicacion:
+  es: 'La longitud se volvía a calcular en cada vuelta: $O(n^2)$. Guardándola antes, es $O(n)$.'
+  en: 'The length was worked out again in each iteration: $O(n^2)$. Keeping it first, it is $O(n)$.'

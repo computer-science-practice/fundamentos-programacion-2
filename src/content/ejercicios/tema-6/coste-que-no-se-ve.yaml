@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: alta
+conceptos:
+- coste-escondido
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nint largo(const char t[], int *c) {\n  int i = 0;\n  while (t[i] != '\\0')\
+    \ {\n    i++;\n    *c = *c + 1;\n  }\n  return i;\n}\n\nint main(void) {\n  char t[] = \"abcde\";\n\
+    \  int i, n, a = 0, b = 0;\n  for (i = 0; i < largo(t, &a); i++) {\n  }\n  n = largo(t, &b);\n  for\
+    \ (i = 0; i < n; i++) {\n  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nint length(const char t[], int *c) {\n  int i = 0;\n  while (t[i] != '\\0')\
+    \ {\n    i++;\n    *c = *c + 1;\n  }\n  return i;\n}\n\nint main(void) {\n  char t[] = \"abcde\";\n\
+    \  int i, n, a = 0, b = 0;\n  for (i = 0; i < length(t, &a); i++) {\n  }\n  n = length(t, &b);\n \
+    \ for (i = 0; i < n; i++) {\n  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n}\n"
+pistas:
+- es: La condición del `for` se comprueba una vez más que vueltas hay.
+  en: The condition of the `for` is checked once more than there are iterations.
+explicacion:
+  es: La primera recorre las 5 letras en cada una de las 6 comprobaciones. La segunda, una sola vez.
+  en: The first goes through the 5 letters in each of the 6 checks. The second, only once.

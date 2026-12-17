@@ -1,0 +1,58 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-coste
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(const int v[], int n) {\n  if (v[0] > v[n - 1]) {\n    return v[0];\n  }\n  return v[n\
+      \ - 1];\n}\n"
+    en: "int f(const int v[], int n) {\n  if (v[0] > v[n - 1]) {\n    return v[0];\n  }\n  return v[n\
+      \ - 1];\n}\n"
+opciones:
+- texto:
+    es: Constante, $O(1)$
+    en: Constant, $O(1)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Al doblar `n`, los pasos no se doblan.
+    en: On doubling `n`, the steps do not double.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+- texto:
+    es: Cúbico, $O(n^3)$
+    en: Cubic, $O(n^3)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 8.
+    en: On doubling `n`, the steps are not multiplied by 8.
+pistas:
+- es: ¿Cambia algo si hay más datos?
+  en: Does anything change if there are more items?
+explicacion:
+  es: Mira dos casillas, haya las que haya.
+  en: It looks at two boxes, however many there are.

@@ -1,0 +1,52 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-coste
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "void f(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    v[i] = 2 * i;\n  }\n  for\
+      \ (i = n - 1; i >= 0; i--) {\n    v[i] = v[i] + 1;\n  }\n}\n"
+    en: "void f(int v[], int n) {\n  int i;\n  for (i = 0; i < n; i++) {\n    v[i] = 2 * i;\n  }\n  for\
+      \ (i = n - 1; i >= 0; i--) {\n    v[i] = v[i] + 1;\n  }\n}\n"
+opciones:
+- texto:
+    es: Constante, $O(1)$
+    en: Constant, $O(1)$
+  porque:
+    es: Los pasos sí dependen de `n`.
+    en: The steps do depend on `n`.
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 4.
+    en: On doubling `n`, the steps are not multiplied by 4.
+pistas:
+- es: ¿Están uno dentro del otro?
+  en: Is one inside the other?
+explicacion:
+  es: 'Van uno detrás del otro: $2n$ vueltas, y el 2 no cuenta.'
+  en: 'They go one after the other: $2n$ iterations, and the 2 does not count.'

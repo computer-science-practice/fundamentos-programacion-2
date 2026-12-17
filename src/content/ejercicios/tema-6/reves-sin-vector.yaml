@@ -1,0 +1,37 @@
+tipo: completar
+dificultad: media
+conceptos:
+- coste-en-memoria
+enunciado:
+  es: Completa el programa para que dé la vuelta al vector sin usar otro.
+  en: Complete the program so that it reverses the array without using another one.
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\nvoid reves(int v[], int n) {\n  int i, aux;\n  for (i = 0; i < ____; i++) {\n\
+    \    aux = v[i];\n    v[i] = ____;\n    v[n - 1 - i] = aux;\n  }\n}\n\nint main(void) {\n  int v[6];\n\
+    \  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n  }\n\
+    \  reves(v, n);\n  for (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return 0;\n}\n"
+  en: "#include <stdio.h>\nvoid backwards(int v[], int n) {\n  int i, aux;\n  for (i = 0; i < ____; i++)\
+    \ {\n    aux = v[i];\n    v[i] = ____;\n    v[n - 1 - i] = aux;\n  }\n}\n\nint main(void) {\n  int\
+    \ v[6];\n  int i, n;\n  scanf(\"%d\", &n);\n  for (i = 0; i < n; i++) {\n    scanf(\"%d\", &v[i]);\n\
+    \  }\n  backwards(v, n);\n  for (i = 0; i < n; i++) {\n    printf(\"%d\\n\", v[i]);\n  }\n  return\
+    \ 0;\n}\n"
+huecos:
+  es:
+  - n / 2
+  - v[n - 1 - i]
+  en:
+  - n / 2
+  - v[n - 1 - i]
+casos:
+- 3 1 2 3
+- 4 5 6 7 8
+- 1 9
+pistas:
+- es: Si el bucle llega hasta el final, ¿qué pasa con lo ya cambiado?
+  en: If the loop goes on to the end, what happens to what has already been swapped?
+explicacion:
+  es: 'Solo se llega hasta la mitad; si no, se volvería a dejar como estaba. Usa una variable de más:
+    $O(1)$ en memoria.'
+  en: 'You only go up to the middle; otherwise, it would be put back as it was. It uses one extra variable:
+    $O(1)$ in memory.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-un-coste
+enunciado:
+  es: ¿Es verdad que $3n + 4$ es $O(n^2)$?
+  en: Is it true that $3n + 4$ is $O(n^2)$?
+opciones:
+- texto:
+    es: 'No: es $O(3n)$, que es distinto'
+    en: 'No: it is $O(3n)$, which is different'
+  porque:
+    es: $O(3n)$ y $O(n)$ son lo mismo.
+    en: $O(3n)$ and $O(n)$ are the same.
+- texto:
+    es: Sí, porque tiene dos términos
+    en: Yes, because it has two terms
+  porque:
+    es: No tiene que ver con cuántos son.
+    en: It has nothing to do with how many there are.
+- texto:
+    es: Sí, pero se dice $O(n)$, que es más ajustado
+    en: Yes, but we say $O(n)$, which is tighter
+  correcta: true
+  porque:
+    es: Es un techo demasiado alto.
+    en: It is a ceiling that is too high.
+- texto:
+    es: 'No: es $O(n)$ y nada más'
+    en: 'No: it is $O(n)$ and nothing else'
+  porque:
+    es: Un techo más alto también es un techo.
+    en: A higher ceiling is also a ceiling.
+pistas:
+- es: La O es un techo.
+  en: The O is a ceiling.
+explicacion:
+  es: Es como decir que una persona mide menos de diez metros.
+  en: It is like saying that a person is less than ten metres tall.

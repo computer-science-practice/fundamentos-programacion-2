@@ -1,0 +1,22 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- tamano-de-los-datos
+- bucles-anidados-y-coste
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int f, c, pasos = 0;\n  int filas = 4, columnas = 7;\n\
+    \  for (f = 0; f < filas; f++) {\n    for (c = 0; c < columnas; c++) {\n      pasos++;\n    }\n  }\n\
+    \  printf(\"%d\\n\", pasos);\n  return 0;\n}\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int f, c, steps = 0;\n  int rows = 4, columns = 7;\n\
+    \  for (f = 0; f < rows; f++) {\n    for (c = 0; c < columns; c++) {\n      steps++;\n    }\n  }\n\
+    \  printf(\"%d\\n\", steps);\n  return 0;\n}\n"
+pistas:
+- es: Cada fila tiene 7 casillas.
+  en: Each row has 7 boxes.
+explicacion:
+  es: 'Son filas por columnas: hacen falta los dos tamaños para decir el coste.'
+  en: 'It is rows times columns: both sizes are needed to state the cost.'

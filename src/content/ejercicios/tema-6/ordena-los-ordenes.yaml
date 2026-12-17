@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenes-habituales
+enunciado:
+  es: ¿Cuál de estos órdenes crece más despacio?
+  en: Which of these orders grows most slowly?
+opciones:
+- texto:
+    es: El casi lineal, $n \log n$
+    en: The almost linear, $n \log n$
+  porque:
+    es: Crece algo más que $n$.
+    en: It grows a little more than $n$.
+- texto:
+    es: El lineal, $n$
+    en: The linear, $n$
+  porque:
+    es: Se dobla con los datos.
+    en: It doubles with the data.
+- texto:
+    es: El logarítmico, $\log n$
+    en: The logarithmic, $\log n$
+  correcta: true
+  porque:
+    es: Al doblar los datos suma una vuelta.
+    en: On doubling the data it adds one iteration.
+- texto:
+    es: El cuadrático, $n^2$
+    en: The quadratic, $n^2$
+  porque:
+    es: Se multiplica por 4.
+    en: It is multiplied by 4.
+pistas:
+- es: Piensa qué pasa al doblar los datos.
+  en: Think about what happens on doubling the data.
+explicacion:
+  es: 'De menor a mayor: $\log n$, $n$, $n \log n$, $n^2$.'
+  en: 'From smallest to largest: $\log n$, $n$, $n \log n$, $n^2$.'

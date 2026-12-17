@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mejor-y-peor-caso
+enunciado:
+  es: Al buscar en un vector de 100 datos, ¿cuál es el mejor caso?
+  en: When searching an array of 100 items, what is the best case?
+opciones:
+- texto:
+    es: Que el dato esté en la primera casilla
+    en: The item being in the first box
+  correcta: true
+  porque:
+    es: Se encuentra a la primera.
+    en: It is found at once.
+- texto:
+    es: Que el dato esté en el centro
+    en: The item being in the middle
+  porque:
+    es: Se miran unos 50.
+    en: About 50 are looked at.
+- texto:
+    es: Que el vector tenga un solo dato
+    en: The array having a single item
+  porque:
+    es: Es otro tamaño, no otro caso.
+    en: That is another size, not another case.
+- texto:
+    es: Que el dato no esté
+    en: The item not being there
+  porque:
+    es: 'Es el peor: se miran todos.'
+    en: 'That is the worst: they are all looked at.'
+pistas:
+- es: Los casos se comparan con los mismos 100 datos.
+  en: The cases are compared with the same 100 items.
+explicacion:
+  es: 'El tamaño no cambia de un caso a otro: cambian los datos.'
+  en: 'The size does not change from one case to another: the data do.'

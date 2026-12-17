@@ -1,0 +1,23 @@
+tipo: salida
+dificultad: baja
+conceptos:
+- reglas-del-coste
+enunciado:
+  es: ¿Qué muestra este programa en C?
+  en: What does this C program show?
+lenguaje: c
+programa:
+  es: "#include <stdio.h>\n\nint main(void) {\n  int i, j, a = 0, b = 0, n = 8;\n  for (i = 0; i < n;\
+    \ i++) {\n    a++;\n  }\n  for (j = 0; j < n; j++) {\n    a++;\n  }\n  for (i = 0; i < n; i++) {\n\
+    \    for (j = 0; j < n; j++) {\n      b++;\n    }\n  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n\
+    }\n"
+  en: "#include <stdio.h>\n\nint main(void) {\n  int i, j, a = 0, b = 0, n = 8;\n  for (i = 0; i < n;\
+    \ i++) {\n    a++;\n  }\n  for (j = 0; j < n; j++) {\n    a++;\n  }\n  for (i = 0; i < n; i++) {\n\
+    \    for (j = 0; j < n; j++) {\n      b++;\n    }\n  }\n  printf(\"%d %d\\n\", a, b);\n  return 0;\n\
+    }\n"
+pistas:
+- es: Los dos primeros van seguidos; los otros, uno dentro de otro.
+  en: The first two go one after the other; the others, one inside the other.
+explicacion:
+  es: Seguidos se suman, 8 + 8. Anidados se multiplican, 8 · 8.
+  en: One after the other they add up, 8 + 8. Nested they multiply, 8 · 8.

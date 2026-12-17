@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucles-anidados-y-coste
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int f(const int v[], int n) {\n  int i, j, s = 0;\n  for (i = 0; i < n; i++) {\n    for (j =\
+      \ 0; j < 12; j++) {\n      s = s + v[i] * j;\n    }\n  }\n  return s;\n}\n"
+    en: "int f(const int v[], int n) {\n  int i, j, s = 0;\n  for (i = 0; i < n; i++) {\n    for (j =\
+      \ 0; j < 12; j++) {\n      s = s + v[i] * j;\n    }\n  }\n  return s;\n}\n"
+opciones:
+- texto:
+    es: Constante, $O(1)$
+    en: Constant, $O(1)$
+  porque:
+    es: Los pasos sí dependen de `n`.
+    en: The steps do depend on `n`.
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  porque:
+    es: El de dentro da siempre 12 vueltas.
+    en: The inner one always goes round 12 times.
+pistas:
+- es: ¿Depende de `n` el bucle de dentro?
+  en: Does the inner loop depend on `n`?
+explicacion:
+  es: Son $12n$ vueltas. Dos bucles anidados no siempre son cuadráticos.
+  en: There are $12n$ iterations. Two nested loops are not always quadratic.

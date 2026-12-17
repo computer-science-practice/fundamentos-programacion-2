@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenes-habituales
+- medir-o-contar
+enunciado:
+  es: 'Se mide un programa: con 1000 datos tarda 2 segundos, con 2000, 8, y con 4000, 32. ¿Qué orden parece?'
+  en: 'A program is measured: with 1000 items it takes 2 seconds, with 2000, 8, and with 4000, 32. What
+    order does it seem to be?'
+opciones:
+- texto:
+    es: Lineal
+    en: Linear
+  porque:
+    es: Se doblaría.
+    en: It would double.
+- texto:
+    es: Cúbico
+    en: Cubic
+  porque:
+    es: Se multiplicaría por 8.
+    en: It would be multiplied by 8.
+- texto:
+    es: Cuadrático
+    en: Quadratic
+  correcta: true
+  porque:
+    es: Al doblar se multiplica por 4.
+    en: On doubling it is multiplied by 4.
+- texto:
+    es: Logarítmico
+    en: Logarithmic
+  porque:
+    es: Casi no cambiaría.
+    en: It would hardly change.
+pistas:
+- es: Divide cada tiempo entre el anterior.
+  en: Divide each time by the previous one.
+explicacion:
+  es: Medir con el doble de datos es una forma rápida de comprobarlo.
+  en: Measuring with twice the data is a quick way to check it.

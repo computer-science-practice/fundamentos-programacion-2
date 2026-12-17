@@ -1,0 +1,64 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-escondido
+enunciado:
+  es: ¿Qué orden tiene `f` en el peor caso?
+  en: What is the order of `f` in the worst case?
+figura:
+  codigo:
+    lenguaje: c
+    es: "int mayor(const int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if (v[i]\
+      \ > m) {\n      m = v[i];\n    }\n  }\n  return m;\n}\n\nint f(const int v[], int n) {\n  int i,\
+      \ c = 0;\n  for (i = 0; i < n; i++) {\n    if (v[i] == mayor(v, n)) {\n      c++;\n    }\n  }\n\
+      \  return c;\n}\n"
+    en: "int largest(const int v[], int n) {\n  int i, m = v[0];\n  for (i = 1; i < n; i++) {\n    if\
+      \ (v[i] > m) {\n      m = v[i];\n    }\n  }\n  return m;\n}\n\nint f(const int v[], int n) {\n \
+      \ int i, c = 0;\n  for (i = 0; i < n; i++) {\n    if (v[i] == largest(v, n)) {\n      c++;\n   \
+      \ }\n  }\n  return c;\n}\n"
+opciones:
+- texto:
+    es: Logarítmico, $O(\log n)$
+    en: Logarithmic, $O(\log n)$
+  porque:
+    es: Para eso, la cantidad tendría que partirse o doblarse en cada paso, sin nada más.
+    en: For that, the amount would have to be halved or doubled at each step, with nothing else.
+- texto:
+    es: Lineal, $O(n)$
+    en: Linear, $O(n)$
+  porque:
+    es: Hay un solo bucle a la vista, pero otro en la función.
+    en: There is a single loop in sight, but another one in the function.
+- texto:
+    es: Casi lineal, $O(n \log n)$
+    en: Almost linear, $O(n \log n)$
+  porque:
+    es: Haría falta un trabajo lineal en cada uno de los $\log n$ niveles, o algo equivalente.
+    en: It would take linear work at each of the $\log n$ levels, or something equivalent.
+- texto:
+    es: Cuadrático, $O(n^2)$
+    en: Quadratic, $O(n^2)$
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Cúbico, $O(n^3)$
+    en: Cubic, $O(n^3)$
+  porque:
+    es: Al doblar `n`, los pasos no se multiplican por 8.
+    en: On doubling `n`, the steps are not multiplied by 8.
+- texto:
+    es: Exponencial, $O(2^n)$
+    en: Exponential, $O(2^n)$
+  porque:
+    es: Añadir un dato no multiplica los pasos.
+    en: Adding one item does not multiply the steps.
+pistas:
+- es: ¿Cuánto cuesta la condición del `if`?
+  en: How much does the condition of the `if` cost?
+explicacion:
+  es: Cada vuelta llama a una función de orden $n$. Calculando el mayor una vez, antes del bucle, sería
+    lineal.
+  en: Each iteration calls a function of order $n$. Working out the largest once, before the loop, it
+    would be linear.
