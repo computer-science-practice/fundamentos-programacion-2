@@ -1,0 +1,17 @@
+nombre: { es: "Archivo de cabecera", en: "Header file" }
+tipo: definicion
+definicion:
+  es: "Un archivo `.h` con lo que otros archivos necesitan para usar un módulo: los tipos, las constantes y los prototipos con sus contratos. El código va en el `.c` del mismo nombre."
+  en: "A `.h` file with what other files need in order to use a module: the types, the constants and the prototypes with their contracts. The code goes in the `.c` file of the same name."
+ejemplo:
+  es: "`#include \"conjunto.h\"` copia ese archivo en el sitio de la línea. Con comillas, los propios; con `<>`, los de C."
+  en: "`#include \"set.h\"` copies that file where the line is. With quotes, your own; with `<>`, the ones that come with C."
+relacionados:
+  - proteger-una-cabecera
+  - compilar-por-partes
+  - { id: fundamentos-programacion/prototipo, nombre: { es: "Prototipo", en: "Prototype" } }
+errores:
+  - es: "Incluir un `.c`: sus funciones quedan dos veces en el programa."
+    en: "Including a `.c` file: its functions end up twice in the program."
+  - es: "Escribir funciones enteras en el `.h`."
+    en: "Writing whole functions in the `.h` file."

@@ -1,0 +1,210 @@
+---
+title: 'Topic 9. Abstract types and programs in several files'
+description: Specifying a type by its operations, choosing its representation and its invariant, dividing a program into .h and .c files, compiling in parts and hiding how a type is built.
+sidebar:
+  label: '9. Abstract types and several files'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+To get a coffee from a machine all you need is a few buttons. You do not know whether there is one pump inside or two, and you do not care. And if one night the technician changes the whole mechanism but leaves the same buttons, in the morning you still get your coffee in the same way.
+
+A good data type is like that machine: some **buttons**, which everybody uses, and an **inside**, which only the maker knows. This topic teaches you to separate them, and for that the program has to be divided into several files.
+
+## The buttons: what it does
+
+<Explica concepto="especificar-un-tipo">
+
+An [[fundamentos-programacion/tipo-abstracto|abstract type]] is described by its operations. The stack and the queue you already know are two examples. Here we will make another one, a **set of integers**: things that are in or not in, without any order and without repeats.
+
+Specifying it means writing the [[contrato|contract]] of each operation:
+
+| Operation | Precondition | Postcondition |
+|---|---|---|
+| `empty` | | The set is left without items |
+| `putIn` x | `x` is between 0 and 99 | `x` is in, and the others stay the same |
+| `takeOut` x | | `x` is not in, and the others stay the same |
+| `isIn` x | | Says whether `x` is in |
+| `howMany` | | Says how many items there are |
+
+The table answers the questions without looking at the code. What if 12 is put in twice? It is in, and the others stay the same: nothing changes. What if you take out one that is not there? Nothing either.
+
+Nothing is said about arrays or nodes. That comes next.
+
+</Explica>
+
+## The inside: how it is built
+
+<Explica concepto="representacion-de-un-tipo">
+
+The **representation** is the fields with which it is stored. For this set there are at least two good ones. The set with 3, 5 and 8 can be:
+
+- A **sorted array** with the ones that are in: `3 5 8`, and `n` equal to 3.
+- An **array of marks**, one for each possible number: `no no no yes no yes no no yes no…`
+
+The operations are the same. What changes is how much each one costs.
+
+</Explica>
+
+<Explica concepto="invariante-de-la-representacion">
+
+With the sorted array, these fields cannot have just any value. It always holds that:
+
+- `0 <= n <= LIMIT`.
+- `v[0..n - 1]` goes from smallest to largest and has no repeats.
+
+This is the **representation invariant**. It is similar to the [[invariante-de-bucle|invariant of a loop]], but instead of holding on each pass it holds **between one operation and the next**.
+
+It is a deal between the operations. `isIn` can use binary search because the array is sorted. And who guarantees that? `putIn`, which leaves it sorted every time. While it is moving the items there is a moment when it does not hold, but on finishing, it does.
+
+Always write it in a comment next to the fields. It is the first thing that anyone who is going to touch that code needs to know.
+
+</Explica>
+
+## One program, several files
+
+<Explica concepto="archivo-de-cabecera">
+
+In C, the separation is made with **two files** per type:
+
+| File | What it has | Who it is for |
+|---|---|---|
+| `set.h`, the **header** | The type and the prototypes, with their contracts | For whoever uses it |
+| `set.c` | The whole functions | For whoever builds it |
+
+A third file, `main.c`, uses the set. The two `.c` files start with `#include "set.h"`. That line **copies the text** of the header in that place, no more and no less, and so both know the type and the prototypes.
+
+Your own files go in **quotes**. The ones that come with C, such as `<stdio.h>`, in angle brackets. They are the same thing: `stdio.h` is a header that has the prototype of `printf`.
+
+This program notes down the numbers of the members who come in and says how many different ones have come:
+
+<Programa nombre="tema-9/conjunto" />
+
+On this page the three files are shown one after another. Each line that starts with `////` is the name of a file: it is not part of the program, and on your computer they would be three files in the same folder.
+
+</Explica>
+
+<Explica concepto="proteger-una-cabecera">
+
+What are the three lines with `#` in `set.h` for?
+
+A header can include another one. `main.c` can easily end up including `set.h` **twice**: once directly and once through another header. As including is copying, the type would be defined twice, and that is an error.
+
+The protection prevents it:
+
+```c
+#ifndef SET_H
+#define SET_H
+/* … */
+#endif
+```
+
+`#ifndef` means "if not defined". The first time `SET_H` does not exist, so it is defined and everything is copied. The second time it already exists, and everything up to `#endif` is skipped.
+
+Put it in every header, with the name of the file in capital letters.
+
+</Explica>
+
+<Explica concepto="funcion-privada">
+
+`set.c` has a function that is not in the header: `place`, which finds where an item is or where it would go. It is used by `putIn`, `takeOut` and `isIn`, but it is of no use to `main`, because it returns a position in the array, and that is part of the inside.
+
+It has **`static`** in front. It means that it only exists inside its file. If `main.c` tried to call it, it could not, and if another file had its own function `place`, they would not clash.
+
+A simple rule: if it is not in the header, make it `static`.
+
+</Explica>
+
+## Compiling in parts
+
+<Explica concepto="compilar-por-partes">
+
+The compiler works with **one `.c` file at a time** and knows nothing about the others. When it compiles `main.c` it sees the prototype of `putIn`, thanks to the header, and with that it checks that the call is right. It does not know where the function is.
+
+```text
+gcc -c set.c
+gcc -c main.c
+gcc set.o main.o -o members
+```
+
+The first two commands **compile** and create one `.o` file each. The last one **links**: it puts the `.o` files together and joins each call with its function. For a small program it can all be done at once: `gcc set.c main.c -o members`.
+
+That is why there are two kinds of errors:
+
+| What is wrong | Who complains | What it says |
+|---|---|---|
+| `#include "set.h"` is missing in `main.c` | The compiler | It does not know `tSet` |
+| `set.o` is missing when linking | The linker | `undefined reference`: nobody has the code of `putIn` |
+| `#include "set.c"`, which should not be done | The linker | `multiple definition`: `putIn` is there twice |
+
+It also saves time. If only `set.c` changes, only that one is compiled again, and then linked. In a program with a thousand files, it is the difference between a few seconds and an hour.
+
+</Explica>
+
+## Closing the machine
+
+<Explica concepto="tipo-opaco">
+
+There is still a gap. The header shows the fields, so in `main.c` nothing prevents you from writing this:
+
+```c
+members.v[0] = 500;
+```
+
+That is the end of the invariant. And with it, of the searches.
+
+The solution is for the header to give **only the name** of the type, and for the fields to be in the `.c` file. It is called an **opaque type**:
+
+<Programa nombre="tema-9/opaco" />
+
+Now `main.c` does not know what is inside. Try adding `members->n = 0;` to it and look at the error.
+
+It has two consequences:
+
+- `main.c` does not know **how much space it takes** either, so it cannot declare a `tSet`. It can only have a pointer. That is why `create` appears, which reserves the memory and leaves it empty.
+- What is reserved has to be freed: `destroy` takes care of that.
+
+And be careful when copying. `other = members;` copies the pointer, and both are [[fundamentos-programacion/dos-punteros-un-dato|the same set]]. To have two of them you need a [[copia-profunda|deep copy]], which would be one more operation in the header.
+
+</Explica>
+
+<Explica concepto="cambiar-la-representacion">
+
+Here comes the prize. This is the same set with **marks** instead of the sorted array. Compare the three files with the previous ones:
+
+<Programa nombre="tema-9/marcas" />
+
+`set.h` and `main.c` are **identical**, letter by letter. Only `set.c` has changed. The technician has changed the inside of the machine and the buttons are still where they were.
+
+Which one is better? It depends on what is done most:
+
+| | Sorted array | Marks |
+|---|---|---|
+| `isIn` | $O(\log n)$ | $O(1)$ |
+| `putIn` and `takeOut` | $O(n)$, because of the ones that move | $O(1)$ |
+| `create` | $O(1)$ | Sets all the marks |
+| Writing them in order | The $n$ items are gone through | All the marks are gone through |
+| Memory | Grows with the data, if the array is dynamic | One mark for each possible number |
+
+With numbers from 0 to 99, the marks win at almost everything. With eight-digit numbers, a hundred million marks would be needed to store, perhaps, ten items.
+
+What matters is that the decision **can be changed later**. You start with something simple, you measure, and if it is slow you change one file.
+
+</Explica>
+
+## How to divide a program
+
+- **One module, one thing.** A type and its operations. It is the [[cohesion]] of topic 3, applied to files.
+- In the header, **as little as possible**. Someone may use everything that is there, and it will no longer be possible to change it without telling them.
+- The arrows, in **a single direction**: `main.c` knows the set, and the set does not know who uses it.
+- In `main.c`, very little: read, call and write.
+
+## Practice
+
+1. Add to the set an operation `unite`, which puts into one set all the items of another. In which files do you have to write? Does it need to know the fields?
+2. Write the specification of a type `tDate`, with an operation that moves on to the next day. What is the invariant?
+3. Remove the protection from `set.h` and make `main.c` include it twice. What error does it give?
+4. Write a stack with its header, opaque. Which operations have a precondition?
+5. Why does `takeOut` not need the precondition of `putIn`? Look at how each version deals with it.

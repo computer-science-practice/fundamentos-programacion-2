@@ -1,0 +1,210 @@
+---
+title: 'Tema 9. Tipos abstractos y programas en varios archivos'
+description: Especificar un tipo por sus operaciones, elegir su representación y su invariante, repartir un programa en archivos .h y .c, compilar por partes y ocultar cómo está hecho un tipo.
+sidebar:
+  label: '9. Tipos abstractos y varios archivos'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Programa from '@computer-science-practice/toolkit/programming/components/Programa.astro';
+
+Para sacar un café de una máquina te bastan unos botones. No sabes si dentro hay una bomba o dos, ni te importa. Y si una noche el técnico cambia todo el mecanismo pero deja los mismos botones, por la mañana tú sigues sacando café igual.
+
+Un buen tipo de datos es como esa máquina: unos **botones**, que usa todo el mundo, y un **interior**, que solo conoce quien lo fabrica. Este tema enseña a separarlos, y para eso hace falta repartir el programa en varios archivos.
+
+## Los botones: qué hace
+
+<Explica concepto="especificar-un-tipo">
+
+Un [[fundamentos-programacion/tipo-abstracto|tipo abstracto]] se describe por sus operaciones. La pila y la cola que ya conoces son dos ejemplos. Aquí haremos otro, un **conjunto de enteros**: cosas que están o no están, sin orden y sin repetirse.
+
+Especificarlo es escribir el [[contrato]] de cada operación:
+
+| Operación | Precondición | Postcondición |
+|---|---|---|
+| `vaciar` | | El conjunto queda sin datos |
+| `meter` x | `x` está entre 0 y 99 | `x` está, y los demás siguen igual |
+| `sacar` x | | `x` no está, y los demás siguen igual |
+| `esta` x | | Dice si `x` está |
+| `cuantos` | | Dice cuántos datos hay |
+
+Con la tabla se responden las dudas sin mirar el código. ¿Y si se mete dos veces el 12? Está, y los demás siguen igual: no cambia nada. ¿Y si se saca uno que no está? Tampoco.
+
+No se dice nada de vectores ni de nodos. Eso es lo siguiente.
+
+</Explica>
+
+## El interior: cómo está hecho
+
+<Explica concepto="representacion-de-un-tipo">
+
+La **representación** son los campos con los que se guarda. Para este conjunto hay al menos dos buenas. El conjunto con el 3, el 5 y el 8 puede ser:
+
+- Un **vector ordenado** con los que están: `3 5 8`, y `n` igual a 3.
+- Un **vector de marcas**, una por cada número posible: `no no no sí no sí no no sí no…`
+
+Las operaciones son las mismas. Lo que cambia es lo que cuesta cada una.
+
+</Explica>
+
+<Explica concepto="invariante-de-la-representacion">
+
+Con el vector ordenado, estos campos no pueden valer cualquier cosa. Se cumple siempre:
+
+- `0 <= n <= LIMITE`.
+- `v[0..n - 1]` va de menor a mayor y no tiene repetidos.
+
+Esto es el **invariante de la representación**. Se parece al [[invariante-de-bucle|invariante de un bucle]], pero en lugar de cumplirse en cada vuelta se cumple **entre una operación y otra**.
+
+Es un trato entre las operaciones. `esta` puede usar la búsqueda binaria porque el vector está ordenado. ¿Y quién lo garantiza? `meter`, que lo deja ordenado cada vez. Mientras mueve los datos hay un momento en que no se cumple, pero al terminar, sí.
+
+Escríbelo siempre en un comentario junto a los campos. Es lo primero que necesita saber quien vaya a tocar ese código.
+
+</Explica>
+
+## Un programa, varios archivos
+
+<Explica concepto="archivo-de-cabecera">
+
+En C, la separación se hace con **dos archivos** por tipo:
+
+| Archivo | Qué lleva | Para quién es |
+|---|---|---|
+| `conjunto.h`, la **cabecera** | El tipo y los prototipos, con sus contratos | Para quien lo usa |
+| `conjunto.c` | Las funciones enteras | Para quien lo hace |
+
+Un tercer archivo, `main.c`, usa el conjunto. Los dos `.c` empiezan con `#include "conjunto.h"`. Esa línea **copia el texto** de la cabecera en ese sitio, ni más ni menos, y así los dos conocen el tipo y los prototipos.
+
+Los archivos propios van entre **comillas**. Los de C, como `<stdio.h>`, entre ángulos. Son lo mismo: `stdio.h` es una cabecera que tiene el prototipo de `printf`.
+
+Este programa apunta los números de los socios que van entrando y dice cuántos distintos han venido:
+
+<Programa nombre="tema-9/conjunto" />
+
+En esta página los tres archivos se ven seguidos. Cada línea que empieza por `////` es el nombre de un archivo: no es parte del programa, y en tu ordenador serían tres archivos en la misma carpeta.
+
+</Explica>
+
+<Explica concepto="proteger-una-cabecera">
+
+¿Para qué sirven las tres líneas con `#` de `conjunto.h`?
+
+Una cabecera puede incluir a otra. Es fácil que `main.c` acabe incluyendo `conjunto.h` **dos veces**: una directamente y otra a través de otra cabecera. Como incluir es copiar, el tipo quedaría definido dos veces, y eso es un error.
+
+La protección lo evita:
+
+```c
+#ifndef CONJUNTO_H
+#define CONJUNTO_H
+/* … */
+#endif
+```
+
+`#ifndef` quiere decir "si no está definido". La primera vez `CONJUNTO_H` no existe, así que se define y se copia todo. La segunda ya existe, y se salta hasta `#endif`.
+
+Ponla en todas las cabeceras, con el nombre del archivo en mayúsculas.
+
+</Explica>
+
+<Explica concepto="funcion-privada">
+
+`conjunto.c` tiene una función que no está en la cabecera: `lugar`, que busca dónde está o dónde iría un dato. La usan `meter`, `sacar` y `esta`, pero a `main` no le sirve de nada, porque devuelve una posición del vector, y eso es parte del interior.
+
+Lleva **`static`** delante. Significa que solo existe dentro de su archivo. Si `main.c` intentara llamarla, no se podría, y si otro archivo tuviera su propia función `lugar`, no chocarían.
+
+Regla sencilla: si no está en la cabecera, ponle `static`.
+
+</Explica>
+
+## Compilar por partes
+
+<Explica concepto="compilar-por-partes">
+
+El compilador trabaja con **un `.c` cada vez** y no sabe nada de los demás. Cuando compila `main.c` ve el prototipo de `meter`, gracias a la cabecera, y con eso comprueba que la llamada está bien. Dónde está la función no lo sabe.
+
+```text
+gcc -c conjunto.c
+gcc -c main.c
+gcc conjunto.o main.o -o socios
+```
+
+Las dos primeras órdenes **compilan** y crean un archivo `.o` cada una. La última **enlaza**: junta los `.o` y une cada llamada con su función. Para un programa pequeño se puede hacer todo a la vez: `gcc conjunto.c main.c -o socios`.
+
+Por eso hay dos clases de errores:
+
+| Falta | Quién se queja | Qué dice |
+|---|---|---|
+| `#include "conjunto.h"` en `main.c` | El compilador | No conoce `tConjunto` |
+| `conjunto.o` al enlazar | El enlazador | `undefined reference`: nadie tiene el código de `meter` |
+| `#include "conjunto.c"`, que no se debe hacer | El enlazador | `multiple definition`: `meter` está dos veces |
+
+Además se gana tiempo. Si solo cambia `conjunto.c`, solo se vuelve a compilar ese y se enlaza. En un programa con mil archivos, es la diferencia entre unos segundos y una hora.
+
+</Explica>
+
+## Cerrar la máquina
+
+<Explica concepto="tipo-opaco">
+
+Queda un agujero. La cabecera enseña los campos, así que en `main.c` nada impide escribir esto:
+
+```c
+socios.v[0] = 500;
+```
+
+Se acabó el invariante. Y con él, las búsquedas.
+
+La solución es que la cabecera dé **solo el nombre** del tipo, y que los campos estén en el `.c`. Se llama **tipo opaco**:
+
+<Programa nombre="tema-9/opaco" />
+
+Ahora `main.c` no sabe qué hay dentro. Prueba a añadirle `socios->n = 0;` y mira el error.
+
+Tiene dos consecuencias:
+
+- `main.c` tampoco sabe **cuánto ocupa**, así que no puede declarar un `tConjunto`. Solo puede tener un puntero. Por eso aparece `crear`, que reserva la memoria y lo deja vacío.
+- Lo que se reserva hay que liberarlo: de eso se encarga `borrar`.
+
+Y cuidado al copiar. `otro = socios;` copia el puntero, y los dos son [[fundamentos-programacion/dos-punteros-un-dato|el mismo conjunto]]. Para tener dos hace falta una [[copia-profunda]], que sería una operación más de la cabecera.
+
+</Explica>
+
+<Explica concepto="cambiar-la-representacion">
+
+Llega el premio. Aquí está el mismo conjunto con **marcas** en lugar del vector ordenado. Compara los tres archivos con los anteriores:
+
+<Programa nombre="tema-9/marcas" />
+
+`conjunto.h` y `main.c` son **idénticos**, letra por letra. Solo ha cambiado `conjunto.c`. El técnico ha cambiado la máquina por dentro y los botones siguen donde estaban.
+
+¿Cuál es mejor? Depende de lo que se haga más:
+
+| | Vector ordenado | Marcas |
+|---|---|---|
+| `esta` | $O(\log n)$ | $O(1)$ |
+| `meter` y `sacar` | $O(n)$, por los que se mueven | $O(1)$ |
+| `crear` | $O(1)$ | Pone todas las marcas |
+| Escribirlos en orden | Se recorren los $n$ | Se recorren todas las marcas |
+| Memoria | Crece con los datos, si el vector es dinámico | Una marca por cada número posible |
+
+Con números de 0 a 99, las marcas ganan en casi todo. Con números de ocho cifras harían falta cien millones de marcas para guardar, quizá, diez datos.
+
+Lo importante es que la decisión **se puede cambiar después**. Se empieza por lo sencillo, se mide, y si va lento se cambia un archivo.
+
+</Explica>
+
+## Cómo repartir un programa
+
+- **Un módulo, una cosa.** Un tipo y sus operaciones. Es la [[cohesion]] del tema 3, aplicada a los archivos.
+- En la cabecera, **lo menos posible**. Todo lo que está ahí lo puede usar alguien, y ya no se podrá cambiar sin avisarle.
+- Las flechas, en **un solo sentido**: `main.c` conoce el conjunto, y el conjunto no sabe quién lo usa.
+- En `main.c`, poca cosa: leer, llamar y escribir.
+
+## Para practicar
+
+1. Añade al conjunto una operación `unir`, que meta en un conjunto todos los datos de otro. ¿En qué archivos hay que escribir? ¿Necesita conocer los campos?
+2. Escribe la especificación de un tipo `tFecha`, con una operación que pase al día siguiente. ¿Cuál es el invariante?
+3. Quita la protección de `conjunto.h` y haz que `main.c` la incluya dos veces. ¿Qué error da?
+4. Escribe una pila con su cabecera, opaca. ¿Qué operaciones tienen precondición?
+5. ¿Por qué `sacar` no necesita la precondición de `meter`? Mira cómo lo resuelve cada versión.

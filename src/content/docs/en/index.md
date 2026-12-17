@@ -48,6 +48,6 @@ order.
 
 ### Building with abstract types
 
-9. Abstract types and programs in several files
+9. [Abstract types and programs in several files](temario/tema-9/) · [summary](resumen/tema-9/)
 10. Doubly linked lists
 11. Structures inside structures

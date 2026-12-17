@@ -1,0 +1,15 @@
+nombre: { es: "Especificar un tipo abstracto", en: "Specifying an abstract type" }
+tipo: metodo
+definicion:
+  es: "Decir qué valores guarda el tipo y qué hace cada operación, con su precondición y su postcondición, sin decir cómo se guardan los datos."
+  en: "Saying what values the type holds and what each operation does, with its precondition and postcondition, without saying how the data are stored."
+ejemplo:
+  es: "Un conjunto: crear, meter, sacar, está y cuántos. \"Meter un dato que ya está no cambia nada\" es parte de la especificación."
+  en: "A set: create, put in, take out, is in and how many. \"Putting in an item that is already there changes nothing\" is part of the specification."
+relacionados:
+  - representacion-de-un-tipo
+  - contrato
+  - { id: fundamentos-programacion/tipo-abstracto, nombre: { es: "Tipo abstracto de datos", en: "Abstract data type" } }
+errores:
+  - es: "Hablar de vectores o de nodos en la especificación: eso es cómo está hecho."
+    en: "Mentioning arrays or nodes in the specification: that is how it is built."

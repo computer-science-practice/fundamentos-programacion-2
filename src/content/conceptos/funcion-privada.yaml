@@ -1,0 +1,12 @@
+nombre: { es: "Función privada, static", en: "Private function, static" }
+tipo: regla
+definicion:
+  es: "Con `static` delante, una función solo se puede usar en su archivo `.c`. No se pone en la cabecera y otro archivo puede tener una con el mismo nombre."
+  en: "With `static` in front, a function can only be used in its own `.c` file. It is not put in the header, and another file can have one with the same name."
+ejemplo:
+  es: "`static int lugar(const tConjunto *c, int x)`: busca dentro del vector, y a quien usa el conjunto no le hace falta."
+  en: "`static int place(const tSet *s, int x)`: it searches inside the array, and whoever uses the set does not need it."
+relacionados:
+  - archivo-de-cabecera
+  - tipo-opaco
+  - acoplamiento

@@ -27,6 +27,6 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 ## Construir con tipos abstractos
 
-9. Tipos abstractos y programas en varios archivos
+9. [Tipos abstractos y programas en varios archivos](tema-9/)
 10. Listas dobles
 11. Estructuras dentro de estructuras

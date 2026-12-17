@@ -1,0 +1,18 @@
+nombre: { es: "Tipo opaco", en: "Opaque type" }
+tipo: definicion
+definicion:
+  es: "Un tipo del que la cabecera solo da el nombre: los campos están en el `.c`. Desde fuera se usa con punteros y no se pueden ver ni cambiar los campos."
+  en: "A type of which the header only gives the name: the fields are in the `.c` file. From outside it is used through pointers and the fields can be neither seen nor changed."
+ejemplo:
+  es: "`typedef struct conjunto tConjunto;` en el `.h`, y `struct conjunto { … };` en el `.c`."
+  en: "`typedef struct set tSet;` in the `.h` file, and `struct set { … };` in the `.c` file."
+relacionados:
+  - funcion-privada
+  - representacion-de-un-tipo
+  - { id: fundamentos-programacion/puntero-a-estructura, nombre: { es: "Puntero a una estructura", en: "Pointer to a structure" } }
+  - { id: fundamentos-programacion/dos-punteros-un-dato, nombre: { es: "Dos punteros al mismo dato", en: "Two pointers to the same data" } }
+errores:
+  - es: "Declarar una variable del tipo, `tConjunto c;`: el compilador no sabe cuánto ocupa. Hay que pedir un puntero a la función que lo crea."
+    en: "Declaring a variable of the type, `tSet s;`: the compiler does not know how much space it takes. You have to ask the function that creates it for a pointer."
+  - es: "Copiar con `=`: se copia el puntero, y los dos son el mismo dato."
+    en: "Copying with `=`: the pointer is copied, and both are the same item."

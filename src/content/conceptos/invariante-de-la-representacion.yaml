@@ -1,0 +1,15 @@
+nombre: { es: "Invariante de la representación", en: "Representation invariant" }
+tipo: definicion
+definicion:
+  es: "Lo que cumplen siempre los campos de un tipo, antes y después de cada operación. Cada operación puede contar con ello al empezar y tiene que dejarlo bien al acabar."
+  en: "What the fields of a type always satisfy, before and after each operation. Each operation can rely on it at the start and has to leave it right at the end."
+ejemplo:
+  es: "En un conjunto con un vector: `0 <= n <= LIMITE`, y `v[0..n - 1]` ordenado y sin repetidos."
+  en: "In a set with an array: `0 <= n <= LIMIT`, and `v[0..n - 1]` sorted and without repeats."
+relacionados:
+  - representacion-de-un-tipo
+  - invariante-de-bucle
+  - tipo-opaco
+errores:
+  - es: "Cambiar un campo desde fuera, sin usar las operaciones: nadie garantiza ya que se cumpla."
+    en: "Changing a field from outside, without using the operations: nobody guarantees any more that it holds."

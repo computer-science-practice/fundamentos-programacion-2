@@ -1,0 +1,12 @@
+nombre: { es: "Representación", en: "Representation" }
+tipo: definicion
+definicion:
+  es: "Los campos con los que se guarda un tipo abstracto y lo que significan. Un mismo tipo puede tener varias."
+  en: "The fields with which an abstract type is stored and what they mean. One type can have several."
+ejemplo:
+  es: "Un conjunto de números de 0 a 99: un vector ordenado con los que están, o 100 marcas de sí o no."
+  en: "A set of numbers from 0 to 99: a sorted array with the ones that are in, or 100 yes-or-no marks."
+relacionados:
+  - especificar-un-tipo
+  - invariante-de-la-representacion
+  - cambiar-la-representacion

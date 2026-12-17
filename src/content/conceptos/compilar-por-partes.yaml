@@ -1,0 +1,15 @@
+nombre: { es: "Compilar por partes y enlazar", en: "Compiling in parts and linking" }
+tipo: definicion
+definicion:
+  es: "Cada `.c` se compila solo, con las cabeceras que incluye, y da un archivo `.o`. Después, el enlazador une los `.o` y busca el código de cada función llamada."
+  en: "Each `.c` file is compiled on its own, with the headers it includes, and gives a `.o` file. Then the linker joins the `.o` files and looks for the code of each function called."
+ejemplo:
+  es: "`gcc -c conjunto.c`, `gcc -c main.c` y `gcc conjunto.o main.o -o socios`."
+  en: "`gcc -c set.c`, `gcc -c main.c` and `gcc set.o main.o -o members`."
+alias: { es: ["enlazar"], en: ["linking"] }
+relacionados:
+  - archivo-de-cabecera
+  - { id: fundamentos-programacion/compilacion, nombre: { es: "Compilación", en: "Compilation" } }
+errores:
+  - es: "Creer que con el `#include` ya se tiene el código de las funciones. Solo se tienen los prototipos: falta enlazar el `.c`."
+    en: "Believing that the `#include` already gives you the code of the functions. It only gives the prototypes: the `.c` file still has to be linked."

@@ -1,0 +1,14 @@
+nombre: { es: "Proteger una cabecera", en: "Protecting a header" }
+tipo: metodo
+definicion:
+  es: "Rodear el `.h` con `#ifndef NOMBRE`, `#define NOMBRE` y `#endif`. La segunda vez que se incluye en el mismo archivo, el nombre ya existe y se salta entero."
+  en: "Surrounding the `.h` file with `#ifndef NAME`, `#define NAME` and `#endif`. The second time it is included in the same file, the name already exists and it is all skipped."
+ejemplo:
+  es: "`#ifndef CONJUNTO_H`, `#define CONJUNTO_H`, el contenido y `#endif`."
+  en: "`#ifndef SET_H`, `#define SET_H`, the contents and `#endif`."
+alias: { es: ["guardas de inclusión"], en: ["include guards"] }
+relacionados:
+  - archivo-de-cabecera
+errores:
+  - es: "Usar el mismo nombre en dos cabeceras: la segunda se salta siempre."
+    en: "Using the same name in two headers: the second one is always skipped."

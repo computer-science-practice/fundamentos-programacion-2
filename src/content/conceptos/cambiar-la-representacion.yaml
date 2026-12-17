@@ -1,0 +1,13 @@
+nombre: { es: "Cambiar la representación", en: "Changing the representation" }
+tipo: metodo
+definicion:
+  es: "Si los demás archivos solo usan las operaciones de la cabecera, se puede guardar el tipo de otra forma cambiando un único `.c`."
+  en: "If the other files only use the operations in the header, the type can be stored in another way by changing a single `.c` file."
+ejemplo:
+  es: "De un vector ordenado a un vector de marcas: buscar pasa de $O(\\log n)$ a $O(1)$, y `main.c` no cambia."
+  en: "From a sorted array to an array of marks: searching goes from $O(\\log n)$ to $O(1)$, and `main.c` does not change."
+relacionados:
+  - representacion-de-un-tipo
+  - tipo-opaco
+  - acoplamiento
+  - mejor-y-peor-caso
