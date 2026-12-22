@@ -30,26 +30,26 @@ Eleven topics in four blocks:
 
 **Design before programming**
 
-1. Pointers, memory and lists
-2. Preconditions and postconditions
-3. Top-down design
+1. [Pointers, memory and lists](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-1/)
+2. [Preconditions and postconditions](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-2/)
+3. [Top-down design](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-3/)
 
 **Recursion**
 
-4. Kinds of recursion
-5. From recursion to loops
+4. [Kinds of recursion](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-4/)
+5. [From recursion to loops](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-5/)
 
 **The cost of algorithms**
 
-6. How long a program takes
-7. The cost of recursion
-8. Faster sorting
+6. [How long a program takes](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-6/)
+7. [The cost of recursion](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-7/)
+8. [Faster sorting](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-8/)
 
 **Building with abstract types**
 
-9. Abstract types and programs in several files
-10. Doubly linked lists
-11. Structures inside structures
+9. [Abstract types and programs in several files](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-9/)
+10. [Doubly linked lists](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-10/)
+11. [Structures inside structures](https://computer-science-practice.github.io/fundamentos-programacion-2/en/temario/tema-11/)
 
 ## Structure
 

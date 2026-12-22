@@ -30,26 +30,26 @@ Once temas en cuatro bloques:
 
 **Diseñar antes de programar**
 
-1. Punteros, memoria y listas
-2. Precondiciones y postcondiciones
-3. Diseño descendente
+1. [Punteros, memoria y listas](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-1/)
+2. [Precondiciones y postcondiciones](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-2/)
+3. [Diseño descendente](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-3/)
 
 **Recursividad**
 
-4. Clases de recursividad
-5. De la recursividad al bucle
+4. [Clases de recursividad](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-4/)
+5. [De la recursividad al bucle](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-5/)
 
 **El coste de los algoritmos**
 
-6. Cuánto tarda un programa
-7. El coste de la recursividad
-8. Ordenar más rápido
+6. [Cuánto tarda un programa](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-6/)
+7. [El coste de la recursividad](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-7/)
+8. [Ordenar más rápido](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-8/)
 
 **Construir con tipos abstractos**
 
-9. Tipos abstractos y programas en varios archivos
-10. Listas dobles
-11. Estructuras dentro de estructuras
+9. [Tipos abstractos y programas en varios archivos](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-9/)
+10. [Listas dobles](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-10/)
+11. [Estructuras dentro de estructuras](https://computer-science-practice.github.io/fundamentos-programacion-2/temario/tema-11/)
 
 ## Estructura
 
